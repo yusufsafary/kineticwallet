@@ -279,3 +279,19 @@ img,svg{max-width:100%}
  .fcol a,.fcol span{overflow-wrap:anywhere}
  .page{padding:30px 16px 70px}
 }
+
+/* v5 truly neat mobile + Telegram Mini App CTA */
+.top{position:sticky;top:0;background:rgba(244,241,234,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(23,19,33,.08)}
+.tgcta{margin-top:28px;max-width:640px;background:#171321;color:#fff;border-radius:24px;padding:20px;display:grid;gap:16px;box-shadow:0 24px 50px rgba(23,19,33,.22)}
+.tgcta b{display:block;font-size:20px;letter-spacing:-.02em}.tgcta span{display:block;color:#b9b2d4;line-height:1.5;margin-top:5px}.tgcta code{display:block;margin-top:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:11px 12px;color:var(--lime);font-size:13px;overflow-wrap:anywhere}
+.tgbtns{display:grid;grid-template-columns:1fr 1.25fr;gap:10px}.tgbtns .btn{text-align:center;text-decoration:none;display:grid;place-items:center}.tgopen{background:linear-gradient(135deg,#37aee2,#229ed9);box-shadow:0 14px 30px rgba(34,158,217,.35)}
+@media(max-width:920px){.phone{order:0}.layout{gap:34px}.hero{max-width:680px}}
+@media(max-width:430px){
+ .top{padding:11px 14px}.layout{padding:18px 16px 58px;gap:28px}
+ h1{font-size:43px;line-height:1.01;margin-top:18px}.sub{font-size:16px;line-height:1.55}
+ .feats article{padding:14px 0}.store{display:grid;grid-template-columns:1fr 1fr}.badge{padding:9px 10px}.badge b{font-size:16px}.soon{grid-column:1/-1}
+ .tgcta{padding:18px;border-radius:22px}.tgbtns{grid-template-columns:1fr}.tgbtns .btn{width:100%}
+ .phone{border-radius:38px}.scr{padding-bottom:94px}.balcard h2{font-size:33px}
+ .footgrid{grid-template-columns:1fr 1fr}.footgrid .fcol:last-child{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:20px}
+ .foottop{gap:20px}.xpill{width:100%;justify-content:center}
+}
