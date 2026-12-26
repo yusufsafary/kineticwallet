@@ -171,6 +171,26 @@ select option{color:#171321}
 #toast.show{transform:translate(-50%,0);opacity:1}
 @media(max-width:380px){.balcard h2{font-size:37px}.actions .ic{width:50px;height:50px}.netpill{display:none}.dock button{font-size:9.5px}.bouncecard h3{font-size:46px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* v8 mini studio layer */
+.topbar{position:sticky;top:8px;z-index:40;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(20,16,31,.78);backdrop-filter:blur(16px);padding:9px 12px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.balcard{position:relative;overflow:hidden;box-shadow:0 26px 60px rgba(106,45,245,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.balcard::before{content:"";position:absolute;inset:-60% -30%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.2) 50%,transparent 58%);animation:mshine 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes mshine{0%,55%{transform:translateX(-55%)}85%,100%{transform:translateX(55%)}}
+.actions .ic{backdrop-filter:blur(8px);transition:transform .15s,background .2s}
+.actions button:active .ic{transform:scale(.9)}
+.qcard{border:1px solid rgba(255,255,255,.13);background:linear-gradient(160deg,rgba(139,92,246,.22),rgba(255,255,255,.04));transition:transform .15s}
+.qcard:active{transform:scale(.96)}
+.row{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);transition:background .2s,transform .15s}
+.row:active{transform:scale(.985)}
+.dock{backdrop-filter:blur(18px);background:rgba(16,12,26,.86);border:1px solid rgba(255,255,255,.14);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.dock button{transition:color .2s,background .25s;border-radius:16px}
+.dock button.on{background:var(--lime);color:#171321}
+.bouncecard{box-shadow:0 26px 60px rgba(106,45,245,.35),inset 0 1px 0 rgba(255,255,255,.14)}
+.claimbtn{transition:transform .15s}.claimbtn:active{transform:scale(.97)}
+.view{animation:vin .28s ease both}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.balcard::before,.view{animation:none}}
 </style>
 </head>
 <body>
@@ -330,6 +350,6 @@ select option{color:#171321}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="/js/miniapp.js?v=1"></script>
+<script src="/js/miniapp.js?v=2"></script>
 </body>
 </html>
