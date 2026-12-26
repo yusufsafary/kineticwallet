@@ -11,3 +11,4 @@ Use Kinetic Wallet data surfaces for Ink contract checks.
 X: https://x.com/kineticwalletHQ
 Languages: English and Mandarin (中文)
 Logo: BOUNCE mark, https://kineticwallet.fun/img/logo-v2.png
+Telegram Mini App: https://kineticwallet.fun
