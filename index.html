@@ -4,116 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kinetic Wallet · Ink money, in motion</title>
-<meta name="description" content="Kinetic Wallet is a Telegram Mini App wallet for Ink. Read-only wallet view, Agent Verdict on any contract, clone warnings, exit depth, and smart alerts. Keys stay yours.">
+<meta name="description" content="Kinetic Wallet is a bilingual Telegram Mini App wallet for Ink. Living portfolio view, Agent Verdict before any swap, Clone Shield, real exit depth, smart alerts. Keys stay yours.">
 <meta property="og:title" content="Kinetic Wallet · Ink money, in motion">
-<meta property="og:description" content="Paste any Ink contract. Kinetic checks risk before money moves.">
-<meta property="og:image" content="https://kineticwallet.fun/img/logo.png">
-<meta name="theme-color" content="#0b0a12">
-<link rel="icon" href="/img/logo.png">
+<meta property="og:description" content="Paste any Ink contract. Kinetic checks risk before money moves. English and Mandarin.">
+<meta property="og:image" content="https://kineticwallet.fun/img/logo-v2.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@kineticwalletHQ">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="icon" href="/img/logo-v2.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/css/style.css?v=1">
+<link rel="stylesheet" href="/css/style.css?v=2">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
-<div class="glow g1"></div><div class="glow g2"></div>
 <header class="top">
-  <a class="brand" href="/"><img src="/img/logo.png" width="42" height="42" alt="Kinetic Wallet logo"><span><b>KINETIC</b><small>wallet for Ink</small></span></a>
-  <nav class="topnav"><a href="/docs">Docs</a><a href="/about">About</a><button id="connectTop" class="btn small">Connect wallet</button></nav>
+  <a class="brand" href="/"><img src="/img/logo-v2.png" width="44" height="44" alt="Kinetic Wallet BOUNCE logo"><span><b>KINETIC</b><small data-i18n="brandSub">wallet for Ink</small></span></a>
+  <nav class="topnav">
+    <a href="/docs" data-i18n="navDocs">Docs</a>
+    <a href="/about" data-i18n="navAbout">About</a>
+    <a class="xlink" href="https://x.com/kineticwalletHQ" target="_blank" rel="noopener" aria-label="Kinetic Wallet on X">𝕏</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="langEn" class="on">EN</button><button id="langZh">中文</button>
+    </div>
+    <button id="connectTop" class="btn small dark" data-i18n="connect">Connect wallet</button>
+  </nav>
 </header>
 
 <main class="layout">
 <section class="hero">
-  <p class="eyebrow"><span class="dot"></span>TELEGRAM MINI APP · INK NATIVE · READ-ONLY</p>
-  <h1>Ink money,<br><em>in motion.</em></h1>
-  <p class="sub">Open Kinetic inside Telegram, view any Ink wallet, and check a contract before money moves. No seed phrase. No custody. Keys stay yours.</p>
+  <p class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">TELEGRAM MINI APP · INK NATIVE · EN / 中文</span></p>
+  <h1><span data-i18n="h1a">Money that</span><br><em data-i18n="h1b">checks itself.</em></h1>
+  <p class="sub" data-i18n="sub">A living Ink wallet inside Telegram. View any wallet, read a verdict before any swap, spot clones, and see real exit depth. No seed phrase. No custody. Keys stay yours.</p>
   <div class="feats">
-    <article><b>Agent Verdict</b><p>Score, status, and plain reasons from live pool depth, volume, traders, and age.</p></article>
-    <article><b>Clone Shield</b><p>Duplicate tickers and lookalike names flagged from live Ink market data.</p></article>
-    <article><b>Exit Reality</b><p>Cash depth and sell pressure first. Headline cap comes last.</p></article>
-    <article><b>Smart alerts</b><p>Watch a token, set a price move, get a ping inside this app.</p></article>
+    <article><i>01</i><div><b data-i18n="f1t">Agent Verdict</b><p data-i18n="f1p">Score, status, plain reasons from live pool depth, volume, traders, age.</p></div></article>
+    <article><i>02</i><div><b data-i18n="f2t">Clone Shield</b><p data-i18n="f2p">Duplicate tickers flagged from live Ink market data before you tap buy.</p></div></article>
+    <article><i>03</i><div><b data-i18n="f3t">Exit Reality</b><p data-i18n="f3p">Cash depth and sell pressure first. Headline cap comes last.</p></div></article>
+    <article><i>04</i><div><b data-i18n="f4t">Smart alerts</b><p data-i18n="f4p">Watch a token, set a price move, get pinged inside this app.</p></div></article>
   </div>
   <div class="store">
-    <div class="badge" aria-label="Google Play soon"><svg width="30" height="34" viewBox="0 0 36 40" aria-hidden="true"><path d="M4 2l18 18L4 38z" fill="#00d2ff"/><path d="M4 2l24 13-6 5z" fill="#00f076"/><path d="M28 15l5 3.2c1.4.9 1.4 2.7 0 3.6L28 25l-6-5z" fill="#ffce00"/><path d="M4 38l18-18 6 5z" fill="#ff3a44"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></div>
-    <div class="badge" aria-label="App Store soon"><svg width="28" height="34" viewBox="0 0 384 512" fill="#fff" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on</small><b>App Store</b></span></div>
-    <p class="soon">APP SOON<span>Telegram Mini App first</span></p>
+    <div class="badge" aria-label="Google Play soon"><svg width="26" height="30" viewBox="0 0 36 40" aria-hidden="true"><path d="M4 2l18 18L4 38z" fill="#00d2ff"/><path d="M4 2l24 13-6 5z" fill="#00f076"/><path d="M28 15l5 3.2c1.4.9 1.4 2.7 0 3.6L28 25l-6-5z" fill="#ffce00"/><path d="M4 38l18-18 6 5z" fill="#ff3a44"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></div>
+    <div class="badge" aria-label="App Store soon"><svg width="24" height="30" viewBox="0 0 384 512" fill="#fff" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on</small><b>App Store</b></span></div>
+    <p class="soon">APP SOON<span data-i18n="soonSub">Telegram Mini App first</span></p>
   </div>
-  <p class="note" id="tgNote">Open this page inside Telegram and Kinetic expands as a Mini App. Web version works too.</p>
+  <p class="note" id="tgNote" data-i18n="tgNote">Open this page inside Telegram and Kinetic expands as a Mini App. Web version works too.</p>
 </section>
 
 <section class="phone" aria-label="Kinetic Wallet app">
   <div class="scr">
+    <div class="orbit" aria-hidden="true"><span class="ball"></span></div>
     <div class="apphead">
-      <img src="/img/logo.png" width="44" height="44" alt="">
-      <div><b id="hello">Kinetic Wallet</b><span id="addrLabel">No wallet connected · Ink</span></div>
-      <button class="iconbtn" id="alertBell" aria-label="Alerts">🔔<i id="bellCount" hidden>0</i></button>
+      <img src="/img/logo-v2.png" width="46" height="46" alt="">
+      <div class="who"><b id="hello">Kinetic Wallet</b><span id="addrLabel" data-i18n="noWallet">No wallet connected · Ink</span></div>
+      <button class="iconbtn" id="alertBell" aria-label="Alerts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><i id="bellCount" hidden>0</i></button>
     </div>
 
     <div class="balcard">
-      <small>Wallet balance · read-only</small>
+      <small data-i18n="balLabel">Wallet balance · read-only</small>
       <h2 id="balance">- ETH</h2>
-      <p id="balanceUsd">Connect or paste an Ink address</p>
+      <p id="balanceUsd" data-i18n="balHint">Connect or paste an Ink address</p>
+      <div class="actions">
+        <button data-act="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span data-i18n="send">Send</span></button>
+        <button data-act="receive"><svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg><span data-i18n="receive">Receive</span></button>
+        <button data-act="swap"><svg viewBox="0 0 24 24"><path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg><span data-i18n="swap">Swap</span></button>
+        <button data-act="check"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span data-i18n="check">Check</span></button>
+      </div>
       <div class="rowbtns">
-        <button class="btn" id="connectBtn">Connect wallet</button>
-        <button class="btn ghost" id="pasteBtn">Paste address</button>
+        <button class="btn" id="connectBtn" data-i18n="connect">Connect wallet</button>
+        <button class="btn ghost" id="pasteBtn" data-i18n="paste">Paste address</button>
       </div>
       <form id="addrForm" hidden>
-        <input id="addrInput" inputmode="text" autocomplete="off" placeholder="0x… Ink address" aria-label="Ink address">
-        <button class="btn small" type="submit">View</button>
+        <input id="addrInput" autocomplete="off" placeholder="0x… Ink address" aria-label="Ink address">
+        <button class="btn small" type="submit" data-i18n="view">View</button>
       </form>
-      <p class="micro">Read-only only. Kinetic never asks for a seed phrase and never signs for you.</p>
+      <p class="micro" data-i18n="readOnly">Read-only only. Kinetic never asks for a seed phrase and never signs for you.</p>
     </div>
 
     <div class="tabs" role="tablist">
-      <button class="on" data-tab="discover">Discover</button>
-      <button data-tab="verdict">Verdict</button>
-      <button data-tab="alerts">Alerts</button>
+      <button class="on" data-tab="discover" data-i18n="tabDiscover">Discover</button>
+      <button data-tab="verdict" data-i18n="tabVerdict">Verdict</button>
+      <button data-tab="alerts" data-i18n="tabAlerts">Alerts</button>
     </div>
 
     <section id="tab-discover" class="tabpane">
-      <div class="sec"><b>Trending on Ink</b><span id="feedState">loading…</span></div>
+      <div class="sec"><b data-i18n="trending">Trending on Ink</b><span id="feedState">…</span></div>
       <div id="tokenList" class="rows"></div>
-      <p class="micro">Live market snapshot from GeckoTerminal, cached on device for 3 hours to respect rate limits. Example tokens are public Ink market tokens.</p>
+      <p class="micro" data-i18n="feedNote">Live market snapshot from GeckoTerminal, cached on device for 3 hours to respect rate limits. Example tokens are public Ink market tokens.</p>
     </section>
 
     <section id="tab-verdict" class="tabpane" hidden>
       <form id="verdictForm" class="search">
         <input id="caInput" autocomplete="off" placeholder="Paste Ink contract 0x…" aria-label="Ink contract address">
-        <button class="btn small" type="submit">Check</button>
+        <button class="btn small" type="submit" data-i18n="check">Check</button>
       </form>
       <div id="verdictBox" class="verdict empty">
-        <b>Agent Verdict</b>
-        <p>Paste a contract, or tap a trending token. Score uses pool depth, 24h volume, unique traders, buy pressure, and pool age.</p>
+        <b data-i18n="f1t">Agent Verdict</b>
+        <p data-i18n="verdictEmpty">Paste a contract, or tap a trending token. Score uses pool depth, 24h volume, unique traders, buy pressure, and pool age.</p>
       </div>
     </section>
 
     <section id="tab-alerts" class="tabpane" hidden>
-      <div class="sec"><b>Price alerts</b><button class="linkbtn" id="notifyBtn">Enable notifications</button></div>
+      <div class="sec"><b data-i18n="priceAlerts">Price alerts</b><button class="linkbtn" id="notifyBtn" data-i18n="enableNotif">Enable notifications</button></div>
       <form id="alertForm" class="alertform">
         <input id="alertCa" autocomplete="off" placeholder="Contract 0x…" aria-label="Alert contract">
-        <select id="alertDir" aria-label="Direction"><option value="above">rises above $</option><option value="below">falls below $</option></select>
+        <select id="alertDir" aria-label="Direction"><option value="above" data-i18n="risesAbove">rises above $</option><option value="below" data-i18n="fallsBelow">falls below $</option></select>
         <input id="alertPrice" inputmode="decimal" placeholder="0.001" aria-label="Target price in dollars">
-        <button class="btn small" type="submit">Add alert</button>
+        <button class="btn small" type="submit" data-i18n="addAlert">Add alert</button>
       </form>
       <div id="alertList" class="rows"></div>
-      <p class="micro">Alerts live on this device and check on open and refresh. A Telegram bot push needs a bot token from a bot owner, so no fake push is promised here.</p>
+      <p class="micro" data-i18n="alertNote">Alerts live on this device and check on open and refresh. A Telegram bot push needs a bot token from a bot owner, so no fake push is promised here.</p>
     </section>
 
     <nav class="dock">
-      <button class="on" data-tab="discover">⌂<span>Home</span></button>
-      <button data-tab="verdict">◎<span>Verdict</span></button>
-      <button data-tab="alerts">🔔<span>Alerts</span></button>
+      <button class="on" data-tab="discover"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="home">Home</span></button>
+      <button data-tab="verdict"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg><span data-i18n="tabVerdict">Verdict</span></button>
+      <button data-tab="alerts"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span data-i18n="tabAlerts">Alerts</span></button>
     </nav>
+
+    <div class="sheetwrap" id="sheetWrap" hidden>
+      <div class="sheet" role="dialog" aria-modal="true">
+        <button class="sheetx" id="sheetX" aria-label="Close">×</button>
+        <div id="sheetBody"></div>
+      </div>
+    </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="fcol"><b>KINETIC</b><p>Telegram Mini App wallet view for Ink. Read-only, non-custodial.</p></div>
-  <div class="fcol"><b>Project</b><a href="/docs">Docs</a><a href="/about">About</a><a href="/skill.md">Agent skill</a><a href="/llms.txt">llms.txt</a></div>
+  <div class="fcol"><b>KINETIC</b><p data-i18n="footTag">Telegram Mini App wallet view for Ink. Read-only, non-custodial.</p><a href="https://x.com/kineticwalletHQ" target="_blank" rel="noopener">𝕏 · @kineticwalletHQ</a></div>
+  <div class="fcol"><b data-i18n="footProject">Project</b><a href="/docs" data-i18n="navDocs">Docs</a><a href="/about" data-i18n="navAbout">About</a><a href="https://x.com/kineticwalletHQ" target="_blank" rel="noopener">X · @kineticwalletHQ</a><a href="/skill.md">Agent skill</a><a href="/llms.txt">llms.txt</a></div>
   <div class="fcol"><b>Legal</b><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
-  <div class="fcol"><b>Contracts</b><span>No Kinetic token contract is published.</span><span>Chain: Ink · 57073</span></div>
+  <div class="fcol"><b>Contracts</b><span data-i18n="noToken">No Kinetic token contract is published.</span><span>Chain: Ink · 57073</span></div>
 </footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="/js/app.js?v=1"></script>
+<script src="/js/app.js?v=2"></script>
 </body>
 </html>
