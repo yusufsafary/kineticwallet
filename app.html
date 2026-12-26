@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Kinetic Wallet Mini App</title>
+<meta name="description" content="Kinetic Wallet Telegram Mini App for Ink. Wallet, Auto Bounce, Discover, Agent Verdict, alerts, profile.">
+<meta name="theme-color" content="#14101f">
+<link rel="icon" href="/img/logo-v2.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+@font-face{font-family:Archivo;src:url(/fonts/archivo-var.woff2) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Archivo;src:url(/fonts/archivo-italic-var.woff2) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-style:italic;font-display:swap}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{--bg:#14101f;--panel:rgba(255,255,255,.055);--line:rgba(255,255,255,.1);--txt:#f5f3ff;--mut:#a49ec0;--pur:#6a2df5;--pur2:#8b5cf6;--lime:#c6f24e;--grn:#2ee6a8;--amb:#ffb84d;--red:#ff8296}
+html,body{height:100%}
+body{background:radial-gradient(120% 55% at 88% -5%,rgba(139,92,246,.42),transparent 55%),radial-gradient(90% 40% at -12% 34%,rgba(198,242,78,.1),transparent 55%),linear-gradient(180deg,#1d1633,#14101f 42%,#0f0b19);color:var(--txt);font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid rgba(198,242,78,.65);outline-offset:2px}
+#app{height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;position:relative}
+@media(min-width:700px){#app{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+.topbar{flex:none;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(20,16,31,.72);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07);z-index:10}
+.topbar img.logo{border-radius:12px;box-shadow:0 8px 20px rgba(106,45,245,.55)}
+.wm{display:grid;line-height:1;min-width:0}
+.wm b{font-style:italic;font-weight:850;font-stretch:122%;font-size:23px;letter-spacing:-.035em}
+.wm b em{font-style:normal;color:var(--lime)}
+.wm small{margin-top:4px;font-family:ui-monospace,monospace;font-size:8.5px;font-weight:700;letter-spacing:.3em;color:var(--mut);text-transform:uppercase;white-space:nowrap}
+.netpill{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:rgba(198,242,78,.12);border:1px solid rgba(198,242,78,.4);color:var(--lime);font-size:11.5px;font-weight:850;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.netpill i{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(198,242,78,.2)}}
+.lang{display:flex;border:1px solid rgba(255,255,255,.2);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.05);flex:none}
+.lang button{border:0;background:transparent;padding:7px 11px;font-weight:850;cursor:pointer;font-size:12.5px;color:var(--mut)}
+.lang button.on{background:#fff;color:#241741}
+main{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 16px 118px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.view{animation:paneIn .34s cubic-bezier(.2,.9,.25,1) both}
+@keyframes paneIn{from{opacity:0;transform:translateY(10px)}}
+.greet{display:flex;align-items:center;gap:12px;margin:2px 0 16px}
+.avatar{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;font-size:19px;color:#241741;background:linear-gradient(150deg,#dcff7a,var(--lime));overflow:hidden;border:2px solid rgba(255,255,255,.25)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.greet .who{min-width:0;flex:1}
+.greet b{display:block;font-size:18px;font-weight:850;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.greet .who span{color:var(--mut);font-size:12.5px;font-family:ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;margin-top:2px}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:#fff;position:relative;display:grid;place-items:center;flex:none}
+.iconbtn i{position:absolute;top:-4px;right:-4px;background:var(--lime);color:#171321;font-style:normal;font-size:11px;font-weight:900;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;border:2px solid #17132a}
+.balcard{border-radius:30px;padding:22px 20px 20px;position:relative;overflow:hidden;border:1px solid rgba(178,148,255,.5);background:radial-gradient(130% 150% at 110% -20%,rgba(198,242,78,.32),transparent 46%),radial-gradient(120% 160% at -20% 0%,rgba(139,92,246,.75),transparent 58%),linear-gradient(150deg,#4c1d95,#6a2df5 52%,#3b1478);box-shadow:0 26px 54px rgba(76,29,149,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+.balcard::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.15) 48%,transparent 62%);transform:translateX(-120%);animation:shine 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.baltop{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
+.baltop small{color:#e2d6ff;font-weight:780;letter-spacing:.1em;font-size:11px;text-transform:uppercase}
+.lockchip{display:inline-flex;gap:6px;align-items:center;background:rgba(10,6,24,.42);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:10.5px;font-weight:850;padding:6px 10px;border-radius:999px}
+.balcard h2{font-size:44px;letter-spacing:-.035em;margin:12px 0 2px;font-weight:880;font-stretch:112%;font-variant-numeric:tabular-nums;position:relative;z-index:1;line-height:1.04;word-break:break-all}
+.balmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.balmeta p{color:#d9ceff;font-size:14.5px;font-weight:620}
+.ethchip{background:rgba(198,242,78,.18);border:1px solid rgba(198,242,78,.45);color:var(--lime);font-size:12px;font-weight:850;padding:5px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+.spark{position:relative;z-index:1;margin-top:12px;display:block;width:100%;height:40px}
+.spark path.line{fill:none;stroke:var(--lime);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2s ease forwards .3s}
+.spark path.area{fill:rgba(198,242,78,.16)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px;position:relative;z-index:1}
+.actions button{background:none;border:0;color:#fff;display:grid;gap:7px;place-items:center;font-weight:800;font-size:13px;padding:2px 0}
+.actions .ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);transition:transform .16s,background .16s}
+.actions button:active .ic{transform:scale(.9);background:rgba(198,242,78,.3)}
+.actions svg{width:23px;height:23px;fill:none;stroke:var(--lime);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.btn{background:linear-gradient(135deg,#7c3aed,var(--pur) 55%,#5b21d6);color:#fff;border:0;border-radius:15px;padding:14px 18px;font-weight:850;cursor:pointer;font-size:15px;box-shadow:0 14px 30px rgba(106,45,245,.38),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.small{padding:10px 15px;border-radius:12px;font-size:14px}
+.btn.ghost{background:rgba(255,255,255,.07);box-shadow:none;border:1px solid rgba(255,255,255,.18);color:#fff}
+.rowbtns{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;margin-top:16px;position:relative;z-index:1}
+.rowbtns .btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:15px 8px;font-size:14.5px}
+#connectBtn{background:#fff;color:#3b1478;box-shadow:0 16px 34px rgba(10,4,32,.4)}
+form.inline{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1}
+input,select{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;color:#fff;padding:13px 15px;font-size:15px;min-width:0;width:100%;outline:none}
+input:focus,select:focus{border-color:var(--lime);background:rgba(255,255,255,.12)}
+input::placeholder{color:#8d86b3}
+select option{color:#171321}
+.micro{color:#9790ba;font-size:12.5px;line-height:1.58;margin-top:14px}
+.balcard .micro{color:#cfc4f5;display:flex;gap:8px;align-items:flex-start;position:relative;z-index:1}
+.balcard .micro svg{flex:none;margin-top:1px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}
+.qcard{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:14px 12px;text-align:left;color:var(--txt)}
+.qcard small{display:block;color:var(--mut);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qcard b{display:block;font-size:21px;font-weight:900;margin-top:5px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qcard span{color:var(--lime);font-size:12px;font-weight:800}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 2px 10px}
+.sec b{font-size:17px;font-weight:850;letter-spacing:-.01em}
+.sec span,.sec button{color:var(--mut);font-size:12.5px}
+.sec button{background:none;border:0;font-weight:850;color:#b79aff;cursor:pointer}
+.rows{display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid rgba(255,255,255,.07);border-radius:19px;background:rgba(255,255,255,.04);color:var(--txt);text-align:left;width:100%;font:inherit;animation:rise .45s both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.row:active{transform:scale(.985)}
+.tok{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;color:#fff;overflow:hidden;background:linear-gradient(150deg,var(--pur2),var(--pur));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}
+.tok img{width:100%;height:100%;object-fit:cover}
+.row .mid{min-width:0;flex:1}
+.row b{display:block;font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .mid span{color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;margin-top:2px}
+.row .amt{margin-left:auto;text-align:right;display:grid;gap:4px;justify-items:end;flex:none}
+.up{color:var(--grn);font-weight:780;font-size:13px}.dn{color:var(--red);font-weight:780;font-size:13px}
+.chip{font-size:11.5px;font-weight:880;padding:5px 10px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip.g{background:rgba(46,230,168,.16);color:var(--grn)}.chip.a{background:rgba(255,184,77,.16);color:var(--amb)}.chip.r{background:rgba(255,107,129,.16);color:var(--red)}
+.viewhead{margin:4px 0 6px}
+.viewhead h2{font-size:30px;font-weight:900;font-stretch:114%;letter-spacing:-.03em}
+.viewhead p{color:var(--mut);line-height:1.55;margin-top:6px;font-size:14.5px}
+.bouncecard{margin-top:14px;border-radius:28px;padding:20px 18px 18px;text-align:center;position:relative;overflow:hidden;border:1px solid rgba(198,242,78,.42);background:radial-gradient(110% 90% at 50% -10%,rgba(198,242,78,.28),transparent 55%),radial-gradient(100% 100% at 100% 110%,rgba(106,45,245,.65),transparent 60%),linear-gradient(165deg,#241741,#140f24 68%);box-shadow:0 24px 48px rgba(10,6,24,.45)}
+.bouncestage{position:relative;height:132px;display:grid;place-items:center}
+.bouncestage .ring{position:absolute;border:1.5px dashed rgba(198,242,78,.4);border-radius:50%;animation:spin 22s linear infinite}
+.bouncestage .r1{width:128px;height:128px}.bouncestage .r2{width:96px;height:96px;animation-direction:reverse;border-color:rgba(178,148,255,.45)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#bounceCoin{border:0;background:transparent;position:relative;z-index:1;padding:0;border-radius:50%;animation:bounceCoin 2.4s cubic-bezier(.3,1.4,.4,1) infinite}
+#bounceCoin img{border-radius:50%;box-shadow:0 20px 38px rgba(106,45,245,.65),0 0 0 3px rgba(255,255,255,.16);display:block}
+#bounceCoin:active{transform:scale(.92)}
+@keyframes bounceCoin{0%,100%{transform:translateY(6px) scale(1.02,.96)}38%{transform:translateY(-16px) scale(.98,1.03)}62%{transform:translateY(4px) scale(1.03,.95)}}
+.bouncefloor{position:absolute;bottom:8px;width:96px;height:14px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(198,242,78,.5),transparent 70%);animation:floorPulse 2.4s ease-in-out infinite}
+@keyframes floorPulse{0%,100%{transform:scaleX(1.12);opacity:.95}38%{transform:scaleX(.72);opacity:.45}}
+.bounceeyebrow{font-family:ui-monospace,monospace;font-size:10.5px;font-weight:850;letter-spacing:.24em;color:var(--lime)}
+.bouncecard h3{font-size:52px;line-height:1;letter-spacing:-.04em;font-weight:900;font-stretch:114%;margin-top:8px;font-variant-numeric:tabular-nums}
+.bouncecard h3 small{font-size:15px;color:#b9b2d4;margin-left:8px;font-weight:750}
+.bouncechips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:14px}
+.bouncechips span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:780;color:#e9e4fb}
+.bouncebar{height:9px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:16px}
+.bouncebar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pur2),var(--lime));transition:width .8s cubic-bezier(.2,.9,.25,1)}
+.bouncenext{color:var(--mut);font-size:12.5px;margin-top:8px;font-variant-numeric:tabular-nums}
+.claimbtn{margin-top:16px;width:100%;border:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 8px 8px 22px;border-radius:999px;background:#fff;color:#241741;font-size:16px;font-weight:900;box-shadow:0 18px 36px rgba(0,0,0,.35);transition:transform .2s,opacity .2s}
+.claimbtn i{font-style:normal;width:42px;height:42px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-size:17px}
+.claimbtn:active:not(:disabled){transform:scale(.98)}
+.claimbtn:disabled{opacity:.55;cursor:default}
+.bouncecard .micro{text-align:center}
+.earnrows{display:grid;gap:8px;margin-top:14px}
+.earnrows div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 15px;border:1px solid rgba(255,255,255,.08);border-radius:17px;background:rgba(255,255,255,.04)}
+.earnrows b{font-size:14.5px;font-weight:800}
+.earnrows span{color:var(--lime);font-size:12.5px;font-weight:850;white-space:nowrap;font-variant-numeric:tabular-nums}
+.shieldnote{display:flex;gap:8px;align-items:flex-start}
+.shieldnote svg{flex:none;margin-top:1px}
+.verdict{margin-top:16px;border-radius:26px;padding:21px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1)}
+.verdict p{color:var(--mut);line-height:1.58;margin-top:8px}
+.vtop{display:flex;gap:16px;align-items:center}
+.score{width:80px;height:80px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative}
+.score i{position:absolute;inset:7px;border-radius:50%;background:#17132a}
+.score b{position:relative;font-size:25px;font-variant-numeric:tabular-nums}
+.checks{display:grid;gap:11px;margin-top:18px;font-size:14.5px}
+.checks div{display:flex;justify-content:space-between;gap:14px}
+.checks span{color:var(--mut);text-align:right}
+.alertform{display:grid;gap:9px;margin-top:14px}
+.del{background:rgba(255,107,129,.14);color:var(--red);border:0;border-radius:10px;padding:8px 11px;font-weight:800}
+.profilecard{border:1px solid var(--line);background:var(--panel);border-radius:26px;padding:20px;text-align:center;margin-top:14px}
+.profilecard .avatar{width:84px;height:84px;font-size:34px;margin:0 auto}
+.profilecard h3{font-size:22px;font-weight:900;margin-top:14px}
+.profilecard p{color:var(--mut);font-size:13.5px;margin-top:5px;word-break:break-all;line-height:1.55}
+.menurows{display:grid;gap:8px;margin-top:14px}
+.menurows button,.menurows a{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(255,255,255,.04);color:var(--txt);text-decoration:none;font-size:15px;font-weight:780;text-align:left;width:100%}
+.menurows .mi{width:40px;height:40px;border-radius:13px;flex:none;display:grid;place-items:center;background:rgba(139,92,246,.2);color:var(--lime)}
+.menurows .mi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.menurows span{margin-left:auto;color:var(--mut);font-size:13px;font-weight:700}
+.dock{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(24,18,42,.94);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.14);border-radius:27px;display:flex;align-items:stretch;padding:8px 6px;z-index:20;box-shadow:0 24px 48px rgba(0,0,0,.5)}
+.dock button{flex:1;min-width:0;background:none;border:0;color:#8b85ab;font-weight:780;display:grid;gap:3px;place-items:center;font-size:10.5px;padding:6px 2px;border-radius:17px;transition:color .15s,background .15s}
+.dock svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dock button.on{color:#171321;background:var(--lime)}
+.dock button:active{transform:scale(.94)}
+.sheetwrap{position:absolute;inset:0;background:rgba(8,6,16,.68);backdrop-filter:blur(6px);z-index:30;display:flex;align-items:flex-end}
+.sheet{background:#1e1830;border-radius:30px 30px 0 0;padding:28px 22px calc(28px + env(safe-area-inset-bottom));width:100%;position:relative;animation:up .34s cubic-bezier(.2,1.15,.3,1);border-top:1px solid rgba(255,255,255,.14)}
+@keyframes up{from{transform:translateY(70px);opacity:0}}
+.sheet h3{font-size:21px;margin-bottom:8px;font-weight:850}
+.sheet p{color:var(--mut);line-height:1.58}
+.sheet .addrbox{background:rgba(255,255,255,.06);border:1px dashed rgba(198,242,78,.55);border-radius:14px;padding:14px;font-family:ui-monospace,monospace;font-size:13.5px;word-break:break-all;margin:14px 0}
+.sheet form{display:grid;gap:10px;margin-top:14px}
+.sheetx{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:20px}
+#toast{position:absolute;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translate(-50%,90px);background:#fff;color:#241741;padding:13px 20px;border-radius:14px;font-weight:850;z-index:60;transition:transform .3s;max-width:92%;text-align:center;box-shadow:0 20px 44px rgba(0,0,0,.4);opacity:0;pointer-events:none}
+#toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:380px){.balcard h2{font-size:37px}.actions .ic{width:50px;height:50px}.netpill{display:none}.dock button{font-size:9.5px}.bouncecard h3{font-size:46px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="topbar">
+  <img class="logo" src="/img/logo-v2.png" width="42" height="42" alt="Kinetic Wallet">
+  <span class="wm"><b>kinetic<em>.</em></b><small data-i18n="brandSub">wallet for Ink</small></span>
+  <span class="netpill"><i></i>Ink · 57073</span>
+  <div class="lang" role="group" aria-label="Language"><button id="langEn" class="on">EN</button><button id="langZh">中文</button></div>
+</header>
+
+<main id="main">
+<!-- WALLET -->
+<section class="view" id="view-wallet">
+  <div class="greet">
+    <span class="avatar" id="avatarTop">K</span>
+    <div class="who"><b id="hello">Kinetic Wallet</b><span id="addrLabel" data-i18n="noWallet">No wallet connected · Ink</span></div>
+    <button class="iconbtn" id="alertBell" aria-label="Alerts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><i id="bellCount" hidden>0</i></button>
+  </div>
+  <div class="balcard">
+    <div class="baltop"><small data-i18n="balLabel">Wallet balance</small><span class="lockchip"><svg width="11" height="12" viewBox="0 0 12 14" fill="none" stroke="#c6f24e" stroke-width="1.8"><rect x="1" y="6" width="10" height="7" rx="2"/><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6"/></svg><span data-i18n="readOnlyChip">READ-ONLY</span></span></div>
+    <h2 id="balance">- ETH</h2>
+    <div class="balmeta"><p id="balanceUsd" data-i18n="balHint">Connect or paste an Ink address</p><span class="ethchip" id="ethPrice" hidden></span></div>
+    <svg class="spark" viewBox="0 0 360 44" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M0 36 C40 34 58 22 92 26 S150 38 186 24 S262 6 300 14 S344 20 360 8 L360 44 L0 44 Z"/><path class="line" d="M0 36 C40 34 58 22 92 26 S150 38 186 24 S262 6 300 14 S344 20 360 8"/></svg>
+    <div class="actions">
+      <button data-act="send"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><span data-i18n="send">Send</span></button>
+      <button data-act="receive"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></span><span data-i18n="receive">Receive</span></button>
+      <button data-act="swap"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg></span><span data-i18n="swap">Swap</span></button>
+      <button data-act="check"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span data-i18n="check">Check</span></button>
+    </div>
+    <div class="rowbtns">
+      <button class="btn" id="connectBtn"><span data-i18n="connect">Connect wallet</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="btn ghost" id="pasteBtn" data-i18n="paste">Paste address</button>
+    </div>
+    <form id="addrForm" class="inline" hidden>
+      <input id="addrInput" autocomplete="off" placeholder="0x… Ink address" aria-label="Ink address">
+      <button class="btn small" type="submit" data-i18n="view">View</button>
+    </form>
+    <p class="micro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c6f24e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span data-i18n="readOnly">Read-only only. Kinetic never asks for a seed phrase and never signs for you.</span></p>
+  </div>
+  <div class="quick">
+    <button class="qcard" data-go="bounce"><small data-i18n="qPoints">Points</small><b id="qPoints">0</b><span id="qStreak">🔥 0</span></button>
+    <button class="qcard" data-go="alerts"><small data-i18n="tabAlerts">Alerts</small><b id="qAlerts">0</b><span data-i18n="qWatching">watching</span></button>
+    <button class="qcard" data-go="verdict"><small data-i18n="tabVerdict">Verdict</small><b>0–99</b><span data-i18n="qScore">risk score</span></button>
+  </div>
+  <div class="sec"><b data-i18n="trending">Trending on Ink</b><button data-go="discover" data-i18n="seeAll">See all</button></div>
+  <div id="tokenPreview" class="rows"></div>
+</section>
+
+<!-- BOUNCE -->
+<section class="view" id="view-bounce" hidden>
+  <div class="viewhead"><h2>Auto Bounce</h2><p data-i18n="bounceSub">Farm points automatically from Ink wallet activity, balance, verdicts, and alerts.</p></div>
+  <div class="bouncecard">
+    <div class="bouncestage"><span class="ring r1"></span><span class="ring r2"></span>
+      <button id="bounceCoin" type="button" aria-label="Auto Bounce"><img src="/img/logo-v2.png" width="92" height="92" alt=""></button>
+      <span class="bouncefloor"></span></div>
+    <p class="bounceeyebrow" data-i18n="bounceEyebrow">AUTO BOUNCE · POINTS FARMING</p>
+    <h3><span id="bouncePoints">0</span><small data-i18n="pointsUnit">points</small></h3>
+    <div class="bouncechips">
+      <span>🔥 <b id="bounceStreak">0</b> <span data-i18n="streakUnit">day streak</span></span>
+      <span id="bounceLevel">Level 1</span>
+      <span id="bounceState" data-i18n="bounceReady">Ready today</span>
+    </div>
+    <div class="bouncebar" aria-hidden="true"><i id="bounceBarFill"></i></div>
+    <p class="bouncenext" id="bounceNext"></p>
+    <button class="claimbtn" id="bounceClaim" type="button"><span data-i18n="claimToday">Claim today</span><i aria-hidden="true">●</i></button>
+    <p class="micro" id="bounceHint" data-i18n="bounceHint">Connect or paste an Ink wallet first.</p>
+  </div>
+  <div class="earnrows">
+    <div><b data-i18n="earnDaily">Daily Auto Bounce</b><span data-i18n="earnDailyPts">100+ pts</span></div>
+    <div><b data-i18n="earnActivity">Ink activity + balance</b><span data-i18n="earnActivityPts">up to 100 pts</span></div>
+    <div><b data-i18n="earnVerdict">Verdict checks</b><span data-i18n="earnVerdictPts">10 pts · max 5/day</span></div>
+    <div><b data-i18n="earnAlert">Price alerts</b><span data-i18n="earnAlertPts">15 pts · max 3/day</span></div>
+  </div>
+  <p class="micro shieldnote"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c6f24e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span data-i18n="antiBot">Anti-bot backend: IP, device, wallet, and Telegram rate limits. One claim per wallet, device, and Telegram account each day.</span></p>
+  <p class="micro" data-i18n="allocationNote">Allocation rule: your points share of a published points pool at snapshot. Pool size and token contract stay unpublished until launch, so no allocation amount is promised here.</p>
+</section>
+
+<!-- DISCOVER -->
+<section class="view" id="view-discover" hidden>
+  <div class="viewhead"><h2 data-i18n="tabDiscover">Discover</h2><p data-i18n="discoverSub">Live Ink launches with instant risk scores. Tap any token for a full verdict.</p></div>
+  <div class="sec"><b data-i18n="trending">Trending on Ink</b><span id="feedState">…</span></div>
+  <div id="tokenList" class="rows"></div>
+  <button class="btn ghost" id="refreshFeed" style="width:100%;margin-top:14px" data-i18n="refresh">Refresh feed</button>
+  <p class="micro" data-i18n="feedNote">Live market snapshot from GeckoTerminal, cached on device for 3 hours to respect rate limits. Example tokens are public Ink market tokens.</p>
+</section>
+
+<!-- VERDICT -->
+<section class="view" id="view-verdict" hidden>
+  <div class="viewhead"><h2 data-i18n="f1t">Agent Verdict</h2><p data-i18n="verdictSub">Paste any Ink contract. Kinetic reads pool depth, volume, traders, buy pressure, clone risk, and exit reality.</p></div>
+  <form id="verdictForm" class="inline" style="margin-top:14px">
+    <input id="caInput" autocomplete="off" placeholder="Paste Ink contract 0x…" aria-label="Ink contract address">
+    <button class="btn small" type="submit" data-i18n="check">Check</button>
+  </form>
+  <div id="verdictBox" class="verdict">
+    <b data-i18n="f1t">Agent Verdict</b>
+    <p data-i18n="verdictEmpty">Paste a contract, or tap a trending token. Score uses pool depth, 24h volume, unique traders, buy pressure, and pool age.</p>
+  </div>
+</section>
+
+<!-- ALERTS -->
+<section class="view" id="view-alerts" hidden>
+  <div class="viewhead"><h2 data-i18n="priceAlerts">Price alerts</h2><p data-i18n="alertsSub">Watch Ink tokens and get pinged inside this app when price crosses your target.</p></div>
+  <div class="sec"><b data-i18n="yourAlerts">Your alerts</b><button id="notifyBtn" data-i18n="enableNotif">Enable notifications</button></div>
+  <form id="alertForm" class="alertform">
+    <input id="alertCa" autocomplete="off" placeholder="Contract 0x…" aria-label="Alert contract">
+    <select id="alertDir" aria-label="Direction"><option value="above" data-i18n="risesAbove">rises above $</option><option value="below" data-i18n="fallsBelow">falls below $</option></select>
+    <input id="alertPrice" inputmode="decimal" placeholder="0.001" aria-label="Target price in dollars">
+    <button class="btn" type="submit" data-i18n="addAlert">Add alert</button>
+  </form>
+  <div id="alertList" class="rows" style="margin-top:14px"></div>
+  <p class="micro" data-i18n="alertNote">Alerts live on this device and check on open and refresh.</p>
+</section>
+
+<!-- PROFILE -->
+<section class="view" id="view-profile" hidden>
+  <div class="viewhead"><h2 data-i18n="tabProfile">Profile</h2><p data-i18n="profileSub">Telegram identity, wallet, points, language, and links in one place.</p></div>
+  <div class="profilecard">
+    <span class="avatar" id="avatarProfile">K</span>
+    <h3 id="profileName">Kinetic Wallet</h3>
+    <p id="profileMeta" data-i18n="profileWeb">Web session · open inside Telegram for full Mini App identity</p>
+    <p id="profileWallet" data-i18n="noWallet">No wallet connected · Ink</p>
+  </div>
+  <div class="quick">
+    <button class="qcard" data-go="bounce"><small data-i18n="qPoints">Points</small><b id="pPoints">0</b><span id="pLevel">Level 1</span></button>
+    <button class="qcard" data-go="bounce"><small data-i18n="streakUnit">day streak</small><b id="pStreak">0</b><span>🔥</span></button>
+    <button class="qcard" data-go="alerts"><small data-i18n="tabAlerts">Alerts</small><b id="pAlerts">0</b><span data-i18n="qWatching">watching</span></button>
+  </div>
+  <div class="menurows">
+    <button id="profileConnect"><span class="mi"><svg viewBox="0 0 24 24"><path d="M21 7H5a2 2 0 0 1-2-2v0a2 2 0 0 1 2-2h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-9a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2"/></svg></span><span data-i18n="connect" style="margin:0;color:inherit;font-size:inherit">Connect wallet</span><span>Ink</span></button>
+    <button id="copyWallet"><span class="mi"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span><span data-i18n="copy" style="margin:0;color:inherit;font-size:inherit">Copy address</span><span>0x…</span></button>
+    <button id="clearWallet"><span class="mi"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></span><span data-i18n="disconnect" style="margin:0;color:inherit;font-size:inherit">Disconnect view</span><span data-i18n="readOnlyChip">READ-ONLY</span></button>
+    <a href="https://x.com/kineticwalletHQ" target="_blank" rel="noopener"><span class="mi"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></span>X · @kineticwalletHQ<span>↗</span></a>
+    <a href="/docs"><span class="mi"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/></svg></span><span data-i18n="navDocs" style="margin:0;color:inherit;font-size:inherit">Docs</span><span>↗</span></a>
+    <a href="/terms"><span class="mi"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/></svg></span>Terms of Use<span>↗</span></a>
+    <a href="/privacy"><span class="mi"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Privacy Policy<span>↗</span></a>
+    <a href="/"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18"/></svg></span><span data-i18n="openWeb" style="margin:0;color:inherit;font-size:inherit">Open web version</span><span>↗</span></a>
+  </div>
+  <p class="micro" data-i18n="profileNote">Kinetic is read-only and non-custodial. No seed phrase, no custody, keys stay yours. No Kinetic token contract is published.</p>
+</section>
+</main>
+
+<nav class="dock" aria-label="Kinetic menu">
+  <button class="on" data-view="wallet"><svg viewBox="0 0 24 24"><path d="M21 7H5a2 2 0 0 1-2-2v0a2 2 0 0 1 2-2h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-9a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2"/></svg><span data-i18n="tabWallet">Wallet</span></button>
+  <button data-view="bounce"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M5 21h14M8 17.5h8"/></svg><span data-i18n="tabBounce">Bounce</span></button>
+  <button data-view="discover"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span data-i18n="tabDiscover">Discover</span></button>
+  <button data-view="verdict"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span data-i18n="tabVerdict">Verdict</span></button>
+  <button data-view="alerts"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span data-i18n="tabAlerts">Alerts</span></button>
+  <button data-view="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="tabProfile">Profile</span></button>
+</nav>
+
+<div class="sheetwrap" id="sheetWrap" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <button class="sheetx" id="sheetX" aria-label="Close">×</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="/js/miniapp.js?v=1"></script>
+</body>
+</html>
