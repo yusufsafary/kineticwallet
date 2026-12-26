@@ -1,12 +1,13 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const RPC='https://rpc-gel.inkonchain.com';
 const GT='https://api.geckoterminal.com/api/v2/networks/ink';
+const API='https://kinetic-api.houseartbase.workers.dev';
 const CACHE_KEY='kinetic_trending_v2', CACHE_MS=3*60*60*1000;
 const EXCLUDE=new Set(['SYNTH','TOOT','AGENT','NOIR','CITY','CINE','GRAPH','AGX20','SNOW']);
-let pools=[], ethUsd=0, currentAddr='', lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('kinetic_lang')||((navigator.language||'').startsWith('zh')?'zh':'en');
+let pools=[], ethUsd=0, currentAddr='', bounce={points:0,streak:0,claimedToday:false}, lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('kinetic_lang')||((navigator.language||'').startsWith('zh')?'zh':'en');
 const I18N={
-en:{brandSub:'wallet for Ink',navDocs:'Docs',navAbout:'About',connect:'Connect wallet',eyebrow:'TELEGRAM MINI APP · INK NATIVE · EN / 中文',h1a:'Money that',h1b:'checks itself.',sub:'A living Ink wallet inside Telegram. View any wallet, read a verdict before any swap, spot clones, and see real exit depth. No seed phrase. No custody. Keys stay yours.',f1t:'Agent Verdict',f1p:'Score, status, plain reasons from live pool depth, volume, traders, age.',f2t:'Clone Shield',f2p:'Duplicate tickers flagged from live Ink market data before you tap buy.',f3t:'Exit Reality',f3p:'Cash depth and sell pressure first. Headline cap comes last.',f4t:'Smart alerts',f4p:'Watch a token, set a price move, get pinged inside this app.',soonSub:'Telegram Mini App first',tgTitle:'Open Kinetic in Telegram',tgSub:'Mini App link, ready to paste into Telegram or share.',tgOpen:'Open wallet',tgCopy:'Copy Mini App link',tgCopied:'Mini App link copied',tgNote:'Open this page inside Telegram and Kinetic expands as a Mini App. Web version works too.',tgInside:'Running inside Telegram as a Mini App. Wallet view stays read-only.',noWallet:'No wallet connected · Ink',balLabel:'Wallet balance',readOnlyChip:'READ-ONLY',footKeys:'Keys stay yours. No custody, no seed phrase.',footRead:'Read-only · Non-custodial · EN / 中文',balHint:'Connect or paste an Ink address',send:'Send',receive:'Receive',swap:'Swap',check:'Check',paste:'Paste address',view:'View',readOnly:'Read-only only. Kinetic never asks for a seed phrase and never signs for you.',tabDiscover:'Discover',tabVerdict:'Verdict',tabAlerts:'Alerts',trending:'Trending on Ink',feedNote:'Live market snapshot from GeckoTerminal, cached on device for 3 hours to respect rate limits. Example tokens are public Ink market tokens.',verdictEmpty:'Paste a contract, or tap a trending token. Score uses pool depth, 24h volume, unique traders, buy pressure, and pool age.',priceAlerts:'Price alerts',enableNotif:'Enable notifications',risesAbove:'rises above $',fallsBelow:'falls below $',addAlert:'Add alert',alertNote:'Alerts live on this device and check on open and refresh. A Telegram bot push needs a bot token from a bot owner, so no fake push is promised here.',home:'Home',footTag:'Telegram Mini App wallet view for Ink. Read-only, non-custodial.',footProject:'Project',noToken:'No Kinetic token contract is published.',connected:'Wallet connected, read-only',declined:'Connection declined',noInjected:'No injected wallet here. Paste an address for a read-only view.',validAddr:'Paste a valid 0x address',loaded:'Wallet loaded',rpcDown:'Ink RPC unavailable, try again',feedResting:'feed resting',feedRestingMsg:'Market feed resting right now. Verdict by contract still works.',snapshot:'snapshot',liveSnap:'live snapshot · cache 3h',vol:'vol',checking:'Checking contract…',reading:'Reading live Ink pool data.',noPool:'No live pool found',noPoolMsg:'Contract may be new, unlisted, or feed may be resting. Do not trade blind.',validContract:'Paste a valid Ink contract',depth:'depth',volume24:'24h volume',traders24:'Unique traders 24h',buyPressure:'Buy pressure',buys:'buys',sells:'sells',poolAge:'Pool age',underDay:'under 1 day',days:'days',clonePools:'same-ticker pools in snapshot',noTwin:'no twin in snapshot',riskNote:'Score is a risk snapshot, not financial advice. Verify contract',riskNote2:'on Ink explorer before any trade.',watchAlert:'Watch with alert',setTarget:'Set a target price, then add alert',noAlerts:'No alerts yet. Tap a trending token, choose Watch, set a target.',del:'Delete',triggered:'triggered',alertSaved:'Alert saved on this device',addContractPrice:'Add a contract and target price',notifOn:'Notifications on',notifOff:'Notifications not enabled',notifNA:'Notifications unavailable in this browser',alertHit:'Alert triggered',now:'now',hi:'Hi',readOnlyView:'read-only view',inkMainnet:'Read-only view · Ink mainnet',receiveT:'Receive on Ink',receiveP:'Share this Ink address. Only send Ink network assets (chain 57073).',copy:'Copy address',copied:'Address copied',connectFirst:'Connect or paste a wallet first',sendT:'Send ETH on Ink',sendP:'Kinetic prepares a request. Your own wallet reviews and signs. Kinetic never holds keys.',toAddr:'Recipient 0x…',amountEth:'Amount ETH',sendBtn:'Review in my wallet',needInjected:'Sending needs an injected wallet in this browser.',swapT:'Swap with a verdict first',swapP:'Paste a token contract. Kinetic scores risk first, then opens trading on Hookit.',checkSwap:'Check, then trade',openHookit:'Open on Hookit',txSent:'Transaction sent from your wallet'},
-zh:{brandSub:'Ink 动能钱包',navDocs:'文档',navAbout:'关于',connect:'连接钱包',eyebrow:'TELEGRAM 小程序 · INK 原生 · 中文 / EN',h1a:'会自检的',h1b:'链上资金。',sub:'Telegram 里的活态 Ink 钱包。查看任意钱包、兑换前先看研判、识别克隆币、看清真实退出深度。不要助记词，不托管，私钥永远归你。',f1t:'智能研判',f1p:'评分、状态与通俗理由，来自实时池深度、成交量、交易者与池龄。',f2t:'克隆防护',f2p:'点买入之前，先用 Ink 实时市场数据标记同名克隆币。',f3t:'退出真相',f3p:'先看现金深度与卖压，市值标题最后再看。',f4t:'智能提醒',f4p:'关注代币、设定价格异动，在应用内收到提醒。',soonSub:'先上 Telegram 小程序',tgTitle:'在 Telegram 打开 Kinetic',tgSub:'小程序链接，可粘贴到 Telegram 或分享。',tgOpen:'打开钱包',tgCopy:'复制小程序链接',tgCopied:'小程序链接已复制',tgNote:'在 Telegram 内打开本页，Kinetic 会展开为小程序。网页版同样可用。',tgInside:'正在 Telegram 小程序内运行。钱包视图保持只读。',noWallet:'未连接钱包 · Ink',balLabel:'钱包余额',readOnlyChip:'只读',footKeys:'私钥永远归你。不托管，不要助记词。',footRead:'只读 · 非托管 · 中文 / EN',balHint:'连接钱包或粘贴 Ink 地址',send:'发送',receive:'接收',swap:'兑换',check:'检查',paste:'粘贴地址',view:'查看',readOnly:'仅只读。Kinetic 永不索要助记词，也永不替你签名。',tabDiscover:'发现',tabVerdict:'研判',tabAlerts:'提醒',trending:'Ink 热门',feedNote:'GeckoTerminal 实时市场快照，在设备上缓存 3 小时以尊重速率限制。示例均为 Ink 公开市场代币。',verdictEmpty:'粘贴合约，或点一个热门代币。评分依据池深度、24 小时成交量、独立交易者、买压与池龄。',priceAlerts:'价格提醒',enableNotif:'开启通知',risesAbove:'涨破 $',fallsBelow:'跌破 $',addAlert:'添加提醒',alertNote:'提醒保存在本设备，打开与刷新时检查。Telegram 机器人推送需要机器人所有者的令牌，这里不假装推送。',home:'主页',footTag:'Ink 的 Telegram 小程序钱包视图。只读，非托管。',footProject:'项目',noToken:'尚未发布 Kinetic 代币合约。',connected:'钱包已连接，只读',declined:'连接已拒绝',noInjected:'此处没有注入式钱包。粘贴地址即可只读查看。',validAddr:'请粘贴有效的 0x 地址',loaded:'钱包已加载',rpcDown:'Ink RPC 暂不可用，请重试',feedResting:'行情休息中',feedRestingMsg:'市场行情暂时休息。按合约研判仍可使用。',snapshot:'快照',liveSnap:'实时快照 · 缓存 3 小时',vol:'量',checking:'正在检查合约…',reading:'正在读取 Ink 实时池数据。',noPool:'未找到实时池',noPoolMsg:'合约可能太新、未收录，或行情休息中。不要盲目交易。',validContract:'请粘贴有效的 Ink 合约',depth:'深度',volume24:'24 小时成交量',traders24:'24 小时独立交易者',buyPressure:'买压',buys:'买',sells:'卖',poolAge:'池龄',underDay:'不足 1 天',days:'天',clonePools:'个同名池在快照中',noTwin:'快照中无同名币',riskNote:'评分只是风险快照，不是投资建议。交易前请在 Ink 浏览器核对合约',riskNote2:'。',watchAlert:'关注并设提醒',setTarget:'设定目标价，再添加提醒',noAlerts:'还没有提醒。点一个热门代币，选择关注，设定目标。',del:'删除',triggered:'已触发',alertSaved:'提醒已保存在本设备',addContractPrice:'请填写合约与目标价',notifOn:'通知已开启',notifOff:'通知未开启',notifNA:'此浏览器不支持通知',alertHit:'提醒已触发',now:'现价',hi:'你好',readOnlyView:'只读视图',inkMainnet:'只读视图 · Ink 主网',receiveT:'在 Ink 上接收',receiveP:'分享此 Ink 地址。只接收 Ink 网络资产（链 57073）。',copy:'复制地址',copied:'地址已复制',connectFirst:'请先连接或粘贴钱包',sendT:'在 Ink 上发送 ETH',sendP:'Kinetic 只准备请求，由你自己的钱包审核并签名。Kinetic 永不持有私钥。',toAddr:'收款地址 0x…',amountEth:'ETH 数量',sendBtn:'在我的钱包中审核',needInjected:'发送需要此浏览器中有注入式钱包。',swapT:'先研判，再兑换',swapP:'粘贴代币合约。Kinetic 先评分风险，再打开 Hookit 交易。',checkSwap:'先检查，再交易',openHookit:'在 Hookit 打开',txSent:'交易已从你的钱包发出'}};
+en:{brandSub:'wallet for Ink',navDocs:'Docs',navAbout:'About',connect:'Connect wallet',eyebrow:'TELEGRAM MINI APP · INK NATIVE · EN / 中文',h1a:'Money that',h1b:'checks itself.',sub:'A living Ink wallet inside Telegram. View any wallet, read a verdict before any swap, spot clones, see real exit depth, and farm Auto Bounce points toward a future token allocation. No seed phrase. No custody. Keys stay yours.',f1t:'Agent Verdict',f1p:'Score, status, plain reasons from live pool depth, volume, traders, age.',f2t:'Clone Shield',f2p:'Duplicate tickers flagged from live Ink market data before you tap buy.',f3t:'Exit Reality',f3p:'Cash depth and sell pressure first. Headline cap comes last.',f4t:'Smart alerts',f4p:'Watch a token, set a price move, get pinged inside this app.',soonSub:'Telegram Mini App first',tgTitle:'Open Kinetic in Telegram',tgSub:'Mini App link, ready to paste into Telegram or share.',tgOpen:'Open wallet',tgCopy:'Copy Mini App link',tgCopied:'Mini App link copied',tgNote:'Open this page inside Telegram and Kinetic expands as a Mini App. Web version works too.',tgInside:'Running inside Telegram as a Mini App. Wallet view stays read-only.',noWallet:'No wallet connected · Ink',balLabel:'Wallet balance',readOnlyChip:'READ-ONLY',footKeys:'Keys stay yours. No custody, no seed phrase.',footRead:'Read-only · Non-custodial · EN / 中文',balHint:'Connect or paste an Ink address',send:'Send',receive:'Receive',swap:'Swap',check:'Check',paste:'Paste address',view:'View',readOnly:'Read-only only. Kinetic never asks for a seed phrase and never signs for you.',tabDiscover:'Discover',tabVerdict:'Verdict',tabAlerts:'Alerts',trending:'Trending on Ink',feedNote:'Live market snapshot from GeckoTerminal, cached on device for 3 hours to respect rate limits. Example tokens are public Ink market tokens.',verdictEmpty:'Paste a contract, or tap a trending token. Score uses pool depth, 24h volume, unique traders, buy pressure, and pool age.',priceAlerts:'Price alerts',enableNotif:'Enable notifications',risesAbove:'rises above $',fallsBelow:'falls below $',addAlert:'Add alert',alertNote:'Alerts live on this device and check on open and refresh. A Telegram bot push needs a bot token from a bot owner, so no fake push is promised here.',home:'Home',footTag:'Telegram Mini App wallet view for Ink. Read-only, non-custodial.',footProject:'Project',noToken:'No Kinetic token contract is published. Auto Bounce points farm toward a future allocation.',connected:'Wallet connected, read-only',declined:'Connection declined',noInjected:'No injected wallet here. Paste an address for a read-only view.',validAddr:'Paste a valid 0x address',loaded:'Wallet loaded',rpcDown:'Ink RPC unavailable, try again',feedResting:'feed resting',feedRestingMsg:'Market feed resting right now. Verdict by contract still works.',snapshot:'snapshot',liveSnap:'live snapshot · cache 3h',vol:'vol',checking:'Checking contract…',reading:'Reading live Ink pool data.',noPool:'No live pool found',noPoolMsg:'Contract may be new, unlisted, or feed may be resting. Do not trade blind.',validContract:'Paste a valid Ink contract',depth:'depth',volume24:'24h volume',traders24:'Unique traders 24h',buyPressure:'Buy pressure',buys:'buys',sells:'sells',poolAge:'Pool age',underDay:'under 1 day',days:'days',clonePools:'same-ticker pools in snapshot',noTwin:'no twin in snapshot',riskNote:'Score is a risk snapshot, not financial advice. Verify contract',riskNote2:'on Ink explorer before any trade.',watchAlert:'Watch with alert',setTarget:'Set a target price, then add alert',noAlerts:'No alerts yet. Tap a trending token, choose Watch, set a target.',del:'Delete',triggered:'triggered',alertSaved:'Alert saved on this device',addContractPrice:'Add a contract and target price',notifOn:'Notifications on',notifOff:'Notifications not enabled',notifNA:'Notifications unavailable in this browser',alertHit:'Alert triggered',now:'now',hi:'Hi',readOnlyView:'read-only view',inkMainnet:'Read-only view · Ink mainnet',receiveT:'Receive on Ink',receiveP:'Share this Ink address. Only send Ink network assets (chain 57073).',copy:'Copy address',copied:'Address copied',connectFirst:'Connect or paste a wallet first',sendT:'Send ETH on Ink',sendP:'Kinetic prepares a request. Your own wallet reviews and signs. Kinetic never holds keys.',toAddr:'Recipient 0x…',amountEth:'Amount ETH',sendBtn:'Review in my wallet',needInjected:'Sending needs an injected wallet in this browser.',swapT:'Swap with a verdict first',swapP:'Paste a token contract. Kinetic scores risk first, then opens trading on Hookit.',checkSwap:'Check, then trade',openHookit:'Open on Hookit',txSent:'Transaction sent from your wallet',f5t:'Auto Bounce points',f5p:'Connect once. Wallet activity, balance, verdicts, and alerts farm points automatically toward a future token allocation.',tabBounce:'Bounce',bounceEyebrow:'AUTO BOUNCE · POINTS FARMING',pointsUnit:'points',streakUnit:'day streak',bounceReady:'Ready today',bounceDone:'Claimed today',claimToday:'Claim today',claimedBtn:'Claimed · back tomorrow',bounceHint:'Connect or paste an Ink wallet first. Points farm from wallet activity, balance, verdicts, and alerts.',earnDaily:'Daily Auto Bounce',earnDailyPts:'100+ pts',earnActivity:'Ink activity + balance',earnActivityPts:'up to 100 pts',earnVerdict:'Verdict checks',earnVerdictPts:'10 pts · max 5/day',earnAlert:'Price alerts',earnAlertPts:'15 pts · max 3/day',antiBot:'Anti-bot backend: IP, device, wallet, and Telegram rate limits. One claim per wallet, device, and Telegram account each day.',allocationNote:'Allocation rule: your points share of a published points pool at snapshot. Pool size and token contract stay unpublished until launch, so no allocation amount is promised here.',level:'Level',nextLevel:'to next level',bounceEarned:'Auto Bounce +',bounceAlready:'Already claimed today',bounceRate:'Slow down. Anti-bot limit reached, try again soon.',bounceDown:'Points backend resting. Try again soon.',bounceNeedWallet:'Connect or paste an Ink wallet to farm points',bounceReduced:'Web rate applied. Open inside Telegram for full rate once bot verification is live.'},
+zh:{brandSub:'Ink 动能钱包',navDocs:'文档',navAbout:'关于',connect:'连接钱包',eyebrow:'TELEGRAM 小程序 · INK 原生 · 中文 / EN',h1a:'会自检的',h1b:'链上资金。',sub:'Telegram 里的活态 Ink 钱包。查看任意钱包、兑换前先看研判、识别克隆币、看清真实退出深度，并挖自动弹跳积分面向未来代币分配。不要助记词，不托管，私钥永远归你。',f1t:'智能研判',f1p:'评分、状态与通俗理由，来自实时池深度、成交量、交易者与池龄。',f2t:'克隆防护',f2p:'点买入之前，先用 Ink 实时市场数据标记同名克隆币。',f3t:'退出真相',f3p:'先看现金深度与卖压，市值标题最后再看。',f4t:'智能提醒',f4p:'关注代币、设定价格异动，在应用内收到提醒。',soonSub:'先上 Telegram 小程序',tgTitle:'在 Telegram 打开 Kinetic',tgSub:'小程序链接，可粘贴到 Telegram 或分享。',tgOpen:'打开钱包',tgCopy:'复制小程序链接',tgCopied:'小程序链接已复制',tgNote:'在 Telegram 内打开本页，Kinetic 会展开为小程序。网页版同样可用。',tgInside:'正在 Telegram 小程序内运行。钱包视图保持只读。',noWallet:'未连接钱包 · Ink',balLabel:'钱包余额',readOnlyChip:'只读',footKeys:'私钥永远归你。不托管，不要助记词。',footRead:'只读 · 非托管 · 中文 / EN',balHint:'连接钱包或粘贴 Ink 地址',send:'发送',receive:'接收',swap:'兑换',check:'检查',paste:'粘贴地址',view:'查看',readOnly:'仅只读。Kinetic 永不索要助记词，也永不替你签名。',tabDiscover:'发现',tabVerdict:'研判',tabAlerts:'提醒',trending:'Ink 热门',feedNote:'GeckoTerminal 实时市场快照，在设备上缓存 3 小时以尊重速率限制。示例均为 Ink 公开市场代币。',verdictEmpty:'粘贴合约，或点一个热门代币。评分依据池深度、24 小时成交量、独立交易者、买压与池龄。',priceAlerts:'价格提醒',enableNotif:'开启通知',risesAbove:'涨破 $',fallsBelow:'跌破 $',addAlert:'添加提醒',alertNote:'提醒保存在本设备，打开与刷新时检查。Telegram 机器人推送需要机器人所有者的令牌，这里不假装推送。',home:'主页',footTag:'Ink 的 Telegram 小程序钱包视图。只读，非托管。',footProject:'项目',noToken:'尚未发布 Kinetic 代币合约。自动弹跳积分面向未来分配。',connected:'钱包已连接，只读',declined:'连接已拒绝',noInjected:'此处没有注入式钱包。粘贴地址即可只读查看。',validAddr:'请粘贴有效的 0x 地址',loaded:'钱包已加载',rpcDown:'Ink RPC 暂不可用，请重试',feedResting:'行情休息中',feedRestingMsg:'市场行情暂时休息。按合约研判仍可使用。',snapshot:'快照',liveSnap:'实时快照 · 缓存 3 小时',vol:'量',checking:'正在检查合约…',reading:'正在读取 Ink 实时池数据。',noPool:'未找到实时池',noPoolMsg:'合约可能太新、未收录，或行情休息中。不要盲目交易。',validContract:'请粘贴有效的 Ink 合约',depth:'深度',volume24:'24 小时成交量',traders24:'24 小时独立交易者',buyPressure:'买压',buys:'买',sells:'卖',poolAge:'池龄',underDay:'不足 1 天',days:'天',clonePools:'个同名池在快照中',noTwin:'快照中无同名币',riskNote:'评分只是风险快照，不是投资建议。交易前请在 Ink 浏览器核对合约',riskNote2:'。',watchAlert:'关注并设提醒',setTarget:'设定目标价，再添加提醒',noAlerts:'还没有提醒。点一个热门代币，选择关注，设定目标。',del:'删除',triggered:'已触发',alertSaved:'提醒已保存在本设备',addContractPrice:'请填写合约与目标价',notifOn:'通知已开启',notifOff:'通知未开启',notifNA:'此浏览器不支持通知',alertHit:'提醒已触发',now:'现价',hi:'你好',readOnlyView:'只读视图',inkMainnet:'只读视图 · Ink 主网',receiveT:'在 Ink 上接收',receiveP:'分享此 Ink 地址。只接收 Ink 网络资产（链 57073）。',copy:'复制地址',copied:'地址已复制',connectFirst:'请先连接或粘贴钱包',sendT:'在 Ink 上发送 ETH',sendP:'Kinetic 只准备请求，由你自己的钱包审核并签名。Kinetic 永不持有私钥。',toAddr:'收款地址 0x…',amountEth:'ETH 数量',sendBtn:'在我的钱包中审核',needInjected:'发送需要此浏览器中有注入式钱包。',swapT:'先研判，再兑换',swapP:'粘贴代币合约。Kinetic 先评分风险，再打开 Hookit 交易。',checkSwap:'先检查，再交易',openHookit:'在 Hookit 打开',txSent:'交易已从你的钱包发出',f5t:'自动弹跳积分',f5p:'连接一次即可。钱包活跃度、余额、研判与提醒会自动挖积分，面向未来代币分配。',tabBounce:'弹跳',bounceEyebrow:'自动弹跳 · 积分挖矿',pointsUnit:'积分',streakUnit:'天连签',bounceReady:'今日可领',bounceDone:'今日已领',claimToday:'领取今日积分',claimedBtn:'已领取 · 明天再来',bounceHint:'先连接或粘贴 Ink 钱包。积分来自钱包活跃度、余额、研判与提醒。',earnDaily:'每日自动弹跳',earnDailyPts:'100+ 分',earnActivity:'Ink 活跃度 + 余额',earnActivityPts:'最高 100 分',earnVerdict:'研判检查',earnVerdictPts:'10 分 · 每日最多 5 次',earnAlert:'价格提醒',earnAlertPts:'15 分 · 每日最多 3 次',antiBot:'防机器人后端：IP、设备、钱包与 Telegram 限流。每个钱包、设备与 Telegram 账号每天限领一次。',allocationNote:'分配规则：快照时按你的积分占已公布积分池的比例分配。积分池规模与代币合约在上线前不公布，这里不承诺分配数量。',level:'等级',nextLevel:'升到下一级',bounceEarned:'自动弹跳 +',bounceAlready:'今日已领取',bounceRate:'慢一点。已触发防机器人限流，请稍后再试。',bounceDown:'积分后端休息中，请稍后再试。',bounceNeedWallet:'连接或粘贴 Ink 钱包即可挖积分',bounceReduced:'已按网页费率计算。机器人验证上线后，在 Telegram 内打开可享全额。'}};
 const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;
 function applyLang(){
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';
@@ -16,6 +17,7 @@ function applyLang(){
   if(!currentAddr)$('#addrLabel').textContent=t('noWallet');
   if(pools.length)renderTokens();
   renderAlerts();
+  renderBounce();
 }
 $('#langEn').onclick=()=>{lang='en';applyLang()};
 $('#langZh').onclick=()=>{lang='zh';applyLang()};
@@ -36,6 +38,7 @@ async function showBalance(addr){
   requestAnimationFrame(tick);
   $('#balanceUsd').textContent=ethUsd?('≈ '+fmtUsd(eth*ethUsd)+' · '+t('readOnlyView')):t('inkMainnet');
   localStorage.setItem('kinetic_addr',addr);
+  bounceSync(false);
 }
 async function connect(){
   if(window.ethereum){
@@ -151,6 +154,7 @@ function renderVerdict(p,tk){
       <a class="btn ghost small" style="text-decoration:none" target="_blank" rel="noopener" href="https://explorer.inkonchain.com/address/${esc(tk.addr)}">Explorer</a>
     </div>`;
   $('#caInput').value=tk.addr;
+  bounceAction('verdict',tk.addr);
   const wb=$('#watchBtn');if(wb)wb.onclick=()=>{switchTab('alerts');$('#alertCa').value=tk.addr;$('#alertPrice').value=(+a.base_token_price_usd||0).toPrecision(4);toast(t('setTarget'))};
 }
 $('#verdictForm').onsubmit=async e=>{
@@ -168,7 +172,7 @@ $('#verdictForm').onsubmit=async e=>{
 };
 function switchTab(name){
   $$('.tabs button,.dock button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));const tb=$('.tabs');if(tb)tb.dataset.active=name;
-  ['discover','verdict','alerts'].forEach(n=>$('#tab-'+n).hidden=n!==name);
+  ['discover','verdict','bounce','alerts'].forEach(n=>$('#tab-'+n).hidden=n!==name);
 }
 $$('.tabs button,.dock button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 $('#alertBell').onclick=()=>switchTab('alerts');
@@ -183,7 +187,7 @@ function renderAlerts(){
 $('#alertForm').onsubmit=e=>{
   e.preventDefault();const ca=$('#alertCa').value.trim().toLowerCase(),price=parseFloat($('#alertPrice').value);
   if(!/^0x[0-9a-f]{40}$/.test(ca)||!(price>0))return toast(t('addContractPrice'));
-  const a=getAlerts();a.push({ca,dir:$('#alertDir').value,price,hit:false});setAlerts(a);toast(t('alertSaved'));
+  const a=getAlerts();a.push({ca,dir:$('#alertDir').value,price,hit:false});setAlerts(a);toast(t('alertSaved'));bounceAction('alert',ca);
 };
 $('#notifyBtn').onclick=async()=>{
   if(!('Notification' in window))return toast(t('notifNA'));
@@ -207,5 +211,82 @@ async function checkAlerts(){
 applyLang();
 const saved=localStorage.getItem('kinetic_addr');
 loadFeed(false).then(()=>{if(saved&&/^0x[0-9a-fA-F]{40}$/.test(saved))showBalance(saved).catch(()=>{})});
+
+
+/* Auto Bounce farming: server-authoritative points, anti-bot rate limits on backend */
+function deviceId(){
+  let id=localStorage.getItem('kinetic_device');
+  if(!id){id=(crypto.randomUUID?crypto.randomUUID():'d'+Date.now()+Math.random().toString(36).slice(2));localStorage.setItem('kinetic_device',id)}
+  return id;
+}
+function fingerprint(){
+  return [navigator.userAgent,navigator.language,screen.width+'x'+screen.height,
+    Intl.DateTimeFormat().resolvedOptions().timeZone||'',navigator.hardwareConcurrency||''].join('|');
+}
+function bouncePayload(extra){
+  const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
+  return Object.assign({deviceId:deviceId(),fingerprint:fingerprint(),wallet:currentAddr||'',
+    telegramInitData:(tg&&tg.initData)||'',telegramUserId:u?String(u.id):''},extra||{});
+}
+async function bounceApi(path,extra){
+  const r=await fetch(API+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(bouncePayload(extra))});
+  const j=await r.json().catch(()=>({ok:false}));
+  return {status:r.status,j};
+}
+function bounceLevel(points){return Math.floor(Math.sqrt(Math.max(0,points)/250))+1}
+function renderBounce(){
+  const ptsEl=$('#bouncePoints');if(!ptsEl)return;
+  ptsEl.textContent=(bounce.points||0).toLocaleString(lang==='zh'?'zh-CN':'en-US');
+  $('#bounceStreak').textContent=bounce.streak||0;
+  const lv=bounceLevel(bounce.points||0);
+  $('#bounceLevel').textContent=t('level')+' '+lv;
+  $('#bounceState').textContent=bounce.claimedToday?t('bounceDone'):t('bounceReady');
+  const cur=Math.pow(lv-1,2)*250,next=Math.pow(lv,2)*250;
+  const pct=Math.min(100,Math.max(0,((bounce.points||0)-cur)/(next-cur)*100));
+  $('#bounceBarFill').style.width=pct+'%';
+  $('#bounceNext').textContent=Math.max(0,next-(bounce.points||0)).toLocaleString()+' '+t('pointsUnit')+' '+t('nextLevel');
+  const btn=$('#bounceClaim');
+  btn.disabled=!!bounce.claimedToday;
+  btn.querySelector('span').textContent=bounce.claimedToday?t('claimedBtn'):t('claimToday');
+  $('#bounceHint').textContent=currentAddr?t('bounceHint'):t('bounceNeedWallet');
+}
+async function bounceSync(announce){
+  try{
+    const {status,j}=await bounceApi('/bounce/state');
+    if(j&&j.ok){bounce=j;renderBounce()}
+    else if(announce)toast(status===429?t('bounceRate'):t('bounceDown'));
+  }catch(e){if(announce)toast(t('bounceDown'))}
+}
+async function bounceClaim(){
+  if(!currentAddr){toast(t('bounceNeedWallet'));$('#addrForm').hidden=false;$('#addrInput').focus();return}
+  const btn=$('#bounceClaim');btn.disabled=true;
+  try{
+    const {status,j}=await bounceApi('/bounce/claim');
+    if(j&&j.ok){
+      bounce=j;renderBounce();
+      if(j.earned>0){toast(t('bounceEarned')+j.earned+' '+t('pointsUnit'));if(j.breakdown&&j.breakdown.reduced)setTimeout(()=>toast(t('bounceReduced')),3400)}
+      else toast(t('bounceAlready'));
+    }else if(status===429){toast(t('bounceRate'));btn.disabled=false}
+    else if(status===409){toast(t('bounceAlready'));bounceSync(false)}
+    else{toast(t('bounceDown'));btn.disabled=false}
+  }catch(e){toast(t('bounceDown'));btn.disabled=false}
+}
+async function bounceAction(action,contract){
+  if(!currentAddr||!bounce.claimedToday)return;
+  try{
+    const {j}=await bounceApi('/bounce/action',{action,contract});
+    if(j&&j.ok){bounce=j;renderBounce();if(j.earned>0)toast(t('bounceEarned')+j.earned+' '+t('pointsUnit'))}
+  }catch(e){}
+}
+const bounceClaimBtn=$('#bounceClaim');if(bounceClaimBtn)bounceClaimBtn.onclick=bounceClaim;
+const bounceCoin=$('#bounceCoin');if(bounceCoin)bounceCoin.onclick=()=>{if(tg&&tg.HapticFeedback)try{tg.HapticFeedback.impactOccurred('medium')}catch(e){}bounceClaim()};
+$$('.feat,[data-go]').forEach(el=>el.addEventListener('click',()=>{
+  const go=el.dataset.go;if(!go)return;
+  switchTab(go);
+  if(window.innerWidth<921)$('#wallet').scrollIntoView({behavior:'smooth',block:'start'});
+  if(go==='bounce')bounceSync(false);
+}));
+bounceSync(false);
+if(location.hash==='#bounce')switchTab('bounce');
 
 const copyMiniAppBtn=document.querySelector('#copyMiniApp');if(copyMiniAppBtn)copyMiniAppBtn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('https://kineticwallet.fun');toast(t('tgCopied'))}catch(e){toast('https://kineticwallet.fun')}});
