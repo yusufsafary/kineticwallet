@@ -289,4 +289,4 @@ $$('.feat,[data-go]').forEach(el=>el.addEventListener('click',()=>{
 bounceSync(false);
 if(location.hash==='#bounce')switchTab('bounce');
 
-const copyMiniAppBtn=document.querySelector('#copyMiniApp');if(copyMiniAppBtn)copyMiniAppBtn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('https://kineticwallet.fun');toast(t('tgCopied'))}catch(e){toast('https://kineticwallet.fun')}});
+const copyMiniAppBtn=document.querySelector('#copyMiniApp');if(copyMiniAppBtn)copyMiniAppBtn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('https://kineticwallet.fun/app');toast(t('tgCopied'))}catch(e){toast('https://kineticwallet.fun/app')}});
