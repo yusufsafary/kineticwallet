@@ -15,7 +15,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/archivo-italic-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=4">
+<link rel="stylesheet" href="/css/style.css?v=5">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -48,10 +48,14 @@
     <div class="badge" aria-label="App Store soon"><svg width="24" height="30" viewBox="0 0 384 512" fill="#fff" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on</small><b>App Store</b></span></div>
     <p class="soon">APP SOON<span data-i18n="soonSub">Telegram Mini App first</span></p>
   </div>
+  <div class="tgcta" aria-label="Telegram Mini App">
+    <div><b data-i18n="tgTitle">Open Kinetic in Telegram</b><span data-i18n="tgSub">Mini App link, ready to paste into Telegram or share.</span><code>https://kineticwallet.fun</code></div>
+    <div class="tgbtns"><a class="btn tgopen" href="#wallet" data-i18n="tgOpen">Open wallet</a><button class="btn dark" id="copyMiniApp" type="button" data-i18n="tgCopy">Copy Mini App link</button></div>
+  </div>
   <p class="note" id="tgNote" data-i18n="tgNote">Open this page inside Telegram and Kinetic expands as a Mini App. Web version works too.</p>
 </section>
 
-<section class="phone" aria-label="Kinetic Wallet app">
+<section class="phone" id="wallet" aria-label="Kinetic Wallet app">
   <div class="scr">
     <div class="orbit" aria-hidden="true"><span class="ball"></span></div>
     <div class="statusbar" aria-hidden="true"><span>9:41</span><span class="island"></span><span class="sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".35"/></svg><svg width="16" height="11" viewBox="0 0 16 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="10" r="1.1" fill="#fff" stroke="none"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="rgba(255,255,255,.4)"/><rect x="2" y="2" width="15" height="8" rx="2" fill="#c6f24e"/><path d="M23.5 4v4a2.2 2.2 0 0 0 0-4z" fill="rgba(255,255,255,.4)"/></svg></span></div>
@@ -145,7 +149,7 @@
       <a class="xpill" href="https://x.com/kineticwalletHQ" target="_blank" rel="noopener">𝕏 · @kineticwalletHQ</a>
     </div>
     <div class="footgrid">
-      <div class="fcol"><b data-i18n="footProject">Project</b><a href="/docs" data-i18n="navDocs">Docs</a><a href="/about" data-i18n="navAbout">About</a><a href="https://x.com/kineticwalletHQ" target="_blank" rel="noopener">X · @kineticwalletHQ</a><a href="/skill.md">Agent skill</a><a href="/llms.txt">llms.txt</a></div>
+      <div class="fcol"><b data-i18n="footProject">Project</b><a href="/docs" data-i18n="navDocs">Docs</a><a href="/about" data-i18n="navAbout">About</a><a href="https://x.com/kineticwalletHQ" target="_blank" rel="noopener">X · @kineticwalletHQ</a><a href="/#wallet">Telegram Mini App</a><a href="/skill.md">Agent skill</a><a href="/llms.txt">llms.txt</a></div>
       <div class="fcol"><b>Legal</b><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
       <div class="fcol"><b>Contracts</b><span data-i18n="noToken">No Kinetic token contract is published.</span><span>Chain: Ink · 57073</span><span data-i18n="footKeys">Keys stay yours. No custody, no seed phrase.</span></div>
     </div>
@@ -153,6 +157,6 @@
   </div>
 </footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="/js/app.js?v=4"></script>
+<script src="/js/app.js?v=5"></script>
 </body>
 </html>
