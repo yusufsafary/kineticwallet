@@ -15,7 +15,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/archivo-italic-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=8">
+<link rel="stylesheet" href="/css/style.css?v=9">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -34,7 +34,7 @@
 
 <div class="tape" aria-hidden="true"><div><span>INK <b>57073</b></span><span>AUTO BOUNCE <b>LIVE</b></span><span>AGENT VERDICT <b>0-99</b></span><span>CLONE SHIELD</span><span>EXIT REALITY</span><span>AGENT BOUNCE <b>API + MCP</b></span><span>EN / 中文</span><span>READ-ONLY · NON-CUSTODIAL</span><span>INK <b>57073</b></span><span>AUTO BOUNCE <b>LIVE</b></span><span>AGENT VERDICT <b>0-99</b></span><span>CLONE SHIELD</span><span>EXIT REALITY</span><span>AGENT BOUNCE <b>API + MCP</b></span><span>EN / 中文</span><span>READ-ONLY · NON-CUSTODIAL</span></div></div>
 <main class="layout">
-<section class="hero">
+<section class="hero"><span class="watermark" aria-hidden="true">BOUNCE</span>
   <svg class="traj" viewBox="0 0 560 190" aria-hidden="true"><circle class="ghost" cx="492" cy="52" r="34"/><circle class="ghost" cx="492" cy="52" r="52"/><path d="M6 168 C120 168 150 60 250 60 S380 168 452 96"/><circle class="coin" cx="492" cy="52" r="13"/><path d="M484 60 L500 44" stroke="#171321" stroke-width="3"/></svg>
   <p class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">TELEGRAM MINI APP · INK NATIVE · EN / 中文</span></p>
   <h1><span data-i18n="h1a">Money that</span><br><em data-i18n="h1b">checks itself.</em></h1>
@@ -174,6 +174,41 @@
 </section>
 </main>
 
+<section class="band band-auto" aria-label="Auto Bounce">
+  <svg class="bandtraj" viewBox="0 0 1200 160" aria-hidden="true" preserveAspectRatio="none"><path d="M0 140 C200 140 240 30 420 30 S640 140 820 60 S1080 20 1200 70"/><circle cx="820" cy="60" r="12" class="bcoin"/></svg>
+  <div class="bandin">
+    <p class="bandeye" data-i18n="abEye">AUTO BOUNCE · FARM WHILE YOU HOLD</p>
+    <h2 data-i18n="abTitle">Your wallet bounces. Points stack.</h2>
+    <p class="bandsub" data-i18n="abSub">Connect once inside Telegram. Ink activity, balance, verdicts, and alerts farm points automatically toward a future token allocation. Anti-bot IP, device, wallet, and Telegram limits keep farming human.</p>
+    <div class="steps">
+      <div><i>1</i><b data-i18n="abS1t">Connect once</b><span data-i18n="abS1p">Read-only Ink wallet, no seed phrase.</span></div>
+      <div><i>2</i><b data-i18n="abS2t">Bounce daily</b><span data-i18n="abS2p">Tap claim, streak grows, level rises.</span></div>
+      <div><i>3</i><b data-i18n="abS3t">Share at snapshot</b><span data-i18n="abS3p">Points share of a published pool. No amount promised.</span></div>
+    </div>
+    <button class="bandcta" type="button" data-go="bounce"><span data-i18n="abCta">Start bouncing</span><em aria-hidden="true">●</em></button>
+  </div>
+</section>
+<section class="band band-agent" aria-label="Agent Bounce">
+  <div class="bandin agentgrid">
+    <div>
+      <p class="bandeye lime" data-i18n="agEye">AGENT BOUNCE · API + MCP</p>
+      <h2 data-i18n="agTitle">Your AI agent checks Ink for you.</h2>
+      <p class="bandsub dark" data-i18n="agSub">Verdict, clone check, rug check, wallet monitor, Auto Bounce claim, watchlist, and price alerts as 10 agent tools. Plug Kinetic into any MCP client in one line.</p>
+      <div class="toolchips"><span>kinetic_verdict</span><span>kinetic_clone_check</span><span>kinetic_rug_check</span><span>kinetic_wallet_monitor</span><span>kinetic_bounce_claim</span><span>kinetic_alert_create</span></div>
+      <div class="agentbtns"><button class="bandcta light" type="button" id="copyMcp"><span data-i18n="agCopy">Copy MCP endpoint</span><em aria-hidden="true">↗</em></button><a class="bandlink" href="/skill.md" data-i18n="agSkill">Read agent skill</a></div>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div class="termbar"><i></i><i></i><i></i><span>agent · kinetic mcp</span></div>
+      <pre><b>$</b> kinetic_verdict 0x…
+<span class="tok-k">score</span> <span class="tok-n">91</span> · Watch
+<span class="tok-k">clone</span> twins flagged
+<span class="tok-k">exit</span> depth read live
+<b>$</b> kinetic_bounce_claim
+<span class="tok-l">+points · streak kept ●</span></pre>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="footin">
     <div class="foottop">
@@ -188,10 +223,10 @@
       <div class="fcol"><b>Legal</b><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
       <div class="fcol"><b>Contracts</b><span data-i18n="noToken">No Kinetic token contract is published. Auto Bounce points farm toward a future allocation.</span><span>Chain: Ink · 57073</span><span data-i18n="footKeys">Keys stay yours. No custody, no seed phrase.</span></div>
     </div>
-    <div class="footbar"><span>© 2026 <b>Kinetic Wallet</b></span><span>Ink mainnet · 57073</span><span data-i18n="footRead">Read-only · Non-custodial · EN / 中文</span></div>
+    <div class="footgiant" aria-hidden="true">kinetic.</div><div class="footbar"><span>© 2026 <b>Kinetic Wallet</b></span><span>Ink mainnet · 57073</span><span data-i18n="footRead">Read-only · Non-custodial · EN / 中文</span></div>
   </div>
 </footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="/js/app.js?v=8"></script>
+<script src="/js/app.js?v=9"></script>
 </body>
 </html>
