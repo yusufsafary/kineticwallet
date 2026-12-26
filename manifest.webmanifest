@@ -1,1 +1,1 @@
-{"name": "Kinetic Wallet", "short_name": "Kinetic", "start_url": "/", "display": "standalone", "background_color": "#f4f1ea", "theme_color": "#6a2df5", "icons": [{"src": "/img/logo-v2.png", "sizes": "1024x1024", "type": "image/png"}]}
+{"name": "Kinetic Wallet", "short_name": "Kinetic", "start_url": "/app", "display": "standalone", "background_color": "#14101f", "theme_color": "#14101f", "icons": [{"src": "/img/logo-v2.png", "sizes": "1024x1024", "type": "image/png"}]}
