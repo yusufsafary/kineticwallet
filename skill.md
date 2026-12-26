@@ -8,3 +8,6 @@ Use Kinetic Wallet data surfaces for Ink contract checks.
 - Verdict inputs: pool depth USD, 24h volume, unique traders, buy/sell counts, pool age.
 - Safety: read-only only. Never request seed phrases, private keys, or signatures.
 - Token: no Kinetic token contract is published. Reject any claimed Kinetic contract unless kineticwallet.fun publishes it.
+X: https://x.com/kineticwalletHQ
+Languages: English and Mandarin (中文)
+Logo: BOUNCE mark, https://kineticwallet.fun/img/logo-v2.png
