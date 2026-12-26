@@ -209,3 +209,73 @@ footer{position:relative;z-index:2;background:radial-gradient(90% 160% at 100% 0
  .footbar{flex-direction:column;gap:6px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* v4 mobile-first overflow fix */
+html,body{overflow-x:clip;max-width:100%}
+img,svg{max-width:100%}
+.layout>*{min-width:0}
+.phone{min-width:0}
+.scr{min-width:0}
+.tabs button{min-width:0}
+.row>div{min-width:0}
+.row b,.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:920px){
+ .layout{grid-template-columns:minmax(0,1fr)}
+ .scr{min-height:0}
+}
+@media(max-width:430px){
+ .top{gap:8px;padding:12px 14px}
+ .brand{gap:9px;min-width:0}
+ .brand img{width:40px;height:40px}
+ .wm b{font-size:22px}
+ .topnav{gap:11px;flex:none}
+ .lang button{padding:7px 11px;font-size:12.5px}
+ .layout{padding:6px 12px 64px;gap:30px}
+ .phone{width:100%;border-radius:40px;padding:6px}
+ .phone::before,.phone::after{display:none}
+ .scr{border-radius:34px;padding:12px 12px 98px}
+ .statusbar{padding:2px 4px 12px}
+ .statusbar .island{width:82px;height:24px}
+ .apphead{gap:10px}
+ .apphead img{width:42px;height:42px}
+ .who b{font-size:16px}
+ .who span{font-size:11.5px}
+ .iconbtn{width:42px;height:42px}
+ .balcard{margin-top:16px;padding:18px 15px 16px;border-radius:25px}
+ .baltop small{font-size:10.5px;letter-spacing:.07em}
+ .lockchip{font-size:10px;padding:5px 8px}
+ .balcard h2{font-size:34px;margin-top:10px}
+ .balmeta p{font-size:14px}
+ .spark{height:36px;margin-top:10px}
+ .actions{gap:4px;margin-top:14px}
+ .actions .ic{width:50px;height:50px}
+ .actions button{font-size:12.5px;gap:6px}
+ .rowbtns{grid-template-columns:1.28fr 1fr;gap:8px;margin-top:14px}
+ .rowbtns .btn{font-size:13.5px;padding:14px 5px;gap:5px}
+ .balcard .micro{font-size:12px;margin-top:13px}
+ .tabs{margin-top:18px;border-radius:16px}
+ .tabs button{font-size:14px;padding:11px 2px}
+ .sec{margin:18px 2px 8px}
+ .sec b{font-size:15.5px}
+ .sec span{font-size:11.5px;white-space:nowrap}
+ .dock{left:12px;right:12px;border-radius:25px;padding:9px 8px}
+ .eyebrow{white-space:normal;font-size:9.5px;letter-spacing:.06em;line-height:1.5;padding:7px 12px}
+ h1{font-size:45px;margin-top:20px}
+ .sub{font-size:16px;margin-top:18px}
+ .feats{margin-top:26px}
+ .feats article{gap:14px;padding:15px 0}
+ .store{gap:9px;margin-top:24px}
+ .badge{flex:1 1 140px;min-width:0;padding:9px 12px}
+ .badge b{font-size:17px;white-space:nowrap}
+ .soon{width:100%}
+ .note{margin-top:20px}
+ .footin{padding:42px 16px 0}
+ .footbrand{gap:12px}
+ .footbrand img{width:50px;height:50px}
+ .footbrand .wm b{font-size:29px}
+ .xpill{max-width:100%;font-size:14px;padding:12px 16px;word-break:break-all}
+ .footgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 16px}
+ .fcol{min-width:0}
+ .fcol a,.fcol span{overflow-wrap:anywhere}
+ .page{padding:30px 16px 70px}
+}
