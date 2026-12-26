@@ -16,3 +16,28 @@ Telegram Mini App: https://kineticwallet.fun/app (menu: Wallet, Bounce, Discover
 Auto Bounce: points farming inside Telegram Mini App. Daily claim 100+ points, Ink activity and balance bonuses, verdict and alert points with daily caps. Allocation follows points share of a published pool at snapshot; pool size unpublished.
 Anti-bot: backend rate limits hashed IP, device, wallet, Telegram account. One claim per wallet/device/Telegram per UTC day.
 Points API: https://kinetic-api.houseartbase.workers.dev/health
+
+## Agent Bounce API + MCP
+
+Agent Bounce lets AI agents use Kinetic on Ink: verdict, clone shield, rug check, wallet monitor, Auto Bounce claim, watchlist, price alerts. Read-only. Never request seed phrases, private keys, or signatures.
+
+- MCP endpoint (streamable HTTP, JSON-RPC 2.0): https://kinetic-api.houseartbase.workers.dev/mcp
+- REST base: https://kinetic-api.houseartbase.workers.dev/agent
+- Tool list: GET https://kinetic-api.houseartbase.workers.dev/agent/tools
+- Health: GET https://kinetic-api.houseartbase.workers.dev/health
+
+Tools:
+- kinetic_verdict {contract} -> score 0-99, Watch/Risky/Avoid, reasons, clone twins, exit depth USD, rug risk. REST: POST /agent/verdict
+- kinetic_clone_check {symbolOrContract} -> same-ticker pools in Hookit discover snapshot. REST: POST /agent/clone
+- kinetic_rug_check {contract} -> rugRisk low/medium/high, rugFlags, exit depth. REST: POST /agent/rug
+- kinetic_wallet_monitor {wallet} -> balance ETH, nonce, activity tier, Bounce points/streak. REST: POST /agent/wallet
+- kinetic_bounce_state {wallet, deviceId} -> points, streak, claimedToday. REST: POST /agent/state
+- kinetic_bounce_claim {wallet, deviceId, telegramInitData?} -> daily claim, anti-bot limits apply. REST: POST /agent/claim
+- kinetic_watch_wallet {wallet, label?, action add|list, deviceId} -> server watchlist. REST: POST /agent/watch
+- kinetic_alert_create {contract, direction above|below, priceUsd, deviceId} -> server price alert. REST: POST /agent/alert
+- kinetic_alert_list {deviceId} -> alerts. REST: POST /agent/alerts
+- kinetic_alert_check {deviceId} -> triggered alerts at live price. REST: POST /agent/alert-check
+
+MCP example: POST /mcp {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"kinetic_verdict","arguments":{"contract":"0x..."}}}
+Identity: deviceId is a stable random id per agent install. Claim earns half rate until Telegram identity is verified. One claim per wallet/device/Telegram per UTC day, hashed IP cap, rate limits return 429.
+Data: Hookit discover snapshot primary, GeckoTerminal fallback, Ink RPC for wallet reads. Scores are risk snapshots, not financial advice.
