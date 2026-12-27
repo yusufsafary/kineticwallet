@@ -1,26 +1,26 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="kinetic-build" content="v10-10-20261227-0705">
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="kinetic-build" content="v11-11-20261227-0720">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kinetic Wallet · Ink money, in motion</title>
 <meta name="description" content="Kinetic Wallet is a bilingual Telegram Mini App wallet for Ink. Living portfolio view, Agent Verdict before any swap, Clone Shield, real exit depth, Auto Bounce points farming. Keys stay yours.">
 <meta property="og:title" content="Kinetic Wallet · Ink money, in motion">
 <meta property="og:description" content="Paste any Ink contract. Kinetic checks risk before money moves. English and Mandarin.">
-<meta property="og:image" content="https://kineticwallet.fun/img/logo-v10.png">
+<meta property="og:image" content="https://kineticwallet.fun/img/logo-v11.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@kineticwalletHQ">
 <meta name="theme-color" content="#f4f1ea">
-<link rel="icon" href="/img/logo-v10.png">
-<link rel="manifest" href="/manifest-v10.webmanifest?v=10-20261227-0705">
-<link rel="preload" href="/fonts/archivo-var.woff2?v=10-20261227-0705" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/archivo-italic-var.woff2?v=10-20261227-0705" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style-v10.css?v=10-20261227-0705">
+<link rel="icon" href="/img/logo-v11.png">
+<link rel="manifest" href="/manifest-v11.webmanifest?v=11-20261227-0720">
+<link rel="preload" href="/fonts/archivo-var.woff2?v=11-20261227-0720" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo-italic-var.woff2?v=11-20261227-0720" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style-v11.css?v=11-20261227-0720">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/"><img src="/img/logo-v10.png" width="44" height="44" alt="Kinetic Wallet BOUNCE logo"><span class="wm"><b>kinetic<em>.</em></b><small data-i18n="brandSub">wallet for Ink</small></span></a>
+  <a class="brand" href="/"><img src="/img/logo-v11.png" width="44" height="44" alt="Kinetic Wallet BOUNCE logo"><span class="wm"><b>kinetic<em>.</em></b><small data-i18n="brandSub">wallet for Ink</small></span></a>
   <nav class="topnav">
     <a href="/docs" data-i18n="navDocs">Docs</a>
     <a href="/about" data-i18n="navAbout">About</a>
@@ -39,6 +39,19 @@
   <p class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">TELEGRAM MINI APP · INK NATIVE · EN / 中文</span></p>
   <h1><span data-i18n="h1a">Money that</span><br><em data-i18n="h1b">checks itself.</em></h1>
   <p class="sub" data-i18n="sub">A living Ink wallet inside Telegram. View any wallet, read a verdict before any swap, spot clones, see real exit depth, and farm Auto Bounce points toward a future token allocation. No seed phrase. No custody. Keys stay yours.</p>
+  <div class="herodemo" id="heroDemo" role="group" aria-label="Agent Verdict demo">
+    <div class="hd-left"><small data-i18n="demoEye">AGENT VERDICT · TAP A STATE</small><b><span id="demoScore">91</span><i>/99</i></b><span class="hd-state" id="demoState">Watch</span></div>
+    <div class="hd-right">
+      <div class="hd-bar"><i id="demoBar"></i></div>
+      <div class="hd-chips">
+        <button type="button" data-demo="91" data-state="Watch" data-note="demoWatch" class="on">Watch</button>
+        <button type="button" data-demo="54" data-state="Risky" data-note="demoRisky">Risky</button>
+        <button type="button" data-demo="18" data-state="Avoid" data-note="demoAvoid">Avoid</button>
+      </div>
+      <p id="demoNote" data-i18n="demoWatch">Deep pool, real traders, clean exit. Still verify contract.</p>
+    </div>
+  </div>
+  <div class="herocta"><a class="btn heromain" href="/app"><span data-i18n="tgOpen">Open wallet</span><i aria-hidden="true">↗</i></a><button class="btn ghostdark" type="button" data-go="verdict"><span data-i18n="demoCheck">Check a contract</span></button></div>
   <div class="feats" role="group" aria-label="Kinetic features">
     <button class="feat" type="button" data-go="verdict"><i>01</i><span><b data-i18n="f1t">Agent Verdict</b><p data-i18n="f1p">Score, status, plain reasons from live pool depth, volume, traders, age.</p></span><em aria-hidden="true">↗</em></button>
     <button class="feat" type="button" data-go="verdict"><i>02</i><span><b data-i18n="f2t">Clone Shield</b><p data-i18n="f2p">Duplicate tickers flagged from live Ink market data before you tap buy.</p></span><em aria-hidden="true">↗</em></button>
@@ -63,7 +76,7 @@
     <div class="orbit" aria-hidden="true"><span class="ball"></span></div>
     <div class="statusbar" aria-hidden="true"><span>9:41</span><span class="island"></span><span class="sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".35"/></svg><svg width="16" height="11" viewBox="0 0 16 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="10" r="1.1" fill="#fff" stroke="none"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="rgba(255,255,255,.4)"/><rect x="2" y="2" width="15" height="8" rx="2" fill="#c6f24e"/><path d="M23.5 4v4a2.2 2.2 0 0 0 0-4z" fill="rgba(255,255,255,.4)"/></svg></span></div>
     <div class="apphead">
-      <img src="/img/logo-v10.png" width="46" height="46" alt="">
+      <img src="/img/logo-v11.png" width="46" height="46" alt="">
       <div class="who"><b id="hello">Kinetic Wallet</b><span id="addrLabel" data-i18n="noWallet">No wallet connected · Ink</span></div>
       <span class="netpill"><i></i>Ink · 57073</span>
       <button class="iconbtn" id="alertBell" aria-label="Alerts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><i id="bellCount" hidden>0</i></button>
@@ -120,7 +133,7 @@
       <div class="bouncecard">
         <div class="bouncestage">
           <span class="ring r1"></span><span class="ring r2"></span>
-          <button id="bounceCoin" type="button" aria-label="Auto Bounce"><img src="/img/logo-v10.png" width="92" height="92" alt=""></button>
+          <button id="bounceCoin" type="button" aria-label="Auto Bounce"><img src="/img/logo-v11.png" width="92" height="92" alt=""></button>
           <span class="bouncefloor"></span>
         </div>
         <p class="bounceeyebrow" data-i18n="bounceEyebrow">AUTO BOUNCE · POINTS FARMING</p>
@@ -158,7 +171,7 @@
     </section>
 
     <nav class="dock">
-      <button class="on" data-tab="discover"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="home">Home</span></button>
+      <button class="on" data-tab="discover"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="home">Home</span></button>
       <button data-tab="bounce"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M5 21h14M8 17.5h8"/></svg><span data-i18n="tabBounce">Bounce</span></button>
       <button class="fab" data-tab="verdict" aria-label="Verdict"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
       <button data-tab="alerts"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span data-i18n="tabAlerts">Alerts</span></button>
@@ -213,7 +226,7 @@
   <div class="footin">
     <div class="foottop">
       <div>
-        <div class="footbrand"><img src="/img/logo-v10.png" width="58" height="58" alt="Kinetic Wallet BOUNCE logo"><span class="wm"><b>kinetic<em>.</em></b><small data-i18n="brandSub">wallet for Ink</small></span></div>
+        <div class="footbrand"><img src="/img/logo-v11.png" width="58" height="58" alt="Kinetic Wallet BOUNCE logo"><span class="wm"><b>kinetic<em>.</em></b><small data-i18n="brandSub">wallet for Ink</small></span></div>
         <p class="foottag" data-i18n="footTag">Telegram Mini App wallet view for Ink. Read-only, non-custodial.</p>
       </div>
       <a class="xpill" href="https://x.com/kineticwalletHQ" target="_blank" rel="noopener">𝕏 · @kineticwalletHQ</a>
@@ -227,6 +240,6 @@
   </div>
 </footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="/js/app-v10.js?v=10-20261227-0705"></script>
+<script src="/js/app-v11.js?v=11-20261227-0720"></script>
 </body>
 </html>
