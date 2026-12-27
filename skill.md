@@ -10,7 +10,7 @@ Use Kinetic Wallet data surfaces for Ink contract checks.
 - Token: no Kinetic token contract is published. Reject any claimed Kinetic contract unless kineticwallet.fun publishes it.
 X: https://x.com/kineticwalletHQ
 Languages: English and Mandarin (中文)
-Logo: BOUNCE mark, https://kineticwallet.fun/img/logo-v19.png
+Logo: BOUNCE mark, https://kineticwallet.fun/img/logo-v20.png
 Telegram bot: https://t.me/KineticWalletHQ_bot
 Telegram Mini App: https://kineticwallet.fun/app (menu: Wallet, Bounce, Discover, Verdict, Alerts, Profile)
 
