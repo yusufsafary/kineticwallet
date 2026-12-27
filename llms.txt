@@ -21,3 +21,5 @@ Agent Bounce API + MCP: verdict, clone shield, rug check, wallet monitor, Auto B
 MCP: https://kinetic-api.houseartbase.workers.dev/mcp
 REST tools: https://kinetic-api.houseartbase.workers.dev/agent/tools
 Skill: https://kineticwallet.fun/skill.md
+
+Telegram channel: https://t.me/kineticwalletink
