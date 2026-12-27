@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="kinetic-build" content="30-20261227-1145">
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="kinetic-build" content="31-20261227-1215">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Kinetic Wallet Mini App</title>
 <meta name="description" content="Kinetic Wallet Telegram Mini App for Ink. Wallet, Auto Bounce, Discover, Agent Verdict, alerts, profile.">
-<meta property="og:title" content="Kinetic Wallet Mini App · Ink money, in motion"><meta property="og:description" content="Ink wallet inside Telegram. Verdict before you swap, Clone Shield, real exit depth, Auto Bounce points. English and Mandarin."><meta property="og:image" content="https://kineticwallet.fun/img/logo-v30.png"><meta name="twitter:card" content="summary"><meta name="twitter:site" content="@kineticwalletHQ"><meta name="theme-color" content="#14101f">
-<link rel="icon" href="/img/logo-v30.png">
-<link rel="manifest" href="/manifest-v30.webmanifest?v=30-20261227-1145">
+<meta property="og:title" content="Kinetic Wallet Mini App · Ink money, in motion"><meta property="og:description" content="Ink wallet inside Telegram. Verdict before you swap, Clone Shield, real exit depth, Auto Bounce points. English and Mandarin."><meta property="og:image" content="https://kineticwallet.fun/img/logo-v31.png"><meta name="twitter:card" content="summary"><meta name="twitter:site" content="@kineticwalletHQ"><meta name="theme-color" content="#14101f">
+<link rel="icon" href="/img/logo-v31.png">
+<link rel="manifest" href="/manifest-v31.webmanifest?v=30-20261227-1145">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 @font-face{font-family:Archivo;src:url(/fonts/archivo-var.woff2?v=23-20261227-1030) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
@@ -495,12 +495,35 @@ form.inline .btn{flex:none}
 
 .row .mid span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4;font-size:12.5px}
 .row .amt{display:grid;justify-items:end;gap:5px}
+
+/* ===== v31 mini signature + audit ===== */
+main{padding-bottom:calc(132px + env(safe-area-inset-bottom))!important}
+.balcard{position:relative;overflow:hidden}
+.balcard>*{position:relative;z-index:1}
+.balcard::before{content:"BOUNCE";position:absolute;right:-8px;top:34px;font-family:Archivo,sans-serif;
+  font-style:italic;font-weight:900;font-size:54px;letter-spacing:-.03em;color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,.34);z-index:0;pointer-events:none}
+.balcard::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:3px;border-radius:99px;
+  background:linear-gradient(90deg,var(--lime),transparent 72%)}
+.qcard{border-top:3px solid rgba(198,242,78,.75)}
+.qcard:nth-child(2){border-top-color:#a78bfa}
+.qcard:nth-child(3){border-top-color:#229ed9}
+.avatar{overflow:hidden;padding:0;background:#5b21b6}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.kagrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;
+  border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:14px;background:rgba(255,255,255,.035)}
+.kagrid label{display:grid;gap:7px;min-width:0}
+.kagrid label span{font-size:12px;line-height:1.35;color:#b8b1d6;font-weight:700;white-space:normal}
+.kagrid input{width:100%;min-width:0;min-height:46px}
+@media(max-width:380px){.kagrid{grid-template-columns:1fr}.balcard::before{font-size:42px}}
+.viewhead h2{letter-spacing:-.01em}
+.menurows a,.menurows button{min-height:56px}
 </style>
 </head>
 <body>
 <div id="app">
 <header class="topbar">
-  <img class="logo" src="/img/logo-v30.png" width="42" height="42" alt="Kinetic Wallet">
+  <img class="logo" src="/img/logo-v31.png" width="42" height="42" alt="Kinetic Wallet">
   <span class="wm"><b>kinetic<em>.</em></b><small data-i18n="brandSub">wallet for Ink</small></span>
   <span class="netpill"><i></i>Ink · 57073</span>
   <div class="lang" role="group" aria-label="Language"><button id="langEn" class="on">EN</button><button id="langZh">中文</button></div>
@@ -510,13 +533,13 @@ form.inline .btn{flex:none}
 <!-- WALLET -->
 <section class="view" id="view-wallet">
   <div class="greet">
-    <span class="avatar" id="avatarTop">K</span>
+    <span class="avatar" id="avatarTop"><img src="/img/logo-v31.png" width="48" height="48" alt=""></span>
     <div class="who"><b id="hello">Kinetic Wallet</b><span id="addrLabel" data-i18n="noWallet">No wallet · Ink</span></div>
     <button class="iconbtn" id="alertBell" aria-label="Alerts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><i id="bellCount" hidden>0</i></button>
   </div>
   <div class="balcard">
     <div class="baltop"><small data-i18n="balLabel">Wallet balance</small><button class="balrefresh" id="refreshBal" data-i18n="refreshBal">Refresh balance</button><span class="lockchip"><svg width="11" height="12" viewBox="0 0 12 14" fill="none" stroke="#c6f24e" stroke-width="1.8"><rect x="1" y="6" width="10" height="7" rx="2"/><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6"/></svg><span data-i18n="readOnlyChip">READ-ONLY</span></span></div>
-    <h2 id="balance">- ETH</h2>
+    <h2 id="balance">0.0000 ETH</h2>
     <div class="balmeta"><p id="balanceUsd" data-i18n="balHint">Connect or paste an Ink address</p><span class="ethchip" id="ethPrice" hidden></span></div>
     <svg class="spark" viewBox="0 0 360 44" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M0 36 C40 34 58 22 92 26 S150 38 186 24 S262 6 300 14 S344 20 360 8 L360 44 L0 44 Z"/><path class="line" d="M0 36 C40 34 58 22 92 26 S150 38 186 24 S262 6 300 14 S344 20 360 8"/></svg>
     <div class="actions">
@@ -530,7 +553,7 @@ form.inline .btn{flex:none}
       <button class="btn ghost" id="pasteBtn" data-i18n="paste">Paste address</button>
     </div>
     <form id="addrForm" class="inline" hidden>
-      <input id="addrInput" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="go" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="go" placeholder="0x… Ink address" aria-label="Ink address">
+      <input id="addrInput" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="go" placeholder="0x… Ink address" aria-label="Ink address">
       <button class="btn small" type="submit" data-i18n="view">View</button>
     </form>
     <div id="addrResult" class="addrresult" hidden></div>
@@ -551,7 +574,7 @@ form.inline .btn{flex:none}
   <div class="viewhead"><h2>Auto Bounce</h2><p data-i18n="bounceSub">Farm points automatically from Ink wallet activity, balance, verdicts, and alerts.</p></div>
   <div class="bouncecard">
     <div class="bouncestage"><span class="ring r1"></span><span class="ring r2"></span>
-      <button id="bounceCoin" type="button" aria-label="Auto Bounce"><img src="/img/logo-v30.png" width="92" height="92" alt=""></button>
+      <button id="bounceCoin" type="button" aria-label="Auto Bounce"><img src="/img/logo-v31.png" width="92" height="92" alt=""></button>
       <span class="bouncefloor"></span></div>
     <p class="bounceeyebrow" data-i18n="bounceEyebrow">AUTO BOUNCE · POINTS FARMING</p>
     <h3><span id="bouncePoints">0</span><small data-i18n="pointsUnit">points</small></h3>
@@ -590,7 +613,7 @@ form.inline .btn{flex:none}
 <section class="view" id="view-verdict" hidden>
   <div class="viewhead"><h2 data-i18n="f1t">Agent Verdict</h2><p data-i18n="verdictSub">Paste any Ink contract. Kinetic reads pool depth, volume, traders, buy pressure, clone risk, and exit reality. Limit 3 verdicts per day per IP.</p></div>
   <form id="verdictForm" class="inline" style="margin-top:14px">
-    <input id="caInput" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="search" placeholder="Paste Ink contract 0x…" aria-label="Ink contract address">
+    <input id="caInput" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="search" placeholder="Paste Ink contract 0x…" aria-label="Ink contract address">
     <button class="btn small" type="submit" data-i18n="check">Check</button>
   </form>
   <div class="recent" id="recentBox" hidden><small data-i18n="recentChecks">Recent checks</small><div id="recentItems"></div></div>
@@ -638,7 +661,7 @@ form.inline .btn{flex:none}
 <section class="view" id="view-profile" hidden>
   <div class="viewhead"><h2 data-i18n="tabProfile">Profile</h2><p data-i18n="profileSub">Telegram identity, wallet, points, language, and links in one place.</p></div>
   <div class="profilecard">
-    <span class="avatar" id="avatarProfile">K</span>
+    <span class="avatar" id="avatarProfile"><img src="/img/logo-v31.png" width="84" height="84" alt=""></span>
     <h3 id="profileName">Kinetic Wallet</h3>
     <p id="profileMeta" data-i18n="profileWeb">Web session · open inside Telegram for full Mini App identity</p>
     <p id="profileWallet" data-i18n="noWallet">No wallet · Ink</p>
@@ -655,6 +678,7 @@ form.inline .btn{flex:none}
     <button id="shareApp"><span class="mi"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span><span data-i18n="shareApp" style="margin:0;color:inherit;font-size:inherit">Share Mini App</span><span>Telegram</span></button>
     <button id="copyLink"><span class="mi"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span data-i18n="copyLink" style="margin:0;color:inherit;font-size:inherit">Copy Mini App link</span><span>/app</span></button>
     <a href="https://x.com/kineticwalletHQ" target="_blank" rel="noopener"><span class="mi"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></span>X · @kineticwalletHQ<span>↗</span></a>
+    <a href="https://t.me/kineticwalletink" target="_blank" rel="noopener"><span class="mi"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span><span data-i18n="tgChannel" style="margin:0;color:inherit;font-size:inherit">Telegram channel</span><span>↗</span></a>
     <a href="/docs"><span class="mi"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/></svg></span><span data-i18n="navDocs" style="margin:0;color:inherit;font-size:inherit">Docs</span><span>↗</span></a>
     <a href="/terms"><span class="mi"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/></svg></span>Terms of Use<span>↗</span></a>
     <a href="/privacy"><span class="mi"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Privacy Policy<span>↗</span></a>
@@ -681,6 +705,6 @@ form.inline .btn{flex:none}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="/js/miniapp-v24.js?v=30-20261227-1145"></script>
+<script src="/js/miniapp-v25.js?v=31-20261227-1215"></script>
 </body>
 </html>
