@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="kinetic-build" content="v17-20261227-0850">
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="kinetic-build" content="v18-20261227-0900">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Kinetic Wallet Mini App</title>
 <meta name="description" content="Kinetic Wallet Telegram Mini App for Ink. Wallet, Auto Bounce, Discover, Agent Verdict, alerts, profile.">
 <meta name="theme-color" content="#14101f">
-<link rel="icon" href="/img/logo-v17.png">
-<link rel="manifest" href="/manifest-v17.webmanifest?v=17-20261227-0850">
+<link rel="icon" href="/img/logo-v18.png">
+<link rel="manifest" href="/manifest-v18.webmanifest?v=18-20261227-0900">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-@font-face{font-family:Archivo;src:url(/fonts/archivo-var.woff2?v=17-20261227-0850) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:Archivo;src:url(/fonts/archivo-italic-var.woff2?v=17-20261227-0850) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-style:italic;font-display:swap}
+@font-face{font-family:Archivo;src:url(/fonts/archivo-var.woff2?v=18-20261227-0900) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Archivo;src:url(/fonts/archivo-italic-var.woff2?v=18-20261227-0900) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-style:italic;font-display:swap}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 :root{--bg:#14101f;--panel:rgba(255,255,255,.055);--line:rgba(255,255,255,.1);--txt:#f5f3ff;--mut:#a49ec0;--pur:#6a2df5;--pur2:#8b5cf6;--lime:#c6f24e;--grn:#2ee6a8;--amb:#ffb84d;--red:#ff8296}
@@ -112,7 +112,8 @@ select option{color:#171321}
 #bounceCoin{border:0;background:transparent;position:relative;z-index:1;padding:0;border-radius:50%;animation:bounceCoin 2.4s cubic-bezier(.3,1.4,.4,1) infinite}
 #bounceCoin img{border-radius:50%;box-shadow:0 20px 38px rgba(106,45,245,.65),0 0 0 3px rgba(255,255,255,.16);display:block}
 #bounceCoin:active{transform:scale(.92)}
-@keyframes bounceCoin{0%,100%{transform:translateY(6px) scale(1.02,.96)}38%{transform:translateY(-16px) scale(.98,1.03)}62%{transform:translateY(4px) scale(1.03,.95)}}
+@keyframes bounceCoin{0%,100%{transform:translateY(4px) scale(1.015,.97)}38%{transform:translateY(-10px) scale(.99,1.02)}62%{transform:translateY(3px) scale(1.02,.96)}}
+#bounceCoin:hover,#bounceCoin:focus-visible,#bounceCoin:active{animation-play-state:paused}
 .bouncefloor{position:absolute;bottom:8px;width:96px;height:14px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(198,242,78,.5),transparent 70%);animation:floorPulse 2.4s ease-in-out infinite}
 @keyframes floorPulse{0%,100%{transform:scaleX(1.12);opacity:.95}38%{transform:scaleX(.72);opacity:.45}}
 .bounceeyebrow{font-family:ui-monospace,monospace;font-size:10.5px;font-weight:850;letter-spacing:.24em;color:var(--lime)}
@@ -217,12 +218,78 @@ main{padding-top:14px}
 .qcard b{overflow-wrap:anywhere}
 .dock button{min-width:0}.dock span{white-space:nowrap}
 .row .mid{min-width:0}.row .amt{flex:0 0 auto}
+
+/* ===== v18 motion system (Mini App) ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.45,.64,1)}
+main{scroll-behavior:auto;overscroll-behavior:contain}
+.view{animation:viewIn .3s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.netpill i{position:relative;animation:none}
+.netpill i::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid rgba(198,242,78,.55);animation:ringPulse 1.9s var(--ease) infinite}
+@keyframes ringPulse{0%{transform:scale(.55);opacity:.9}70%,100%{transform:scale(1.9);opacity:0}}
+.lang button,.menurows button,.menurows a,.balrefresh,.iconbtn,.sheetx,.del,.linkbtn{
+ transition:transform .16s var(--ease),background-color .16s ease,color .16s ease,border-color .16s ease,opacity .16s ease}
+.lang button:active,.balrefresh:active{transform:scale(.94)}
+.menurows button:active,.menurows a:active{transform:scale(.985)}
+.iconbtn:active{transform:scale(.92)}
+.sheetx:active{transform:scale(.9) rotate(90deg)}
+.btn{transition:transform .16s var(--ease),box-shadow .16s ease,opacity .16s ease}
+.btn:active{transform:scale(.975)}
+/* one shine only (kill duplicate ::after), slower and softer */
+.balcard::after{display:none}
+.balcard::before{animation:mshine 6.5s ease-in-out infinite}
+@keyframes mshine{0%,62%{transform:translateX(-55%)}92%,100%{transform:translateX(55%)}}
+.spark path.line{stroke-dasharray:1;stroke-dashoffset:1;animation:sparkDraw 1.6s var(--ease) .25s forwards}
+@keyframes sparkDraw{to{stroke-dashoffset:0}}
+.actions .ic{transition:transform .16s var(--ease-spring),background-color .16s ease}
+.qcard{transition:transform .16s var(--ease),border-color .16s ease}
+.qcard:active{transform:scale(.965)}
+/* rows: stagger via --i, no replay flicker on re-render handled in JS */
+.row{transition:background-color .16s ease,transform .16s var(--ease);animation:rowIn .42s var(--ease) both;animation-delay:calc(var(--i,0)*40ms)}
+@keyframes rowIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.row:active{transform:scale(.99)}
+.row.skel{animation:none}
+.tok img{transition:opacity .25s ease}
+/* verdict ring + checks stagger */
+@property --score{syntax:"<number>";inherits:false;initial-value:0}
+.score{--score:0;background:conic-gradient(var(--scoreColor,#c6f24e) calc(var(--score)*1%),rgba(255,255,255,.12) 0)!important;transition:--score .75s var(--ease)}
+.verdict{animation:viewIn .3s var(--ease) both}
+.checks>div{animation:rowIn .4s var(--ease) both}
+.checks>div:nth-child(2){animation-delay:50ms}.checks>div:nth-child(3){animation-delay:100ms}
+.checks>div:nth-child(4){animation-delay:150ms}.checks>div:nth-child(5){animation-delay:200ms}.checks>div:nth-child(6){animation-delay:250ms}
+/* bounce: tap pulse on img so it never fights coin keyframes */
+#bounceCoin:active{transform:none}
+#bounceCoin img{transition:transform .16s var(--ease-spring)}
+#bounceCoin:active img{transform:scale(.9)}
+.bouncestage .ring{will-change:transform}
+.bouncestage .r2{animation-direction:reverse;animation-duration:36s}
+.bouncebar i{transition:width .7s var(--ease)}
+.claimbtn{transition:transform .16s var(--ease),opacity .16s ease}
+.claimbtn:disabled{opacity:.6;transform:none}
+/* dock: transform included, icon pops on active */
+.dock button{transition:color .18s ease,background-color .22s ease,transform .16s var(--ease)}
+.dock button:active{transform:scale(.93)}
+.dock svg{transition:transform .22s var(--ease-spring)}
+.dock button.on svg{transform:translateY(-1px) scale(1.1)}
+/* sheet in AND out, backdrop fade */
+.sheetwrap{opacity:0;transition:opacity .28s ease}
+.sheetwrap.open{opacity:1}
+.sheet{animation:none;transform:translateY(64px);opacity:.4;transition:transform .3s var(--ease),opacity .3s ease}
+.sheetwrap.open .sheet{transform:none;opacity:1}
+/* toast fade + rise together */
+#toast{transition:transform .3s var(--ease-spring),opacity .18s ease}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .view,.row,.verdict,.checks>div{opacity:1!important;transform:none!important}
+ .sheet{transform:none;opacity:1}
+ .spark path.line{stroke-dashoffset:0}
+}
 </style>
 </head>
 <body>
 <div id="app">
 <header class="topbar">
-  <img class="logo" src="/img/logo-v17.png" width="42" height="42" alt="Kinetic Wallet">
+  <img class="logo" src="/img/logo-v18.png" width="42" height="42" alt="Kinetic Wallet">
   <span class="wm"><b>kinetic<em>.</em></b><small data-i18n="brandSub">wallet for Ink</small></span>
   <span class="netpill"><i></i>Ink · 57073</span>
   <div class="lang" role="group" aria-label="Language"><button id="langEn" class="on">EN</button><button id="langZh">中文</button></div>
@@ -271,7 +338,7 @@ main{padding-top:14px}
   <div class="viewhead"><h2>Auto Bounce</h2><p data-i18n="bounceSub">Farm points automatically from Ink wallet activity, balance, verdicts, and alerts.</p></div>
   <div class="bouncecard">
     <div class="bouncestage"><span class="ring r1"></span><span class="ring r2"></span>
-      <button id="bounceCoin" type="button" aria-label="Auto Bounce"><img src="/img/logo-v17.png" width="92" height="92" alt=""></button>
+      <button id="bounceCoin" type="button" aria-label="Auto Bounce"><img src="/img/logo-v18.png" width="92" height="92" alt=""></button>
       <span class="bouncefloor"></span></div>
     <p class="bounceeyebrow" data-i18n="bounceEyebrow">AUTO BOUNCE · POINTS FARMING</p>
     <h3><span id="bouncePoints">0</span><small data-i18n="pointsUnit">points</small></h3>
@@ -380,6 +447,6 @@ main{padding-top:14px}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="/js/miniapp-v13.js?v=17-20261227-0850"></script>
+<script src="/js/miniapp-v14.js?v=18-20261227-0900"></script>
 </body>
 </html>
