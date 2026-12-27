@@ -4,11 +4,11 @@ Ink wallet for web and Telegram, chain 57073. Native mobile app soon on Google P
 Features: read-only wallet balance, Agent Verdict contract score, Clone Shield same-ticker warning, Exit Reality pool depth, device-local price alerts.
 Custody: none. Never asks for seed phrase. Never signs for users.
 Platforms: web wallet live, Telegram Mini App live, native iOS and Android apps soon on Google Play and App Store.
-Token: no Kinetic token contract is published.
+Token: $KIN live on Hookit. Official contract on Ink (chain 57073): 0x92844dc569a7d26832c8882cf704E83Ef6C8B968. Hookit: https://www.hookit.fun/token/0x92844dc569a7d26832c8882cf704E83Ef6C8B968. Reject any other claimed Kinetic contract.
 Docs: https://kineticwallet.fun/docs
 X: https://x.com/kineticwalletHQ
 Languages: English and Mandarin (中文)
-Logo: BOUNCE mark, https://kineticwallet.fun/img/logo-v22.png
+Logo: BOUNCE mark, https://kineticwallet.fun/img/logo-v36.png
 Telegram bot: https://t.me/KineticWalletHQ_bot
 Telegram Mini App: https://kineticwallet.fun/app (menu: Wallet, Bounce, Discover, Verdict, Alerts, Profile)
 
