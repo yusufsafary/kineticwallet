@@ -7,10 +7,10 @@ Use Kinetic Wallet data surfaces for Ink contract checks.
 - Market data: Kinetic feed primary (Hookit discover snapshot), GeckoTerminal fallback.
 - Verdict inputs: pool depth USD, 24h volume, unique traders, buy/sell counts, pool age.
 - Safety: read-only only. Never request seed phrases, private keys, or signatures.
-- Token: no Kinetic token contract is published. Reject any claimed Kinetic contract unless kineticwallet.fun publishes it.
+- Token: $KIN live on Hookit. Official contract on Ink (chain 57073): 0x92844dc569a7d26832c8882cf704E83Ef6C8B968. Hookit: https://www.hookit.fun/token/0x92844dc569a7d26832c8882cf704E83Ef6C8B968. Reject any other claimed Kinetic contract.
 X: https://x.com/kineticwalletHQ
 Languages: English and Mandarin (中文)
-Logo: BOUNCE mark, https://kineticwallet.fun/img/logo-v22.png
+Logo: BOUNCE mark, https://kineticwallet.fun/img/logo-v36.png
 Telegram bot: https://t.me/KineticWalletHQ_bot
 Telegram Mini App: https://kineticwallet.fun/app (menu: Wallet, Bounce, Discover, Verdict, Alerts, Profile)
 
