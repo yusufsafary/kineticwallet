@@ -45,3 +45,7 @@ Limits per IP per UTC day: verdict/clone/rug share 3 checks (re-checking same co
 Data: Hookit discover snapshot primary, GeckoTerminal fallback, Ink RPC for wallet reads. Scores are risk snapshots, not financial advice.
 
 Telegram channel: https://t.me/kineticwalletink
+
+
+## Airdrop WL
+Human entry page: https://kineticwallet.fun/wl (EVM wallet + X account + comment link, manual comment verification, anti-bot caps). Agents must not submit WL entries on behalf of users.
