@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="kinetic-build" content="35-20261227-1515">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Airdrop WL · Kinetic Wallet</title>
+<meta name="description" content="Kinetic Wallet airdrop whitelist. Submit an EVM wallet and X account. Every comment is verified manually. Anti-bot protected.">
+<meta property="og:title" content="Kinetic Wallet · Airdrop WL">
+<meta property="og:description" content="Submit wallet and X account. Every comment is verified manually.">
+<meta property="og:image" content="https://kineticwallet.fun/img/logo-v35.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:site" content="@kineticwalletHQ">
+<meta name="theme-color" content="#f4f4f1">
+<link rel="icon" href="/img/logo-v35.png">
+<link rel="manifest" href="/manifest-v35.webmanifest?v=35-20261227-1515">
+<link rel="stylesheet" href="/css/style-v35.css?v=35-20261227-1515">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/img/logo-v35.png" width="44" height="44" alt="Kinetic Wallet BOUNCE logo"><span class="wm"><b>kinetic<em>.</em></b><small>wallet for Ink</small></span></a>
+  <nav class="topnav">
+    <a href="/wl" aria-current="page">Airdrop WL</a>
+    <a href="/docs">Docs</a>
+    <a href="/about">About</a>
+    <a class="xlink" href="https://x.com/kineticwalletHQ" target="_blank" rel="noopener" aria-label="Kinetic Wallet on X">𝕏</a>
+    <div class="lang" role="group" aria-label="Language"><button id="langEn" class="on" type="button">EN</button><button id="langZh" type="button">中文</button></div>
+  </nav>
+</header>
+<div class="tape" aria-hidden="true"><div><span>AIRDROP WL <b>OPEN</b></span><span>MANUAL REVIEW</span><span>ONE WALLET · ONE X ACCOUNT</span><span>ANTI-BOT</span><span>NO SEED PHRASE</span><span>AIRDROP WL <b>OPEN</b></span><span>MANUAL REVIEW</span><span>ONE WALLET · ONE X ACCOUNT</span><span>ANTI-BOT</span><span>NO SEED PHRASE</span></div></div>
+
+<main class="wlwrap">
+  <section class="wlhero">
+    <p class="eyebrow"><span class="dot"></span><span data-t="eye">KINETIC AIRDROP WHITELIST</span></p>
+    <h1><span data-t="h1a">Bounce in</span><br><em data-t="h1b">early.</em></h1>
+    <p class="wlsub" data-t="sub">Submit your EVM wallet and X account for Kinetic airdrop WL review. One entry per wallet, one entry per X account.</p>
+    <div class="wlcount"><b id="wlCount">·</b><span data-t="entries">entries received</span><i></i><span data-t="open">WL open</span></div>
+    <div class="wlsteps">
+      <div><i>01</i><b data-t="s1t">Comment on X</b><span data-t="s1p">Reply under a Kinetic post from your own X account.</span></div>
+      <div><i>02</i><b data-t="s2t">Submit here</b><span data-t="s2p">EVM wallet, X handle, and your comment link.</span></div>
+      <div><i>03</i><b data-t="s3t">Manual verification</b><span data-t="s3p">We verify every comment manually, one by one. No auto-approval.</span></div>
+    </div>
+    <p class="wlwarn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span data-t="warn">Kinetic never asks for a seed phrase, private key, or payment. WL entry is free. Airdrop amount and timing stay unpublished until announced on official Kinetic channels.</span></p>
+  </section>
+
+  <section class="wlcard" aria-label="Airdrop WL form">
+    <div class="wlcardtop"><img src="/img/logo-v35.png" width="52" height="52" alt=""><div><b data-t="formT">Airdrop WL entry</b><span data-t="formS">Anti-bot protected · manual review</span></div><span class="wllive"><i></i><span data-t="live">OPEN</span></span></div>
+    <form id="wlForm" novalidate>
+      <label><span data-t="walletL">EVM wallet address</span>
+        <input id="wlWallet" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…" inputmode="text" required>
+        <small data-t="walletH">Use a wallet you control. Ink-compatible EVM address.</small></label>
+      <label><span data-t="xL">X account</span>
+        <span class="xfield"><i>@</i><input id="wlX" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourhandle" required></span>
+        <small data-t="xH">Handle only, without @. Must match your comment account.</small></label>
+      <label><span data-t="commentL">X comment link</span>
+        <input id="wlComment" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://x.com/you/status/…" inputmode="url">
+        <small data-t="commentH">Paste link to your comment so manual verification stays fast.</small></label>
+      <label class="wlhp" aria-hidden="true">Website<input id="wlWebsite" tabindex="-1" autocomplete="off"></label>
+      <label class="wlcheck"><input type="checkbox" id="wlAgree" required><span data-t="agree">I understand every comment is verified manually, duplicate or bot entries are removed, and WL entry does not guarantee an allocation amount.</span></label>
+      <button class="btn wlsubmit" id="wlSubmit" type="submit"><span data-t="submit">Submit WL entry</span><i aria-hidden="true">●</i></button>
+      <p class="wlmsg" id="wlMsg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="wlresult" id="wlResult" hidden>
+      <small data-t="spotL">YOUR WL SPOT</small><b id="wlSpot">#·</b>
+      <span class="wlstatus" data-t="pending">Pending manual verification</span>
+      <p data-t="pendingP">We verify every comment manually. Keep your comment public and follow official Kinetic channels for updates.</p>
+      <div class="wlshare"><button class="btn small ghostdark" id="wlCopy" type="button" data-t="copySpot">Copy spot</button><a class="btn small" id="wlShareX" href="https://x.com/intent/tweet" target="_blank" rel="noopener" data-t="shareX">Share on X</a></div>
+    </div>
+    <form id="wlStatusForm" class="wlstatusform">
+      <b data-t="checkT">Check entry status</b>
+      <div><input id="wlStatusInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x… or @handle"><button class="btn small ghostdark" type="submit" data-t="check">Check</button></div>
+      <p class="wlmsg" id="wlStatusMsg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<section class="band band-agent" aria-label="Manual verification">
+  <div class="bandin">
+    <p class="bandeye lime" data-t="revEye">MANUAL VERIFICATION</p>
+    <h2 data-t="revT">Every comment, checked by a human.</h2>
+    <p class="bandsub dark" data-t="revP">We verify every comment manually before WL approval. Entries with copied comments, fresh bot accounts, duplicate wallets, or mismatched X handles are removed. Anti-bot limits also cap entries per device and network.</p>
+    <div class="wlchan"><a href="https://x.com/kineticwalletHQ" target="_blank" rel="noopener">𝕏 · @kineticwalletHQ ↗</a><a href="https://t.me/kineticwalletink" target="_blank" rel="noopener">Telegram channel ↗</a><a href="https://t.me/KineticWalletHQ_bot" target="_blank" rel="noopener">Telegram Mini App ↗</a></div>
+  </div>
+</section>
+
+<footer><div class="footin">
+  <div class="foottop"><div><div class="footbrand"><img src="/img/logo-v35.png" width="58" height="58" alt="Kinetic Wallet BOUNCE logo"><span class="wm"><b>kinetic<em>.</em></b><small>wallet for Ink</small></span></div>
+  <p class="foottag">Ink wallet for web and Telegram. Mobile app soon. Read-only, non-custodial.</p></div>
+  <span class="footpills"><a class="chanpill" href="https://t.me/kineticwalletink" target="_blank" rel="noopener">Telegram channel ↗</a><a class="xpill" href="https://x.com/kineticwalletHQ" target="_blank" rel="noopener">𝕏 · @kineticwalletHQ</a></span></div>
+  <div class="footgrid">
+    <div class="fcol"><b>Project</b><a href="/wl">Airdrop WL</a><a href="/docs">Docs</a><a href="/about">About</a><a href="https://x.com/kineticwalletHQ" target="_blank" rel="noopener">X · @kineticwalletHQ</a><a href="https://t.me/KineticWalletHQ_bot" target="_blank" rel="noopener">Telegram Mini App</a><a href="https://t.me/kineticwalletink" target="_blank" rel="noopener">Telegram channel</a><a href="/skill.md">Agent skill</a><a href="/llms.txt">llms.txt</a></div>
+    <div class="fcol"><b>Legal</b><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
+    <div class="fcol"><b>Contracts</b><span>No Kinetic token contract is published. Airdrop WL entries face manual comment verification.</span><span>Chain: Ink · 57073</span><span>Keys stay yours. No custody, no seed phrase.</span></div>
+  </div>
+  <div class="footgiant" aria-hidden="true">kinetic.</div><div class="footbar"><span>© 2026 <b>Kinetic Wallet</b></span><span>Ink mainnet · 57073</span><span>Read-only · Non-custodial · EN / 中文</span></div>
+</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/js/wl-v1.js?v=35-20261227-1515"></script>
+<script src="/js/cookie-v30.js?v=35-20261227-1515" defer></script>
+</body>
+</html>
