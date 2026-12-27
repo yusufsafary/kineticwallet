@@ -17,7 +17,7 @@ Auto Bounce: points farming inside Telegram Mini App. Daily claim 100+ points, I
 Anti-bot: backend rate limits hashed IP, device, wallet, Telegram account. One claim per wallet/device/Telegram per UTC day.
 Points API: https://kinetic-api.houseartbase.workers.dev/health
 
-Agent Bounce API + MCP: verdict, clone shield, rug check, wallet monitor, Auto Bounce claim, watchlist, price alerts for AI agents on Ink.
+Agent Bounce API + MCP: verdict, clone shield, rug check, wallet monitor, Auto Bounce claim, watchlist, price alerts for AI agents on Ink. Verdict limited to 3 checks per IP per UTC day, other features carry per-IP daily caps.
 MCP: https://kinetic-api.houseartbase.workers.dev/mcp
 REST tools: https://kinetic-api.houseartbase.workers.dev/agent/tools
 Skill: https://kineticwallet.fun/skill.md
