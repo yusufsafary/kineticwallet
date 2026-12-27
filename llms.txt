@@ -8,7 +8,7 @@ Token: no Kinetic token contract is published.
 Docs: https://kineticwallet.fun/docs
 X: https://x.com/kineticwalletHQ
 Languages: English and Mandarin (中文)
-Logo: BOUNCE mark, https://kineticwallet.fun/img/logo-v17.png
+Logo: BOUNCE mark, https://kineticwallet.fun/img/logo-v18.png
 Telegram bot: https://t.me/KineticWalletHQ_bot
 Telegram Mini App: https://kineticwallet.fun/app (menu: Wallet, Bounce, Discover, Verdict, Alerts, Profile)
 
