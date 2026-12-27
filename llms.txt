@@ -1,14 +1,14 @@
 Kinetic Wallet
 Site: https://kineticwallet.fun
-Telegram Mini App wallet view for Ink, chain 57073.
+Ink wallet for web and Telegram, chain 57073. Native mobile app soon on Google Play and App Store.
 Features: read-only wallet balance, Agent Verdict contract score, Clone Shield same-ticker warning, Exit Reality pool depth, device-local price alerts.
 Custody: none. Never asks for seed phrase. Never signs for users.
-Apps: Google Play and App Store soon. Telegram Mini App and web first.
+Platforms: web wallet live, Telegram Mini App live, native iOS and Android apps soon on Google Play and App Store.
 Token: no Kinetic token contract is published.
 Docs: https://kineticwallet.fun/docs
 X: https://x.com/kineticwalletHQ
 Languages: English and Mandarin (中文)
-Logo: BOUNCE mark, https://kineticwallet.fun/img/logo-v10.png
+Logo: BOUNCE mark, https://kineticwallet.fun/img/logo-v15.png
 Telegram Mini App: https://kineticwallet.fun/app (menu: Wallet, Bounce, Discover, Verdict, Alerts, Profile)
 
 Auto Bounce: points farming inside Telegram Mini App. Daily claim 100+ points, Ink activity and balance bonuses, verdict and alert points with daily caps. Allocation follows points share of a published pool at snapshot; pool size unpublished.
