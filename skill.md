@@ -43,3 +43,5 @@ Tools:
 MCP example: POST /mcp {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"kinetic_verdict","arguments":{"contract":"0x..."}}}
 Limits per IP per UTC day: verdict/clone/rug share 3 checks (re-checking same contract same day free), wallet monitor 10, watch add 10, alert create 10, alert check 30, state/list reads 60, feed 120. Daily limit returns HTTP 429 error daily_limit with limit, used, remaining, resetAt. Identity: deviceId is a stable random id per agent install. Claim earns half rate until Telegram identity is verified. One claim per wallet/device/Telegram per UTC day, hashed IP cap, rate limits return 429.
 Data: Hookit discover snapshot primary, GeckoTerminal fallback, Ink RPC for wallet reads. Scores are risk snapshots, not financial advice.
+
+Telegram channel: https://t.me/kineticwalletink
