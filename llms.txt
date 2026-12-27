@@ -23,3 +23,5 @@ REST tools: https://kinetic-api.houseartbase.workers.dev/agent/tools
 Skill: https://kineticwallet.fun/skill.md
 
 Telegram channel: https://t.me/kineticwalletink
+
+Airdrop WL: https://kineticwallet.fun/wl — submit EVM wallet + X account + comment link. Every comment is verified manually before approval. Anti-bot: one entry per wallet, per X account, per device; capped per network. No seed phrase, no payment.
