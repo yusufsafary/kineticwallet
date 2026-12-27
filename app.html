@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Kinetic Wallet Mini App</title>
 <meta name="description" content="Kinetic Wallet Telegram Mini App for Ink. Wallet, Auto Bounce, Discover, Agent Verdict, alerts, profile.">
-<meta property="og:title" content="Kinetic Wallet Mini App · Ink money, in motion"><meta property="og:description" content="Ink wallet inside Telegram. Verdict before you swap, Clone Shield, real exit depth, Auto Bounce points. English and Mandarin."><meta property="og:image" content="https://kineticwallet.fun/img/logo-v25.png"><meta name="twitter:card" content="summary"><meta name="twitter:site" content="@kineticwalletHQ"><meta name="theme-color" content="#14101f">
-<link rel="icon" href="/img/logo-v25.png">
-<link rel="manifest" href="/manifest-v25.webmanifest?v=23-20261227-1030">
+<meta property="og:title" content="Kinetic Wallet Mini App · Ink money, in motion"><meta property="og:description" content="Ink wallet inside Telegram. Verdict before you swap, Clone Shield, real exit depth, Auto Bounce points. English and Mandarin."><meta property="og:image" content="https://kineticwallet.fun/img/logo-v26.png"><meta name="twitter:card" content="summary"><meta name="twitter:site" content="@kineticwalletHQ"><meta name="theme-color" content="#14101f">
+<link rel="icon" href="/img/logo-v26.png">
+<link rel="manifest" href="/manifest-v26.webmanifest?v=26-20261227-1100">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 @font-face{font-family:Archivo;src:url(/fonts/archivo-var.woff2?v=23-20261227-1030) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
@@ -426,12 +426,28 @@ body{font-family:var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antia
 .sheet h3{font-family:var(--serif);font-weight:400;font-size:27px;letter-spacing:-.01em}
 .netpill,.lang button,.chip,.lockchip,.ethchip{font-weight:700}
 
+
+/* v26 Kinetic Alerts */
+.karow{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:12px 14px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(255,255,255,.045);color:var(--txt);font:inherit;text-align:left;cursor:pointer;transition:border-color .16s,background .16s}
+.karow.on{border-color:rgba(198,242,78,.45);background:rgba(198,242,78,.06)}
+.kamid{flex:1;min-width:0;display:grid;gap:2px}
+.kamid b{font-size:15px;letter-spacing:.02em}
+.kamid span{font-size:12.5px;opacity:.68;line-height:1.35}
+.kaswitch{flex:none;width:50px;height:30px;border-radius:999px;background:rgba(255,255,255,.14);position:relative;transition:background .18s}
+.kaswitch i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .18s var(--ease,ease)}
+.karow.on .kaswitch{background:#a8d92e}
+.karow.on .kaswitch i{transform:translateX(20px)}
+#kaToggles{display:grid;gap:9px}
+.kagrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.kagrid label{display:grid;gap:6px;font-size:12px;opacity:.85}
+.kagrid input{min-height:48px;font-size:16px}
+@media(max-width:360px){.kagrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div id="app">
 <header class="topbar">
-  <img class="logo" src="/img/logo-v25.png" width="42" height="42" alt="Kinetic Wallet">
+  <img class="logo" src="/img/logo-v26.png" width="42" height="42" alt="Kinetic Wallet">
   <span class="wm"><b>kinetic<em>.</em></b><small data-i18n="brandSub">wallet for Ink</small></span>
   <span class="netpill"><i></i>Ink · 57073</span>
   <div class="lang" role="group" aria-label="Language"><button id="langEn" class="on">EN</button><button id="langZh">中文</button></div>
@@ -481,7 +497,7 @@ body{font-family:var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antia
   <div class="viewhead"><h2>Auto Bounce</h2><p data-i18n="bounceSub">Farm points automatically from Ink wallet activity, balance, verdicts, and alerts.</p></div>
   <div class="bouncecard">
     <div class="bouncestage"><span class="ring r1"></span><span class="ring r2"></span>
-      <button id="bounceCoin" type="button" aria-label="Auto Bounce"><img src="/img/logo-v25.png" width="92" height="92" alt=""></button>
+      <button id="bounceCoin" type="button" aria-label="Auto Bounce"><img src="/img/logo-v26.png" width="92" height="92" alt=""></button>
       <span class="bouncefloor"></span></div>
     <p class="bounceeyebrow" data-i18n="bounceEyebrow">AUTO BOUNCE · POINTS FARMING</p>
     <h3><span id="bouncePoints">0</span><small data-i18n="pointsUnit">points</small></h3>
@@ -532,7 +548,26 @@ body{font-family:var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antia
 
 <!-- ALERTS -->
 <section class="view" id="view-alerts" hidden>
-  <div class="viewhead"><h2 data-i18n="priceAlerts">Price alerts</h2><p data-i18n="alertsSub">Watch Ink tokens and get pinged inside this app when price crosses your target.</p></div>
+  <div class="viewhead"><h2 data-i18n="kaTitle">Kinetic Alerts</h2><p data-i18n="alertsSub">Watch Ink tokens and get pinged inside this app when price crosses your target.</p></div>
+  <div class="sec"><b data-i18n="kaTitle">Kinetic Alerts</b><button id="kaBotBtn" data-i18n="kaBotBtn">Open bot alerts</button></div>
+  <p class="micro" data-i18n="kaSub">Real-time Ink alerts in Telegram chat and here. Toggle in bot with /alerts, fine-tune thresholds here.</p>
+  <div id="kaToggles" style="margin-top:12px"></div>
+  <div class="kagrid">
+    <label><span data-i18n="kaDepth">Graduation depth target $</span><input id="kaDepth" inputmode="numeric" value="25000"></label>
+    <label><span data-i18n="kaPump">Pumping threshold %</span><input id="kaPump" inputmode="numeric" value="20"></label>
+    <label><span data-i18n="kaBigPct">Big flow threshold % of depth</span><input id="kaBigPct" inputmode="numeric" value="5"></label>
+    <label><span data-i18n="kaMinNew">New token min depth $</span><input id="kaMinNew" inputmode="numeric" value="1000"></label>
+  </div>
+  <button class="btn" id="kaSave" style="width:100%;margin-top:10px" data-i18n="kaSave">Save thresholds</button>
+  <div class="sec"><b data-i18n="kaWatchT">Watch NFT before launch</b></div>
+  <form id="kaWatchForm" class="alertform">
+    <input id="kaWatchName" autocomplete="off" placeholder="Collection name or contract 0x…" aria-label="Watch NFT name or contract">
+    <button class="btn" type="submit" data-i18n="kaWatchBtn">Watch</button>
+  </form>
+  <div id="kaWatchList" class="rows" style="margin-top:10px"></div>
+  <div class="sec"><b data-i18n="kaInbox">Recent alerts</b></div>
+  <div id="kaInbox" class="rows"></div>
+  <p class="micro" id="kaPushNote"></p>
   <div class="sec"><b data-i18n="yourAlerts">Your alerts</b><button id="notifyBtn" data-i18n="enableNotif">Enable notifications</button></div>
   <form id="alertForm" class="alertform">
     <input id="alertCa" autocomplete="off" placeholder="Contract 0x…" aria-label="Alert contract">
@@ -592,6 +627,6 @@ body{font-family:var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antia
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="/js/miniapp-v19.js?v=23-20261227-1030"></script>
+<script src="/js/miniapp-v20.js?v=26-20261227-1100"></script>
 </body>
 </html>
