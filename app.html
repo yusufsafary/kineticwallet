@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="kinetic-build" content="v11-11-20261227-0720">
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="kinetic-build" content="v12-12-20261227-0750">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Kinetic Wallet Mini App</title>
 <meta name="description" content="Kinetic Wallet Telegram Mini App for Ink. Wallet, Auto Bounce, Discover, Agent Verdict, alerts, profile.">
 <meta name="theme-color" content="#14101f">
-<link rel="icon" href="/img/logo-v11.png">
-<link rel="manifest" href="/manifest-v11.webmanifest?v=11-20261227-0720">
+<link rel="icon" href="/img/logo-v12.png">
+<link rel="manifest" href="/manifest-v12.webmanifest?v=12-20261227-0750">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-@font-face{font-family:Archivo;src:url(/fonts/archivo-var.woff2?v=11-20261227-0720) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:Archivo;src:url(/fonts/archivo-italic-var.woff2?v=11-20261227-0720) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-style:italic;font-display:swap}
+@font-face{font-family:Archivo;src:url(/fonts/archivo-var.woff2?v=12-20261227-0750) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Archivo;src:url(/fonts/archivo-italic-var.woff2?v=12-20261227-0750) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-style:italic;font-display:swap}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 :root{--bg:#14101f;--panel:rgba(255,255,255,.055);--line:rgba(255,255,255,.1);--txt:#f5f3ff;--mut:#a49ec0;--pur:#6a2df5;--pur2:#8b5cf6;--lime:#c6f24e;--grn:#2ee6a8;--amb:#ffb84d;--red:#ff8296}
@@ -191,12 +191,31 @@ select option{color:#171321}
 .view{animation:vin .28s ease both}
 @keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.balcard::before,.view{animation:none}}
+
+/* v12 polish */
+.topbar{margin:8px 10px 0}
+main{padding-top:14px}
+.searchbox{margin-top:12px;position:relative}
+.searchbox input{padding-left:42px;border-radius:16px;background:rgba(255,255,255,.07)}
+.searchbox svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.65}
+.row.skel{opacity:.65;pointer-events:none}
+.row.skel .tok{background:linear-gradient(100deg,rgba(255,255,255,.08),rgba(255,255,255,.2),rgba(255,255,255,.08));background-size:200% 100%;animation:skel 1.4s infinite}
+@keyframes skel{to{background-position:-200% 0}}
+.balrefresh{margin-left:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:850;position:relative;z-index:1}
+.dock button{position:relative}
+.alertgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+@media(max-width:520px){.netpill{display:none}.wm b{font-size:21px}}
+.baltop small{white-space:nowrap}.balrefresh,.lockchip{white-space:nowrap}
+@media(max-width:430px){.balrefresh{font-size:10.5px;padding:5px 8px}.lockchip{font-size:9.5px;padding:5px 8px}.baltop{gap:6px}}
+.tok{position:relative}.tok img{position:absolute;inset:0}
+.bouncechips>span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:780;color:#e9e4fb}
+.bouncechips span span{background:none;border:0;padding:0}
 </style>
 </head>
 <body>
 <div id="app">
 <header class="topbar">
-  <img class="logo" src="/img/logo-v11.png" width="42" height="42" alt="Kinetic Wallet">
+  <img class="logo" src="/img/logo-v12.png" width="42" height="42" alt="Kinetic Wallet">
   <span class="wm"><b>kinetic<em>.</em></b><small data-i18n="brandSub">wallet for Ink</small></span>
   <span class="netpill"><i></i>Ink · 57073</span>
   <div class="lang" role="group" aria-label="Language"><button id="langEn" class="on">EN</button><button id="langZh">中文</button></div>
@@ -211,7 +230,7 @@ select option{color:#171321}
     <button class="iconbtn" id="alertBell" aria-label="Alerts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><i id="bellCount" hidden>0</i></button>
   </div>
   <div class="balcard">
-    <div class="baltop"><small data-i18n="balLabel">Wallet balance</small><span class="lockchip"><svg width="11" height="12" viewBox="0 0 12 14" fill="none" stroke="#c6f24e" stroke-width="1.8"><rect x="1" y="6" width="10" height="7" rx="2"/><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6"/></svg><span data-i18n="readOnlyChip">READ-ONLY</span></span></div>
+    <div class="baltop"><small data-i18n="balLabel">Wallet balance</small><button class="balrefresh" id="refreshBal" data-i18n="refreshBal">Refresh balance</button><span class="lockchip"><svg width="11" height="12" viewBox="0 0 12 14" fill="none" stroke="#c6f24e" stroke-width="1.8"><rect x="1" y="6" width="10" height="7" rx="2"/><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6"/></svg><span data-i18n="readOnlyChip">READ-ONLY</span></span></div>
     <h2 id="balance">- ETH</h2>
     <div class="balmeta"><p id="balanceUsd" data-i18n="balHint">Connect or paste an Ink address</p><span class="ethchip" id="ethPrice" hidden></span></div>
     <svg class="spark" viewBox="0 0 360 44" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M0 36 C40 34 58 22 92 26 S150 38 186 24 S262 6 300 14 S344 20 360 8 L360 44 L0 44 Z"/><path class="line" d="M0 36 C40 34 58 22 92 26 S150 38 186 24 S262 6 300 14 S344 20 360 8"/></svg>
@@ -245,7 +264,7 @@ select option{color:#171321}
   <div class="viewhead"><h2>Auto Bounce</h2><p data-i18n="bounceSub">Farm points automatically from Ink wallet activity, balance, verdicts, and alerts.</p></div>
   <div class="bouncecard">
     <div class="bouncestage"><span class="ring r1"></span><span class="ring r2"></span>
-      <button id="bounceCoin" type="button" aria-label="Auto Bounce"><img src="/img/logo-v11.png" width="92" height="92" alt=""></button>
+      <button id="bounceCoin" type="button" aria-label="Auto Bounce"><img src="/img/logo-v12.png" width="92" height="92" alt=""></button>
       <span class="bouncefloor"></span></div>
     <p class="bounceeyebrow" data-i18n="bounceEyebrow">AUTO BOUNCE · POINTS FARMING</p>
     <h3><span id="bouncePoints">0</span><small data-i18n="pointsUnit">points</small></h3>
@@ -272,6 +291,7 @@ select option{color:#171321}
 <!-- DISCOVER -->
 <section class="view" id="view-discover" hidden>
   <div class="viewhead"><h2 data-i18n="tabDiscover">Discover</h2><p data-i18n="discoverSub">Live Ink launches with instant risk scores. Tap any token for a full verdict.</p></div>
+  <div class="searchbox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="searchInput" autocomplete="off" placeholder="Search name, ticker, contract" aria-label="Search tokens"></div>
   <div class="sec"><b data-i18n="trending">Trending on Ink</b><span id="feedState">…</span></div>
   <div id="tokenList" class="rows"></div>
   <button class="btn ghost" id="refreshFeed" style="width:100%;margin-top:14px" data-i18n="refresh">Refresh feed</button>
@@ -301,6 +321,7 @@ select option{color:#171321}
     <input id="alertPrice" inputmode="decimal" placeholder="0.001" aria-label="Target price in dollars">
     <button class="btn" type="submit" data-i18n="addAlert">Add alert</button>
   </form>
+  <button class="btn ghost" id="checkAlertsBtn" style="width:100%;margin-top:10px" data-i18n="checkNow">Check now</button>
   <div id="alertList" class="rows" style="margin-top:14px"></div>
   <p class="micro" data-i18n="alertNote">Alerts live on this device and check on open and refresh.</p>
 </section>
@@ -323,6 +344,8 @@ select option{color:#171321}
     <button id="profileConnect"><span class="mi"><svg viewBox="0 0 24 24"><path d="M21 7H5a2 2 0 0 1-2-2v0a2 2 0 0 1 2-2h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-9a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2"/></svg></span><span data-i18n="connect" style="margin:0;color:inherit;font-size:inherit">Connect wallet</span><span>Ink</span></button>
     <button id="copyWallet"><span class="mi"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span><span data-i18n="copy" style="margin:0;color:inherit;font-size:inherit">Copy address</span><span>0x…</span></button>
     <button id="clearWallet"><span class="mi"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></span><span data-i18n="disconnect" style="margin:0;color:inherit;font-size:inherit">Disconnect view</span><span data-i18n="readOnlyChip">READ-ONLY</span></button>
+    <button id="shareApp"><span class="mi"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span><span data-i18n="shareApp" style="margin:0;color:inherit;font-size:inherit">Share Mini App</span><span>Telegram</span></button>
+    <button id="copyLink"><span class="mi"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span data-i18n="copyLink" style="margin:0;color:inherit;font-size:inherit">Copy Mini App link</span><span>/app</span></button>
     <a href="https://x.com/kineticwalletHQ" target="_blank" rel="noopener"><span class="mi"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></span>X · @kineticwalletHQ<span>↗</span></a>
     <a href="/docs"><span class="mi"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/></svg></span><span data-i18n="navDocs" style="margin:0;color:inherit;font-size:inherit">Docs</span><span>↗</span></a>
     <a href="/terms"><span class="mi"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/></svg></span>Terms of Use<span>↗</span></a>
@@ -350,6 +373,6 @@ select option{color:#171321}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="/js/miniapp-v11.js?v=11-20261227-0720"></script>
+<script src="/js/miniapp-v12.js?v=12-20261227-0750"></script>
 </body>
 </html>
