@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kinetic Holder · Pass lane, buyback, sweep, reveal</title>
+<meta name="description" content="Kinetic Bounce Utility Pass holder lane. Check Pass balance, buyback tracker, sweep tracker, reveal countdown, Auto Bounce priority, Agent Verdict quota, Kinetic Alerts premium.">
+<meta property="og:title" content="Kinetic Holder · UPGRADE"><meta property="og:description" content="Pass sold out 2,222. Holder lane live on Ink."><meta property="og:image" content="https://kineticwallet.fun/img/logo-v36.png">
+<meta name="twitter:card" content="summary"><meta name="theme-color" content="#100d1a">
+<link rel="icon" href="/img/logo-v36.png">
+<link rel="stylesheet" href="/css/style-v39.css?v=39-20261228-2045">
+<link rel="stylesheet" href="/css/upgrade-v39.css?v=39-20261228-2045">
+</head><body class="holderpage">
+<section class="upband" id="upgrade" aria-label="Kinetic upgrade, buyback tracker, sweep tracker, holder utility">
+  <div class="upin">
+    <span class="upeye"><i></i>UPGRADE · LIVE ON INK</span>
+    <h2 class="uptitle">UP<em>GRADE</em></h2>
+    <p class="upsub">Product upgrade phase begins. Buyback and sweep run in stages, manually, for stability and long-term alignment inside Ink ecosystem. Holder utility grows with every release.</p>
+    <div class="upgrid">
+      <article class="upcard" aria-label="Buyback tracker">
+        <h3>Buyback tracker <span>creator fees → $KIN</span></h3>
+        <div class="upbig">0.025859 ETH</div>
+        <p class="upnote">Staged buyback total, 28 Dec 2026. Creator wallet now holds <b id="upCreatorKin">6,613,947 $KIN</b>, read live from Ink.</p>
+        <div class="uprows">
+          <a href="https://explorer.inkonchain.com/tx/0xb24da22ace5993dc9e0dd3be9a4f363e966b07914ca16cd9eef80b2db63ac156" target="_blank" rel="noopener"><span>Stage 1 · 07:26 UTC</span><b>0.015005 ETH · 4,031,947 $KIN</b></a>
+          <a href="https://explorer.inkonchain.com/tx/0x8cc99ccc04fb598cfb7dd3e16d6d9c0915642ffe9077c012815e78b330469e09" target="_blank" rel="noopener"><span>Stage 2 · 08:09 UTC</span><b>0.009153 ETH · 2,185,216 $KIN</b></a>
+          <a href="https://explorer.inkonchain.com/tx/0xd293a24aab81fa9f152b4901ffa2d43b04589ddd5a55371b3bf2bd2445752966" target="_blank" rel="noopener"><span>Stage 3 · 08:46 UTC</span><b>0.001701 ETH · 396,784 $KIN</b></a>
+        </div>
+        <p class="upnote">Next stages stay manual and gradual. No schedule promised, every stage visible onchain.</p>
+      </article>
+      <article class="upcard" aria-label="Sweep tracker">
+        <h3>Sweep tracker <span id="upSweepState">live · OpenSea</span></h3>
+        <div class="upbig" id="upMinted">2,222 / 2,222</div>
+        <p class="upnote">Kinetic Bounce Utility Pass sold out in about 2 minutes at public FCFS. Sweep activity runs gradually from here.</p>
+        <div class="upbar" aria-hidden="true"><i id="upMintBar"></i></div>
+        <div class="upstats">
+          <div><small>Holders</small><b id="upHolders">809</b></div>
+          <div><small>Floor</small><b id="upFloor">0.0002 ETH</b></div>
+          <div><small>Volume</small><b id="upVolume">0.01226 ETH</b></div>
+          <div><small>Sales</small><b id="upSales">2,311</b></div>
+        </div>
+        <div class="upcta"><a class="main" href="https://opensea.io/collection/kinetic-bounce-utility-pass" target="_blank" rel="noopener">Open collection ↗</a></div>
+      </article>
+      <article class="upcard wide" aria-label="Reveal countdown">
+        <h3>Reveal countdown <span>29 Dec 2026 · 13:00 UTC</span></h3>
+        <div class="upcount" role="timer" aria-label="Time until reveal">
+          <div><b id="upCdD">00</b><small>Days</small></div>
+          <div><b id="upCdH">00</b><small>Hours</small></div>
+          <div><b id="upCdM">00</b><small>Minutes</small></div>
+          <div><b id="upCdS">00</b><small>Seconds</small></div>
+        </div>
+        <p class="upnote" id="upRevealNote" style="margin-top:14px">Reveal lands 24 hours after mint. A historic milestone for Kinetic Wallet on Ink.</p>
+      </article>
+      <article class="upcard wide" id="holder" aria-label="Holder checker and utility">
+        <h3>Holder lane <span>Pass checker · read-only</span></h3>
+        <div class="upbig" style="font-size:clamp(26px,4vw,38px)">Check your Pass.</div>
+        <p class="upnote">Paste any Ink wallet. Kinetic reads Pass balance and $KIN balance live. No signing, no custody.</p>
+        <form class="upform" id="upHolderForm">
+          <input id="upHolderInput" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="0x… Ink wallet" aria-label="Ink wallet address">
+          <button type="submit">Check holder</button>
+        </form>
+        <div class="upresult">
+          <img src="/img/logo-v36.png" width="52" height="52" alt="Kinetic Wallet BOUNCE logo">
+          <div style="min-width:0"><b id="upHolderTitle">Holder badge waits here</b><p id="upHolderNote">Pass holders unlock priority lane across Kinetic product.</p></div>
+          <span class="upbadge off" id="upHolderBadge">PASS?</span>
+        </div>
+        <div class="upperks">
+          <div class="upperk"><i>01 · PRIORITY</i><b>Auto Bounce priority</b><p>Holder lane first for points seasons, WL rounds, and future allocation snapshots.</p></div>
+          <div class="upperk"><i>02 · QUOTA</i><b>Agent Verdict quota</b><p>Wider daily Verdict checks for Pass wallets, ahead of public rate limits.</p></div>
+          <div class="upperk"><i>03 · PREMIUM</i><b>Kinetic Alerts premium</b><p>Priority alert lane: new token, bonding, pumping, dev sell, big flow, NFT live.</p></div>
+          <div class="upperk"><i>04 · IDENTITY</i><b>Holder badge</b><p>Visible Pass identity across web, Telegram Mini App, and holder page.</p></div>
+        </div>
+        <div class="upcta">
+          <a class="main" href="/holder">Open holder page</a>
+          <a class="ghost" href="https://www.hookit.fun/token/0x92844dc569a7d26832c8882cf704E83Ef6C8B968" target="_blank" rel="noopener">$KIN on Hookit ↗</a>
+          <a class="ghost" href="https://t.me/KineticWalletHQ_bot" target="_blank" rel="noopener">Telegram Mini App ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="upin" style="padding-top:0">
+  <a class="holdertop" href="/"><img src="/img/logo-v36.png" width="42" height="42" alt="Kinetic Wallet BOUNCE logo">kinetic<em>.</em></a>
+  <p class="upnote" style="margin-top:14px">Read-only and non-custodial. Keys stay yours. Official $KIN: 0x92844dc569a7d26832c8882cf704E83Ef6C8B968 · Pass: 0x41B345FE51462cC44CbcE4e43761bd3F8bB81AA1 · Ink 57073.</p>
+  <div class="upcta"><a class="main" href="/">Web wallet</a><a class="ghost" href="/app">Mini App</a><a class="ghost" href="/docs">Docs</a><a class="ghost" href="/terms">Terms</a><a class="ghost" href="/privacy">Privacy</a></div>
+</div>
+<script src="/js/upgrade-v39.js?v=39-20261228-2045" defer></script>
+</body></html>
