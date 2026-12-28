@@ -51,4 +51,4 @@ Telegram channel: https://t.me/kineticwalletink
 Human entry page: https://kineticwallet.fun/wl (EVM wallet + X account + comment link, manual comment verification, anti-bot caps). Agents must not submit WL entries on behalf of users.
 
 ## Upgrade and holder lane
-Buyback tracker, sweep tracker, reveal countdown, and holder Pass checker live at https://kineticwallet.fun/#upgrade and https://kineticwallet.fun/holder. Pass contract 0x41B345FE51462cC44CbcE4e43761bd3F8bB81AA1, sold out 2,222, reveal 2026-12-29 13:00 UTC.
+Buyback tracker, Pass market, reveal countdown, and holder Pass checker live at https://kineticwallet.fun/#upgrade and https://kineticwallet.fun/holder. Pass contract 0x41B345FE51462cC44CbcE4e43761bd3F8bB81AA1, sold out 2,222, reveal 2026-12-29 13:00 UTC.
