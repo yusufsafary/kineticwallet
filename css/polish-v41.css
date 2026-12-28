@@ -1,0 +1,155 @@
+/* Kinetic v41 polish: calm rhythm, mobile-first, every page */
+:root{--k-ink:#171321;--k-vio:#6d28d9;--k-lime:#c8f542;--k-line:#e4def1;--k-muted:#655d7d}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+img{max-width:100%}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid rgba(109,40,217,.45);outline-offset:3px}
+::selection{background:var(--k-lime);color:var(--k-ink)}
+.top{backdrop-filter:blur(16px) saturate(1.15)}
+.brand img,.footbrand img{border-radius:13px}
+.hero h1{letter-spacing:-.035em;text-wrap:balance}
+.hero .sub{text-wrap:pretty}
+.herocta .btn{min-height:56px;border-radius:16px}
+.kincard{border-radius:20px;box-shadow:0 18px 44px rgba(23,19,33,.08)}
+.kinca,.kincard code{overflow-wrap:anywhere;word-break:break-all;line-height:1.55;letter-spacing:-.015em}
+.kinsub{display:block;margin-top:5px;line-height:1.5}
+.kinactions button,.kinactions a{min-height:50px;border-radius:14px}
+.feat{min-height:86px}
+.feat p{text-wrap:pretty}
+.phone .scr{border-radius:38px}
+.upband.simple .upin,.holderpage .upin{padding-left:clamp(18px,4vw,56px);padding-right:clamp(18px,4vw,56px)}
+.uphead{align-items:flex-start}
+.upholderlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(200,245,66,.55);border-radius:999px;text-decoration:none}
+.upstats4{border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.upstats4>div{min-height:132px;justify-content:flex-start}
+.upstats4 b{letter-spacing:-.025em;overflow-wrap:normal}
+.upstats4 span{overflow-wrap:anywhere}
+.upmeta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.updetails{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.16);border-radius:16px;padding:2px 16px}
+.updetails summary{justify-content:space-between;gap:16px;list-style:none}
+.updetails summary::-webkit-details-marker{display:none}
+.updetails summary::after{content:"+";font-size:22px;line-height:1;color:var(--k-lime)}
+.updetails[open] summary::after{content:"−"}
+.uprows a{min-height:48px;align-items:center}
+.upholder{scroll-margin-top:90px}
+.upform input{font-size:16px;min-height:54px}
+.upform button{min-height:54px;border-radius:14px}
+.upresult{border-style:solid;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.quietband{background:#fbfaf7}
+.quietcol{border-top:1px solid var(--k-line);padding-top:22px}
+.getpanel{border-radius:24px;overflow:hidden}
+footer{overflow:hidden}
+.footgrid a,.footgrid span{overflow-wrap:anywhere}
+.kinfoot{word-break:break-all;line-height:1.55}
+.footgiant{max-width:100%;overflow:hidden;white-space:nowrap}
+.page{max-width:860px;margin:0 auto;padding:clamp(34px,6vw,72px) clamp(18px,4vw,40px) clamp(48px,7vw,84px)}
+.page h1{letter-spacing:-.03em;text-wrap:balance}
+.page p,.page li{line-height:1.72;text-wrap:pretty}
+.docnav{display:flex;flex-wrap:wrap;gap:8px}
+.docnav a{display:inline-flex;align-items:center;min-height:42px}
+.wlcard{border-radius:22px}
+.wlcard input,.wlcard textarea{font-size:16px}
+.wlsubmit{min-height:54px;border-radius:14px}
+.holderpage .uptitle{font-size:clamp(56px,12vw,124px)}
+.holderpage .upcard{border-radius:20px}
+.holderpage .upcta a{justify-content:center;text-align:center}
+#app .topbar{backdrop-filter:blur(16px)}
+#app .balcard,#app .kincard,#app .upmini,#app .bouncecard{border-radius:22px}
+#app .upmini{padding:18px}
+#app .upmini .upbig{letter-spacing:-.03em}
+#app .upnote{text-wrap:pretty}
+#app .dock{padding-bottom:env(safe-area-inset-bottom)}
+@media(max-width:860px){
+ .layout{padding-left:18px;padding-right:18px}
+ .hero{padding-top:30px}
+ .hero h1{font-size:clamp(48px,14vw,72px);line-height:.98}
+ .hero .sub{font-size:16.5px;line-height:1.65}
+ .herocta{display:grid;grid-template-columns:1fr;gap:10px}
+ .herocta .btn{width:100%;justify-content:center}
+ .feats{margin-top:24px}
+ .phone{margin-top:30px}
+ .upband.simple{padding:48px 0 56px}
+ .uphead{display:grid;gap:16px}
+ .upholderlink{justify-self:start}
+ .upstats4{grid-template-columns:1fr 1fr}
+ .upstats4>div{min-height:126px;padding:16px}
+ .upstats4 b{font-size:20px}
+ .upstats4 .upcd{font-size:18px;line-height:1.3}
+ .upholder{margin-top:30px;padding-top:28px}
+ .quietin{gap:28px}
+ .getwrap{padding-left:18px;padding-right:18px}
+ .footgrid{grid-template-columns:1fr;gap:26px}
+ .foottop{align-items:flex-start}
+}
+@media(max-width:560px){
+ .top{padding-left:14px;padding-right:14px;gap:10px}
+ .brand{gap:9px;min-width:0}
+ .brand img{width:40px;height:40px}
+ .brand .wm b{font-size:21px}
+ .topnav{gap:8px}
+ .topnav>a:not(.xlink),#connectTop{display:none!important}
+ .lang button{min-height:38px;padding:0 11px}
+ .eyebrow{font-size:10.5px;letter-spacing:.13em;line-height:1.5}
+ .hero h1{font-size:clamp(46px,13.5vw,58px)}
+ .kincard{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;padding:16px}
+ .kincard>img{width:42px;height:42px}
+ .kinmid{min-width:0}
+ .kinca{font-size:12.5px}
+ .kinactions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%}
+ .feat{grid-template-columns:34px minmax(0,1fr) 20px;gap:10px;padding:18px 2px}
+ .feat b{font-size:19px}
+ .feat p{font-size:14.5px;line-height:1.55}
+ .phone .scr{border-radius:30px}
+ .upstats4>div{min-height:122px;padding:15px 14px}
+ .upstats4 small{font-size:9.5px;letter-spacing:.12em}
+ .upstats4 b{font-size:19px}
+ .upstats4 span{font-size:12px}
+ .upmeta{font-size:12.5px}
+ .updetails{padding:2px 14px}
+ .uprows a{display:grid;grid-template-columns:1fr;gap:3px;padding:13px 0}
+ .uprows b{text-align:left}
+ .upform{display:grid;grid-template-columns:1fr;gap:10px}
+ .upform button{width:100%}
+ .upresult{align-items:flex-start}
+ .upbadge{margin-left:0}
+ .stickycta{left:12px;right:12px;border-radius:16px;overflow:hidden}
+ .stickycta a{min-height:54px;font-size:15px}
+ body{padding-bottom:env(safe-area-inset-bottom)}
+ .holderpage .upin{padding-top:28px}
+ .holderpage .upgrid{gap:12px}
+ .holderpage .upcard{padding:18px 16px}
+ .holderpage .upbig{font-size:34px}
+ .holderpage .upstats{grid-template-columns:1fr 1fr}
+ .holderpage .upcta{display:grid;grid-template-columns:1fr}
+ .holderpage .upcta a{width:100%}
+ #app .topbar{padding-left:14px;padding-right:14px;gap:9px}
+ #app .netpill{display:none}
+ #app main{padding-left:14px;padding-right:14px}
+ #app .balcard{padding:18px 16px}
+ #app .actions{gap:7px}
+ #app .rowbtns{display:grid;grid-template-columns:1fr}
+ #app .quick{gap:8px}
+ #app .upstats{grid-template-columns:1fr 1fr}
+ #app .upperks{grid-template-columns:1fr 1fr}
+ #app .upcta{display:grid;grid-template-columns:1fr 1fr}
+ #app .upcta a{justify-content:center;padding:0 12px}
+ .wlhero h1{font-size:clamp(44px,13vw,58px);line-height:1}
+ .tape{display:none}
+}
+@media(max-width:380px){
+ .hero h1{font-size:44px}
+ .upstats4{grid-template-columns:1fr}
+ .upstats4>div{min-height:0}
+ #app .upperks{grid-template-columns:1fr}
+ #app .quick{grid-template-columns:1fr 1fr 1fr}
+ .lang button{padding:0 9px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* v41 visual iteration */
+.stickycta{display:none!important}
+.page a,.page code{overflow-wrap:anywhere;word-break:break-all}
+@media(max-width:560px){.kinca{font-size:10.7px;letter-spacing:-.05em;white-space:nowrap;word-break:normal}}
+@media(max-width:380px){.kinca{font-size:10.6px}}
+@media(max-width:560px){.hero .kincard .kinca{display:block;max-width:100%;font-size:10.4px!important;letter-spacing:-.06em!important;white-space:nowrap;overflow:hidden}}
