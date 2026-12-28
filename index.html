@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="kinetic-build" content="39-20261228-2045">
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="kinetic-build" content="40-20261228-2050">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kinetic Wallet · Ink money, in motion</title>
 <meta name="description" content="Kinetic Wallet is a bilingual Ink wallet for web and Telegram, with a native mobile app soon. Living portfolio view, Agent Verdict before any swap, Clone Shield, real exit depth, Auto Bounce points farming. Keys stay yours.">
@@ -19,6 +19,7 @@
 <link rel="preload" href="/fonts/instrument-serif-italic.woff2?v=25-20261227-1100" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style-v39.css?v=39-20261228-2045">
 <link rel="stylesheet" href="/css/upgrade-v39.css?v=39-20261228-2045">
+<link rel="stylesheet" href="/css/simple-v40.css?v=40-20261228-2050">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -27,9 +28,7 @@
   <nav class="topnav">
     <a href="/#upgrade">Upgrade</a>
     <a href="/holder">Holder</a>
-    <a href="/wl">Airdrop WL</a>
     <a href="/docs" data-i18n="navDocs">Docs</a>
-    <a href="/about" data-i18n="navAbout">About</a>
     <a class="xlink" href="https://x.com/kineticwalletHQ" target="_blank" rel="noopener" aria-label="Kinetic Wallet on X">𝕏</a>
     <div class="lang" role="group" aria-label="Language">
       <button id="langEn" class="on">EN</button><button id="langZh">中文</button>
@@ -38,25 +37,11 @@
   </nav>
 </header>
 
-<div class="tape" aria-hidden="true"><div><span>INK <b>57073</b></span><span>$KIN <b>LIVE</b></span><span>PASS <b>SOLD OUT</b></span><span>UPGRADE <b>LIVE</b></span><span>AUTO BOUNCE <b>LIVE</b></span><span>AGENT VERDICT <b>0-99</b></span><span>CLONE SHIELD</span><span>EXIT REALITY</span><span>AGENT BOUNCE <b>API + MCP</b></span><span>EN / 中文</span><span>READ-ONLY · NON-CUSTODIAL</span><span>INK <b>57073</b></span><span>$KIN <b>LIVE</b></span><span>PASS <b>SOLD OUT</b></span><span>UPGRADE <b>LIVE</b></span><span>AUTO BOUNCE <b>LIVE</b></span><span>AGENT VERDICT <b>0-99</b></span><span>CLONE SHIELD</span><span>EXIT REALITY</span><span>AGENT BOUNCE <b>API + MCP</b></span><span>EN / 中文</span><span>READ-ONLY · NON-CUSTODIAL</span></div></div>
 <main class="layout">
-<section class="hero"><span class="watermark" aria-hidden="true">BOUNCE</span>
-  <svg class="traj" viewBox="0 0 560 190" aria-hidden="true"><circle class="ghost" cx="492" cy="52" r="34"/><circle class="ghost" cx="492" cy="52" r="52"/><path d="M6 168 C120 168 150 60 250 60 S380 168 452 96"/><circle class="coin" cx="492" cy="52" r="13"/><path d="M484 60 L500 44" stroke="#171321" stroke-width="3"/></svg>
+<section class="hero">
   <p class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">WEB + TELEGRAM LIVE · MOBILE APP SOON</span></p>
   <h1><span data-i18n="h1a">Money that</span><br><em data-i18n="h1b">checks itself.</em></h1>
   <p class="sub" data-i18n="sub">A living Ink wallet for web and Telegram, with a native mobile app on its way. View any wallet, read a verdict before any swap, spot clones, see real exit depth, and farm Auto Bounce points toward a $KIN allocation. No seed phrase. No custody. Keys stay yours.</p>
-  <div class="herodemo" id="heroDemo" role="group" aria-label="Agent Verdict demo">
-    <div class="hd-left"><small data-i18n="demoEye">AGENT VERDICT · TAP A STATE</small><b><span id="demoScore">91</span><i>/99</i></b><span class="hd-state" id="demoState">Watch</span></div>
-    <div class="hd-right">
-      <div class="hd-bar"><i id="demoBar"></i></div>
-      <div class="hd-chips">
-        <button type="button" data-demo="91" data-state="Watch" data-note="demoWatch" data-i18n="stateWatch" class="on">Watch</button>
-        <button type="button" data-demo="54" data-state="Risky" data-note="demoRisky" data-i18n="stateRisky">Risky</button>
-        <button type="button" data-demo="18" data-state="Avoid" data-note="demoAvoid" data-i18n="stateAvoid">Avoid</button>
-      </div>
-      <p id="demoNote" data-i18n="demoWatch">Deep pool, real traders, clean exit. Still verify contract.</p>
-    </div>
-  </div>
   <div class="herocta"><a class="btn heromain" href="https://t.me/KineticWalletHQ_bot" target="_blank" rel="noopener"><svg class="tgplane" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7L18.4 7c.4-.3-.1-.5-.6-.2L7.3 13.4 2.8 12c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.3.8Z"/></svg><span data-i18n="tgOpen">Open Telegram Mini App</span><i aria-hidden="true">↗</i></a><button class="btn ghostdark" type="button" data-go="verdict"><span data-i18n="demoCheck">Check a contract</span></button></div>
 
   <div class="kincard" aria-label="Official $KIN contract">
@@ -70,30 +55,10 @@
       <button type="button" id="copyKin" data-i18n="kinCopy">Copy CA</button>
       <a href="https://www.hookit.fun/token/0x92844dc569a7d26832c8882cf704E83Ef6C8B968" target="_blank" rel="noopener" data-i18n="kinHookit">Open Hookit ↗</a>
     </div>
-  </div>
-
-  <div class="livestrip" id="liveStrip" hidden><span class="ls-label"><i></i><span data-i18n="liveNow">Live on Ink now</span></span><div class="ls-items" id="liveItems"></div></div>
-  <div class="platforms" aria-label="Kinetic platforms">
-    <a class="platform" href="#wallet"><span class="ptop"><span class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></span><span class="pstatus"><i></i><span data-i18n="platLive">Live now</span></span></span><b data-i18n="platWeb">Web wallet</b><small>kineticwallet.fun</small></a>
-    <a class="platform tg" href="https://t.me/KineticWalletHQ_bot" target="_blank" rel="noopener"><span class="ptop"><span class="picon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7L18.4 7c.4-.3-.1-.5-.6-.2L7.3 13.4 2.8 12c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.3.8Z"/></svg></span><span class="pstatus"><i></i><span data-i18n="platLive">Live now</span></span></span><b data-i18n="platTg">Telegram Mini App</b><small data-i18n="platTgSub">Telegram bot</small></a>
-    <div class="platform soonp" aria-label="Mobile app coming soon"><span class="ptop"><span class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="pstatus soonchip" data-i18n="platSoonChip">SOON</span></span><b data-i18n="platMobile">Mobile app</b><small data-i18n="platSoon">Play Store · App Store</small></div>
-  </div>
-  <div class="trust"><span><i></i><span data-i18n="trust1">Non-custodial</span></span><span><i></i><span data-i18n="trust2">Read-only by design</span></span><span><i></i><span data-i18n="trust3">Ink mainnet · 57073</span></span><span><i></i><span data-i18n="trust4">English · 中文</span></span></div>
-  <div class="feats" role="group" aria-label="Kinetic features">
+  </div>  <div class="feats" role="group" aria-label="Kinetic features">
     <button class="feat" type="button" data-go="verdict"><i>01</i><span><b data-i18n="f1t">Agent Verdict</b><p data-i18n="f1p">Score, status, plain reasons from live pool depth, volume, traders, age.</p></span><em aria-hidden="true">↗</em></button>
     <button class="feat" type="button" data-go="verdict"><i>02</i><span><b data-i18n="f2t">Clone Shield</b><p data-i18n="f2p">Duplicate tickers flagged from live Ink market data before you tap buy.</p></span><em aria-hidden="true">↗</em></button>
     <button class="feat" type="button" data-go="discover"><i>03</i><span><b data-i18n="f3t">Exit Reality</b><p data-i18n="f3p">Cash depth and sell pressure first. Headline cap comes last.</p></span><em aria-hidden="true">↗</em></button>
-    <button class="feat hot" type="button" data-go="bounce"><i>04</i><span><b data-i18n="f5t">Auto Bounce points</b><p data-i18n="f5p">Connect once. Wallet activity, balance, verdicts, and alerts farm points automatically toward a $KIN allocation.</p></span><em aria-hidden="true">●</em></button>
-    <button class="feat" type="button" data-go="alerts"><i>05</i><span><b data-i18n="f4t">Smart alerts</b><p data-i18n="f4p">Watch a token, set a price move, get pinged inside this app.</p></span><em aria-hidden="true">↗</em></button>
-  </div>
-  <div class="getpanel" aria-label="Get Kinetic Wallet">
-    <div><small class="geteye" data-i18n="getEye">GET KINETIC</small><b class="gettitle" data-i18n="tgTitle">One wallet, every screen.</b><span class="getsub" data-i18n="tgSub">Use Kinetic on web and Telegram today. Native iOS and Android apps are in preparation.</span></div>
-    <div class="getactions">
-      <div class="tgbtns"><a class="btn tgopen" href="https://t.me/KineticWalletHQ_bot" target="_blank" rel="noopener"><span data-i18n="tgOpen">Open Telegram Mini App</span><i aria-hidden="true">↗</i></a><button class="btn dark" id="copyMiniApp" type="button" data-i18n="tgCopy">Copy Mini App link</button></div>
-      <div class="store"><div class="badge" aria-label="Google Play soon"><svg width="26" height="30" viewBox="0 0 36 40" aria-hidden="true"><path d="M4 2l18 18L4 38z" fill="#00d2ff"/><path d="M4 2l24 13-6 5z" fill="#00f076"/><path d="M28 15l5 3.2c1.4.9 1.4 2.7 0 3.6L28 25l-6-5z" fill="#ffce00"/><path d="M4 38l18-18 6 5z" fill="#ff3a44"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></div><div class="badge" aria-label="App Store soon"><svg width="24" height="30" viewBox="0 0 384 512" fill="#fff" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on</small><b>App Store</b></span></div><p class="soon">APP SOON<span data-i18n="soonSub">iOS + Android in preparation</span></p></div>
-      <span class="getcode"><code>https://t.me/KineticWalletHQ_bot</code><code>https://t.me/kineticwalletink</code></span>
-      <p class="note" id="tgNote" data-i18n="tgNote">Mini App link, ready to paste into Telegram or share.</p>
-    </div>
   </div>
 </section>
 
@@ -215,122 +180,87 @@
 </section>
 </main>
 
-<section class="upband" id="upgrade" aria-label="Kinetic upgrade, buyback tracker, sweep tracker, holder utility">
+<section class="upband simple" id="upgrade" aria-label="Kinetic upgrade tracker">
   <div class="upin">
-    <span class="upeye"><i></i>UPGRADE · LIVE ON INK</span>
-    <h2 class="uptitle">UP<em>GRADE</em></h2>
-    <p class="upsub">Product upgrade phase begins. Buyback and sweep run in stages, manually, for stability and long-term alignment inside Ink ecosystem. Holder utility grows with every release.</p>
-    <div class="upgrid">
-      <article class="upcard" aria-label="Buyback tracker">
-        <h3>Buyback tracker <span>creator fees → $KIN</span></h3>
-        <div class="upbig">0.025859 ETH</div>
-        <p class="upnote">Staged buyback total, 28 Dec 2026. Creator wallet now holds <b id="upCreatorKin">6,613,947 $KIN</b>, read live from Ink.</p>
-        <div class="uprows">
-          <a href="https://explorer.inkonchain.com/tx/0xb24da22ace5993dc9e0dd3be9a4f363e966b07914ca16cd9eef80b2db63ac156" target="_blank" rel="noopener"><span>Stage 1 · 07:26 UTC</span><b>0.015005 ETH · 4,031,947 $KIN</b></a>
-          <a href="https://explorer.inkonchain.com/tx/0x8cc99ccc04fb598cfb7dd3e16d6d9c0915642ffe9077c012815e78b330469e09" target="_blank" rel="noopener"><span>Stage 2 · 08:09 UTC</span><b>0.009153 ETH · 2,185,216 $KIN</b></a>
-          <a href="https://explorer.inkonchain.com/tx/0xd293a24aab81fa9f152b4901ffa2d43b04589ddd5a55371b3bf2bd2445752966" target="_blank" rel="noopener"><span>Stage 3 · 08:46 UTC</span><b>0.001701 ETH · 396,784 $KIN</b></a>
-        </div>
-        <p class="upnote">Next stages stay manual and gradual. No schedule promised, every stage visible onchain.</p>
-      </article>
-      <article class="upcard" aria-label="Sweep tracker">
-        <h3>Sweep tracker <span id="upSweepState">live · OpenSea</span></h3>
-        <div class="upbig" id="upMinted">2,222 / 2,222</div>
-        <p class="upnote">Kinetic Bounce Utility Pass sold out in about 2 minutes at public FCFS. Sweep activity runs gradually from here.</p>
-        <div class="upbar" aria-hidden="true"><i id="upMintBar"></i></div>
-        <div class="upstats">
-          <div><small>Holders</small><b id="upHolders">809</b></div>
-          <div><small>Floor</small><b id="upFloor">0.0002 ETH</b></div>
-          <div><small>Volume</small><b id="upVolume">0.01226 ETH</b></div>
-          <div><small>Sales</small><b id="upSales">2,311</b></div>
-        </div>
-        <div class="upcta"><a class="main" href="https://opensea.io/collection/kinetic-bounce-utility-pass" target="_blank" rel="noopener">Open collection ↗</a></div>
-      </article>
-      <article class="upcard wide" aria-label="Reveal countdown">
-        <h3>Reveal countdown <span>29 Dec 2026 · 13:00 UTC</span></h3>
-        <div class="upcount" role="timer" aria-label="Time until reveal">
-          <div><b id="upCdD">00</b><small>Days</small></div>
-          <div><b id="upCdH">00</b><small>Hours</small></div>
-          <div><b id="upCdM">00</b><small>Minutes</small></div>
-          <div><b id="upCdS">00</b><small>Seconds</small></div>
-        </div>
-        <p class="upnote" id="upRevealNote" style="margin-top:14px">Reveal lands 24 hours after mint. A historic milestone for Kinetic Wallet on Ink.</p>
-      </article>
-      <article class="upcard wide" id="holder" aria-label="Holder checker and utility">
-        <h3>Holder lane <span>Pass checker · read-only</span></h3>
-        <div class="upbig" style="font-size:clamp(26px,4vw,38px)">Check your Pass.</div>
-        <p class="upnote">Paste any Ink wallet. Kinetic reads Pass balance and $KIN balance live. No signing, no custody.</p>
+    <div class="uphead">
+      <div>
+        <span class="upeye"><i></i>UPGRADE · LIVE ON INK</span>
+        <h2 class="uptitle">Upgrade, in stages.</h2>
+        <p class="upsub">Buyback and sweep run gradually, manually, for stability inside Ink ecosystem. Holder utility grows with every release.</p>
+      </div>
+      <a class="upholderlink" href="/holder">Holder page ↗</a>
+    </div>
+    <div class="upstats4" aria-label="Upgrade tracker">
+      <div><small>Buyback total</small><b>0.027711 ETH</b><span>Creator holds <i id="upCreatorKin">7,038,071 $KIN</i>, read live</span></div>
+      <div><small>Pass mint</small><b id="upMinted">2,222 / 2,222</b><span>Sold out · public FCFS, about 2 minutes</span></div>
+      <div><small>Holders · Floor</small><b><i id="upHolders">897</i> · <i id="upFloor">0.0002 ETH</i></b><span id="upSweepState">live · OpenSea</span></div>
+      <div><small>Reveal · 29 Dec 13:00 UTC</small><b class="upcd"><i id="upCdD">00</i>d <i id="upCdH">00</i>h <i id="upCdM">00</i>m <i id="upCdS">00</i>s</b><span id="upRevealNote">24 hours after mint</span></div>
+    </div>
+    <div class="upbar" aria-hidden="true"><i id="upMintBar"></i></div>
+    <p class="upmeta">Volume <b id="upVolume">0.01226 ETH</b> · Sales <b id="upSales">2,311</b> · <a href="https://opensea.io/collection/kinetic-bounce-utility-pass" target="_blank" rel="noopener">Open collection ↗</a></p>
+    <details class="updetails">
+      <summary>Buyback stages onchain</summary>
+      <div class="uprows">
+        <a href="https://explorer.inkonchain.com/tx/0xb24da22ace5993dc9e0dd3be9a4f363e966b07914ca16cd9eef80b2db63ac156" target="_blank" rel="noopener"><span>Stage 1 · 28 Dec</span><b>0.015005 ETH · 4,031,947 $KIN</b></a>
+        <a href="https://explorer.inkonchain.com/tx/0x8cc99ccc04fb598cfb7dd3e16d6d9c0915642ffe9077c012815e78b330469e09" target="_blank" rel="noopener"><span>Stage 2 · 28 Dec</span><b>0.009153 ETH · 2,185,216 $KIN</b></a>
+        <a href="https://explorer.inkonchain.com/tx/0xd293a24aab81fa9f152b4901ffa2d43b04589ddd5a55371b3bf2bd2445752966" target="_blank" rel="noopener"><span>Stage 3 · 28 Dec</span><b>0.001701 ETH · 396,784 $KIN</b></a>
+        <a href="https://explorer.inkonchain.com/tx/0x5b894275703ec7002b38ede7deffe4701c417dd71105405fc56657a5becd0049" target="_blank" rel="noopener"><span>Stage 4 · 28 Dec</span><b>0.001852 ETH · 424,124 $KIN</b></a>
+      </div>
+      <p class="upnote">Next stages stay manual and gradual. No schedule promised, every stage visible onchain.</p>
+    </details>
+    <div class="upholder" id="holder" aria-label="Holder checker and utility">
+      <div class="upholdertext">
+        <h3>Check your Pass.</h3>
+        <p>Paste any Ink wallet. Pass and $KIN balances read live, read-only. Holders get Auto Bounce priority, wider Agent Verdict quota, Kinetic Alerts premium, and holder badge.</p>
+      </div>
+      <div>
         <form class="upform" id="upHolderForm">
           <input id="upHolderInput" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="0x… Ink wallet" aria-label="Ink wallet address">
           <button type="submit">Check holder</button>
         </form>
         <div class="upresult">
-          <img src="/img/logo-v36.png" width="52" height="52" alt="Kinetic Wallet BOUNCE logo">
+          <img src="/img/logo-v36.png" width="44" height="44" alt="Kinetic Wallet BOUNCE logo">
           <div style="min-width:0"><b id="upHolderTitle">Holder badge waits here</b><p id="upHolderNote">Pass holders unlock priority lane across Kinetic product.</p></div>
           <span class="upbadge off" id="upHolderBadge">PASS?</span>
         </div>
-        <div class="upperks">
-          <div class="upperk"><i>01 · PRIORITY</i><b>Auto Bounce priority</b><p>Holder lane first for points seasons, WL rounds, and future allocation snapshots.</p></div>
-          <div class="upperk"><i>02 · QUOTA</i><b>Agent Verdict quota</b><p>Wider daily Verdict checks for Pass wallets, ahead of public rate limits.</p></div>
-          <div class="upperk"><i>03 · PREMIUM</i><b>Kinetic Alerts premium</b><p>Priority alert lane: new token, bonding, pumping, dev sell, big flow, NFT live.</p></div>
-          <div class="upperk"><i>04 · IDENTITY</i><b>Holder badge</b><p>Visible Pass identity across web, Telegram Mini App, and holder page.</p></div>
-        </div>
-        <div class="upcta">
-          <a class="main" href="/holder">Open holder page</a>
-          <a class="ghost" href="https://www.hookit.fun/token/0x92844dc569a7d26832c8882cf704E83Ef6C8B968" target="_blank" rel="noopener">$KIN on Hookit ↗</a>
-          <a class="ghost" href="https://t.me/KineticWalletHQ_bot" target="_blank" rel="noopener">Telegram Mini App ↗</a>
-        </div>
-      </article>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band band-sec" aria-label="Security model">
-  <div class="bandin">
-    <p class="bandeye" data-i18n="secEye">SECURITY MODEL</p>
-    <h2 data-i18n="secTitle">Your keys never leave your wallet.</h2>
-    <p class="bandsub" data-i18n="secSub">Kinetic reads Ink in public. Signing stays inside a wallet you control, and no seed phrase is ever requested.</p>
-    <div class="secgrid">
-      <div><i>01</i><b data-i18n="sec1t">No custody</b><span data-i18n="sec1p">Funds stay at your address. Kinetic holds no balance for you.</span></div>
-      <div><i>02</i><b data-i18n="sec2t">No seed phrase</b><span data-i18n="sec2p">Connect or paste an address. Secrets are never asked for.</span></div>
-      <div><i>03</i><b data-i18n="sec3t">Verdict before signing</b><span data-i18n="sec3p">Risk, clones, and exit depth appear before any swap opens.</span></div>
+<section class="quietband" aria-label="Security, Auto Bounce, Agent Bounce">
+  <div class="quietin">
+    <div class="quietcol">
+      <p class="bandeye" data-i18n="secEye">SECURITY MODEL</p>
+      <h2 data-i18n="secTitle">Your keys never leave your wallet.</h2>
+      <p data-i18n="secSub">Kinetic reads Ink in public. Signing stays inside a wallet you control, and no seed phrase is ever requested.</p>
     </div>
-  </div>
-</section>
-<section class="band band-auto" aria-label="Auto Bounce">
-  <svg class="bandtraj" viewBox="0 0 1200 160" aria-hidden="true" preserveAspectRatio="none"><path d="M0 140 C200 140 240 30 420 30 S640 140 820 60 S1080 20 1200 70"/><circle cx="820" cy="60" r="12" class="bcoin"/></svg>
-  <div class="bandin">
-    <p class="bandeye" data-i18n="abEye">AUTO BOUNCE · FARM WHILE YOU HOLD</p>
-    <h2 data-i18n="abTitle">Your wallet bounces. Points stack.</h2>
-    <p class="bandsub" data-i18n="abSub">Connect once inside Telegram. Ink activity, balance, verdicts, and alerts farm points automatically toward a $KIN allocation. Anti-bot IP, device, wallet, and Telegram limits keep farming human.</p>
-    <div class="steps">
-      <div><i>1</i><b data-i18n="abS1t">Connect once</b><span data-i18n="abS1p">Read-only Ink wallet, no seed phrase.</span></div>
-      <div><i>2</i><b data-i18n="abS2t">Bounce daily</b><span data-i18n="abS2p">Tap claim, streak grows, level rises.</span></div>
-      <div><i>3</i><b data-i18n="abS3t">Share at snapshot</b><span data-i18n="abS3p">Points share of a published pool. No amount promised.</span></div>
+    <div class="quietcol">
+      <p class="bandeye" data-i18n="abEye">AUTO BOUNCE · FARM WHILE YOU HOLD</p>
+      <h2 data-i18n="abTitle">Your wallet bounces. Points stack.</h2>
+      <p data-i18n="abSub">Connect once inside Telegram. Ink activity, balance, verdicts, and alerts farm points automatically toward a $KIN allocation. Anti-bot IP, device, wallet, and Telegram limits keep farming human.</p>
+      <button class="bandcta" type="button" data-go="bounce"><span data-i18n="abCta">Start bouncing</span><em aria-hidden="true">●</em></button>
     </div>
-    <button class="bandcta" type="button" data-go="bounce"><span data-i18n="abCta">Start bouncing</span><em aria-hidden="true">●</em></button>
-  </div>
-</section>
-<section class="band band-agent" aria-label="Agent Bounce">
-  <div class="bandin agentgrid">
-    <div>
-      <p class="bandeye lime" data-i18n="agEye">AGENT BOUNCE · API + MCP</p>
+    <div class="quietcol">
+      <p class="bandeye" data-i18n="agEye">AGENT BOUNCE · API + MCP</p>
       <h2 data-i18n="agTitle">Your AI agent checks Ink for you.</h2>
-      <p class="bandsub dark" data-i18n="agSub">Verdict, clone check, rug check, wallet monitor, Auto Bounce claim, watchlist, and price alerts as 10 agent tools. Plug Kinetic into any MCP client in one line.</p>
-      <div class="toolchips"><span>kinetic_verdict</span><span>kinetic_clone_check</span><span>kinetic_rug_check</span><span>kinetic_wallet_monitor</span><span>kinetic_bounce_claim</span><span>kinetic_alert_create</span></div>
-      <div class="agentbtns"><button class="bandcta light" type="button" id="copyMcp"><span data-i18n="agCopy">Copy MCP endpoint</span><em aria-hidden="true">↗</em></button><a class="bandlink" href="/skill.md" data-i18n="agSkill">Read agent skill</a></div>
-    </div>
-    <div class="term" aria-hidden="true">
-      <div class="termbar"><i></i><i></i><i></i><span>agent · kinetic mcp</span></div>
-      <pre><b>$</b> kinetic_verdict 0x…
-<span class="tok-k">score</span> <span class="tok-n">91</span> · Watch
-<span class="tok-k">clone</span> twins flagged
-<span class="tok-k">exit</span> depth read live
-<b>$</b> kinetic_bounce_claim
-<span class="tok-l">+points · streak kept ●</span></pre>
+      <p data-i18n="agSub">Verdict, clone check, rug check, wallet monitor, Auto Bounce claim, watchlist, and price alerts as 10 agent tools. Plug Kinetic into any MCP client in one line.</p>
+      <div class="agentbtns"><button class="bandcta" type="button" id="copyMcp"><span data-i18n="agCopy">Copy MCP endpoint</span><em aria-hidden="true">↗</em></button><a class="bandlink" href="/skill.md" data-i18n="agSkill">Read agent skill</a></div>
     </div>
   </div>
 </section>
+<section class="getwrap" aria-label="Get Kinetic Wallet">
+  <div class="getpanel" aria-label="Get Kinetic Wallet">
+    <div><small class="geteye" data-i18n="getEye">GET KINETIC</small><b class="gettitle" data-i18n="tgTitle">One wallet, every screen.</b><span class="getsub" data-i18n="tgSub">Use Kinetic on web and Telegram today. Native iOS and Android apps are in preparation.</span></div>
+    <div class="getactions">
+      <div class="tgbtns"><a class="btn tgopen" href="https://t.me/KineticWalletHQ_bot" target="_blank" rel="noopener"><span data-i18n="tgOpen">Open Telegram Mini App</span><i aria-hidden="true">↗</i></a><button class="btn dark" id="copyMiniApp" type="button" data-i18n="tgCopy">Copy Mini App link</button></div>
+      <div class="store"><div class="badge" aria-label="Google Play soon"><svg width="26" height="30" viewBox="0 0 36 40" aria-hidden="true"><path d="M4 2l18 18L4 38z" fill="#00d2ff"/><path d="M4 2l24 13-6 5z" fill="#00f076"/><path d="M28 15l5 3.2c1.4.9 1.4 2.7 0 3.6L28 25l-6-5z" fill="#ffce00"/><path d="M4 38l18-18 6 5z" fill="#ff3a44"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></div><div class="badge" aria-label="App Store soon"><svg width="24" height="30" viewBox="0 0 384 512" fill="#fff" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on</small><b>App Store</b></span></div><p class="soon">APP SOON<span data-i18n="soonSub">iOS + Android in preparation</span></p></div>
+      <span class="getcode"><code>https://t.me/KineticWalletHQ_bot</code><code>https://t.me/kineticwalletink</code></span>
+      <p class="note" id="tgNote" data-i18n="tgNote">Mini App link, ready to paste into Telegram or share.</p>
+    </div>
+  </div>
 
+</section>
 <footer>
   <div class="footin">
     <div class="foottop">
@@ -352,8 +282,8 @@
 </footer>
 <div class="stickycta" id="stickyCta" hidden><a href="https://t.me/KineticWalletHQ_bot" target="_blank" rel="noopener"><span data-i18n="tgOpen">Open Telegram Mini App</span><i aria-hidden="true">↗</i></a><button type="button" id="stickyClose" aria-label="Close">×</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="/js/app-v33.js?v=36-20261227-2235"></script>
+<script src="/js/app-v34.js?v=40-20261228-2050"></script>
 <script src="/js/cookie-v31.js?v=36-20261227-2235" defer></script>
-<script src="/js/upgrade-v39.js?v=39-20261228-2045" defer></script>
+<script src="/js/upgrade-v39.js?v=40-20261228-2050" defer></script>
 </body>
 </html>
