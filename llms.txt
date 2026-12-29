@@ -26,4 +26,4 @@ Telegram channel: https://t.me/kineticwalletink
 
 Airdrop WL: https://kineticwallet.fun/wl — submit EVM wallet + X account + comment link. Every comment is verified manually before approval. Anti-bot: one entry per wallet, per X account, per device; capped per network. No seed phrase, no payment.
 
-UPGRADE v41: buyback tracker total 0.027711 ETH across four stages, creator 7,038,071 $KIN, Pass sold out 2,222, Pass market live on OpenSea, reveal 2026-12-29 13:00 UTC, holder lane at /holder with Pass checker, Auto Bounce priority, Agent Verdict quota, Kinetic Alerts premium, holder badge. Pass contract 0x41B345FE51462cC44CbcE4e43761bd3F8bB81AA1.
+UPGRADE v42: buyback tracker total 0.043864 ETH across six stages, creator 11,623,640 $KIN, Pass sold out 2,222, Pass market live on OpenSea, reveal 2026-12-29 13:00 UTC, holder lane at /holder with Pass checker, Auto Bounce priority, Agent Verdict quota, Kinetic Alerts premium, holder badge. Pass contract 0x41B345FE51462cC44CbcE4e43761bd3F8bB81AA1.
