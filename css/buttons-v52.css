@@ -1,0 +1,132 @@
+/* Kinetic v52 — BUTTON SYSTEM, PREMIUM MINIMAL.
+   Yusup rejected v50 pill buttons (999px radius, 54px, gradient+glow chunky).
+   Now: flat, small 12px radius, one height, equal-width pairs, hairline ghost,
+   quiet motion. Same system every web page. */
+:root{
+ --btn-r:12px; --btn-h:48px; --btn-h-sm:44px;
+ --btn-ease:cubic-bezier(.22,1,.36,1);
+}
+/* ---- shared base ---- */
+.btn,.heromain,.ghostdark,.kinactions button,.kinactions a,
+.chanpill,.xpill,.upcta a,.wlsubmit,.claimbtn,.bandcta,.bandlink,
+.getactions .btn,.tgopen,.docnav a,#connectTop,.upform button,
+.actions button,.rowbtns button,.sortchips button,.tabs button,
+.agentbtns a,.tgbtns a,.store .badge{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ border-radius:var(--btn-r)!important;text-decoration:none;cursor:pointer;
+ font-family:Archivo,Inter,sans-serif;font-weight:600!important;letter-spacing:-.01em;
+ line-height:1;white-space:nowrap;
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+ transition:transform .22s var(--btn-ease),background-color .18s ease,
+  border-color .18s ease,color .18s ease,box-shadow .22s ease!important;
+}
+.btn i,.heromain i,.tgopen i,.bandcta em,.claimbtn i,.feat em{
+ font-style:normal;display:inline-block;transition:transform .25s var(--btn-ease)}
+.btn:hover i,.heromain:hover i,.tgopen:hover i,.bandcta:hover em{transform:translate(2px,-2px)}
+.btn:active,.heromain:active,.ghostdark:active,.kinactions button:active,.kinactions a:active,
+.chanpill:active,.xpill:active,.upcta a:active,.wlsubmit:active,.claimbtn:active,
+.bandcta:active,.bandlink:active,.tgopen:active,.docnav a:active,#connectTop:active,
+.upform button:active,.feat:active,.lang button:active,.tabs button:active,.sortchips button:active{
+ transform:scale(.98)!important;transition-duration:.08s}
+.btn:focus-visible,.kinactions button:focus-visible,.kinactions a:focus-visible,.chanpill:focus-visible,
+.xpill:focus-visible,.upcta a:focus-visible,.docnav a:focus-visible,.feat:focus-visible,
+.lang button:focus-visible,.tabs button:focus-visible,.xlink:focus-visible,.tglink:focus-visible{
+ outline:2px solid var(--lime);outline-offset:2px}
+
+/* ---- PRIMARY: flat lime, no gradient, no glow ---- */
+.heromain,.kinactions button,.wlsubmit,.claimbtn,.bandcta,.tgopen,
+.upcta a.main,.upform button,.btn:not(.ghost):not(.ghostdark):not(.dark){
+ background:var(--lime)!important;color:var(--ink)!important;
+ border:1px solid var(--lime)!important;box-shadow:none!important}
+.heromain:hover,.kinactions button:hover,.wlsubmit:hover,.claimbtn:hover,.bandcta:hover,
+.tgopen:hover,.upcta a.main:hover,.upform button:hover,
+.btn:not(.ghost):not(.ghostdark):not(.dark):hover{
+ background:#d6ff5e!important;border-color:#d6ff5e!important;
+ transform:translateY(-1px);box-shadow:0 6px 18px rgba(200,245,66,.18)!important}
+/* ---- GHOST: hairline, quiet fill ---- */
+.ghostdark,.kinactions a,.xpill,.upcta a.ghost,.bandlink,.docnav a,.btn.ghost,.btn.small.ghostdark{
+ background:rgba(243,240,250,.04)!important;color:var(--tx)!important;
+ border:1px solid var(--line2)!important;box-shadow:none!important}
+.ghostdark:hover,.kinactions a:hover,.xpill:hover,.upcta a.ghost:hover,.bandlink:hover,
+.docnav a:hover,.btn.ghost:hover{
+ transform:translateY(-1px);background:rgba(243,240,250,.08)!important;
+ border-color:rgba(243,240,250,.45)!important;box-shadow:none!important}
+/* ---- NEUTRAL WHITE ---- */
+.btn.dark,.chanpill,#connectTop,.store .badge{
+ background:var(--tx)!important;color:var(--ink)!important;
+ border:1px solid var(--tx)!important;box-shadow:none!important}
+.btn.dark:hover,.chanpill:hover,#connectTop:hover{
+ transform:translateY(-1px);background:#fff!important;border-color:#fff!important}
+
+/* ---- one height, precise pairs ---- */
+.btn,.heromain,.ghostdark,.wlsubmit,.tgopen,.herocta .btn,.frontcta .btn{
+ min-height:var(--btn-h)!important;padding:0 24px!important;font-size:15px!important}
+.btn.small,.kinactions button,.kinactions a,.chanpill,.xpill,.upcta a,.bandcta,.bandlink,.claimbtn{
+ min-height:var(--btn-h-sm)!important;padding:0 20px!important;font-size:14px!important}
+.docnav a,.tabs button,.sortchips button{min-height:40px!important;padding:0 16px!important;font-size:13.5px!important;border-radius:10px!important}
+#connectTop{min-height:40px!important;padding:0 18px!important;font-size:14px!important}
+/* hero pair: equal columns, one axis */
+.frontcta{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;
+ width:min(480px,100%);margin-left:auto;margin-right:auto}
+.frontcta .btn{width:100%;min-width:0!important}
+/* $KIN card: calmer radius, actions equal full row */
+.kincard{border-radius:16px!important}
+.kinactions{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+.kinactions button,.kinactions a{width:100%}
+@media(max-width:760px){
+ .kincard{flex-direction:column;align-items:stretch!important;gap:16px}
+ .kinactions{width:100%}
+}
+.upcta,.getactions,.agentbtns,.tgbtns{gap:10px}
+
+/* ---- header: social icons + language, one row, square-ish ---- */
+.topnav{align-items:center}
+.xlink,.topnav .tglink{display:inline-flex!important;align-items:center;justify-content:center;
+ width:36px;height:36px;flex:none;border-radius:10px!important;color:var(--tx);
+ transition:background-color .18s ease,color .18s ease,transform .22s var(--btn-ease)}
+.xlink:hover,.topnav .tglink:hover{background:rgba(243,240,250,.07);color:var(--lime);transform:translateY(-1px)}
+.lang{border-radius:12px!important;padding:3px!important;gap:2px}
+.lang button{min-height:32px;padding:0 14px!important;border-radius:9px!important;font-size:13px;font-weight:600;
+ transition:background-color .2s ease,color .2s ease,transform .18s var(--btn-ease)}
+.lang button:not(.on):hover{color:var(--tx)!important}
+.lang button.on{box-shadow:none!important}
+/* ---- inputs join system ---- */
+input,textarea,select{border-radius:12px!important}
+.store{border-radius:14px!important}
+/* ---- nav + footer link motion (quiet) ---- */
+.topnav>a:not(.xlink):not(.tglink),.holdertopbar a:not(.brand){position:relative;padding:6px 0}
+.topnav>a:not(.xlink):not(.tglink)::after,.holdertopbar a:not(.brand)::after{
+ content:"";position:absolute;left:0;bottom:0;height:1.5px;width:100%;border-radius:2px;
+ background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .28s var(--btn-ease)}
+.topnav>a:not(.xlink):not(.tglink):hover::after,.topnav>a[aria-current]::after,
+.holdertopbar a:not(.brand):hover::after{transform:scaleX(1)}
+.fcol a{position:relative;transition:color .18s ease,transform .22s var(--btn-ease)}
+.fcol a::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:100%;
+ background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .28s var(--btn-ease)}
+.fcol a:hover{transform:translateX(3px)}
+.fcol a:hover::after{transform:scaleX(1)}
+.feat{position:relative;isolation:isolate;transition:padding-left .28s var(--btn-ease)}
+.feat::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:12px;
+ background:linear-gradient(90deg,rgba(139,92,246,.12),rgba(200,245,66,.04) 70%,transparent);
+ opacity:0;transform:translateX(-10px);transition:opacity .25s ease,transform .3s var(--btn-ease)}
+.feat:hover::before{opacity:1;transform:none}
+.feat:hover{padding-left:12px!important}
+.tabs button,.sortchips button{transition:background-color .2s ease,color .2s ease,transform .18s var(--btn-ease),border-color .18s}
+.sortchips button:hover{border-color:rgba(243,240,250,.5)!important;color:var(--tx)}
+#copyKin.copied,#copyMcp.copied,#copyMiniApp.copied{
+ background:var(--tx)!important;border-color:var(--tx)!important;color:var(--ink)!important}
+/* ---- entrance, smaller + calmer ---- */
+@keyframes kRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes kPulse{0%{box-shadow:0 0 0 0 rgba(200,245,66,.4)}70%{box-shadow:0 0 0 8px rgba(200,245,66,0)}100%{box-shadow:0 0 0 0 rgba(200,245,66,0)}}
+.front .eyebrow{animation:kRise .7s var(--btn-ease) .05s both}
+.front h1{animation:kRise .75s var(--btn-ease) .13s both}
+.frontsub{animation:kRise .75s var(--btn-ease) .21s both}
+.frontcta{animation:kRise .75s var(--btn-ease) .29s both}
+.kincard{animation:kRise .75s var(--btn-ease) .38s both}
+.eyebrow .dot,.kinlive i,.upeye i{animation:kPulse 2.4s ease-out infinite}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s var(--btn-ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .rv{opacity:1;transform:none}
+}
