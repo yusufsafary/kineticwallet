@@ -1,0 +1,56 @@
+/* Kinetic v55: Products dedup + minor polish. Yusup order 29 Dec 2026:
+   heavy clean, no repeated info, fix small visual defects. */
+/* header: stray slash before brand sub removed; top Connect hidden on
+   Products (phone card owns the one Connect action) */
+.brand .wm small::before{content:none!important}
+.products-page #connectTop{display:none!important}
+/* hero sub: one calm line, feature list lives in feats only */
+.products-hero .sub{max-width:34ch;margin-left:auto;margin-right:auto}
+/* kincard desktop: Copy CA sized to label, not a wide slab */
+@media(min-width:761px){
+ .products-hero .kinactions.single{display:flex!important;flex-direction:column;align-items:flex-end}
+ .products-hero .kinactions.single button{width:auto;min-width:148px;padding:0 26px}
+ .products-hero .kintextlink{margin-top:8px}
+}
+/* phone: sort chips one compact row, feed state capitalised */
+.phone .sortchips{display:flex!important;flex-wrap:nowrap;gap:6px;overflow-x:auto;
+  scrollbar-width:none;padding-bottom:2px}
+.phone .sortchips::-webkit-scrollbar{display:none}
+.phone .sortchips button{flex:1 0 auto;min-height:34px!important;padding:6px 12px!important;
+  font-size:12.5px!important;white-space:nowrap}
+.phone .feedmeta{text-transform:capitalize}
+/* upgrade title: same serif voice as hero/get, no chunky uppercase */
+.uptitle{font-family:"Instrument Serif",Georgia,serif!important;font-weight:400!important;
+  text-transform:none!important;letter-spacing:-.01em!important;font-style:normal}
+.uptitle em{font-style:italic;color:#b79cff}
+/* countdown never clips on phone */
+.upstats4 b{font-variant-numeric:tabular-nums}
+@media(max-width:560px){
+ .upstats4 .upcd{font-size:16.5px!important;letter-spacing:-.02em;white-space:nowrap}
+ .upstats4 small{font-size:10px;letter-spacing:.14em}
+}
+.upmeta{font-size:13.5px}
+.upholder{margin-top:34px!important}
+.upholdertext h3{margin-bottom:8px}
+/* quiet band: never dim (reveal left it washed), two calm columns feel */
+.quietband .quietcol,.quietband .bandcta,.quietband .bandlink{
+  opacity:1!important;transform:none!important}
+.quietband .quietcol h2{letter-spacing:-.015em}
+.quietband .quietcol p{max-width:52ch}
+/* get panel: dark store badges, Apple mark visible, APP SOON once */
+.getpanel .store{background:rgba(243,240,250,.04)!important;border:1px solid rgba(243,240,250,.14);
+  border-radius:16px;padding:14px 16px}
+.getpanel .badge{color:#f3f0fa!important}
+.getpanel .badge small{color:rgba(243,240,250,.55)!important}
+.getpanel .badge b{color:#f3f0fa!important}
+.getpanel .soon{margin-top:10px;color:var(--lime)!important;letter-spacing:.22em;
+  font-size:11px;font-weight:700;text-align:center}
+/* footer: no giant wordmark repeat, contracts column calm */
+.footgiant{display:none!important}
+footer .kinfoot{line-height:1.55;word-break:break-all}
+/* feats: arrow quiet, rows one rhythm */
+.products-hero .feat em{opacity:.45}
+.products-hero .feat:hover em{opacity:1}
+@media(prefers-reduced-motion:reduce){.quietband .quietcol{transition:none!important}}
+.getpanel .badge{background:transparent!important;box-shadow:none!important}
+.upmeta a{white-space:nowrap}
