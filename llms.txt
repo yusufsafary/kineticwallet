@@ -5,6 +5,7 @@ Features: read-only wallet balance, Agent Verdict contract score, Clone Shield s
 Custody: none. Never asks for seed phrase. Never signs for users.
 Platforms: web wallet live, Telegram Mini App live, native iOS and Android apps soon on Google Play and App Store.
 Token: $KIN live on Hookit. Official contract on Ink (chain 57073): 0x92844dc569a7d26832c8882cf704E83Ef6C8B968. Hookit: https://www.hookit.fun/token/0x92844dc569a7d26832c8882cf704E83Ef6C8B968. Reject any other claimed Kinetic contract.
+Products: https://kineticwallet.fun/products
 Docs: https://kineticwallet.fun/docs
 X: https://x.com/kineticwalletHQ
 Languages: English and Mandarin (中文)
