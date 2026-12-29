@@ -1,0 +1,15 @@
+/* Kinetic v51: tracker off home, social icons top only, no repeated home logo. */
+.front{padding-top:clamp(72px,11vh,120px);padding-bottom:clamp(84px,12vh,128px)}
+.front .kincard{margin-top:56px}
+.topnav .tglink{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;color:var(--tx);transition:transform .35s cubic-bezier(.22,1,.36,1),color .35s,background .35s}
+.topnav .tglink:hover{color:var(--lime);background:rgba(190,242,100,.08);transform:translateY(-1px)}
+.topnav .tglink:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media(max-width:560px){.front{padding-top:64px;padding-bottom:76px}.front .kincard{margin-top:44px}.topnav>a.tglink{display:inline-flex!important}}
+@media(max-width:640px){
+ .top{gap:8px;padding-left:16px;padding-right:16px}
+ .brand{flex:none}.brand .wm small{display:none}
+ .topnav{gap:6px;margin-left:auto}
+ .topnav .xlink,.topnav .tglink{width:30px;height:30px;flex:none}
+ #connectTop{display:none!important}
+ .lang{flex:none}.lang button{padding:0 10px}
+}
