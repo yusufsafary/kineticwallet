@@ -1,0 +1,20 @@
+/* Kinetic Mini App v52: same premium-minimal button language as web.
+   Small radius, flat, precise heights, quiet press motion. */
+#app button,#app a{transition:transform .18s cubic-bezier(.22,1,.36,1),background-color .18s ease,border-color .18s ease,color .18s ease}
+#app button:active,#app a:active{transform:scale(.98)}
+#app .kincard .kinactions{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+#app .kincard .kinactions button,#app .kincard .kinactions a{
+ min-height:48px!important;border-radius:12px!important;width:100%;
+ font-weight:600!important;font-size:14.5px!important;box-shadow:none!important}
+#app .upform button,#app .alertform button{min-height:48px!important;border-radius:12px!important;font-weight:600!important;box-shadow:none!important}
+#app .alertform input,#app .alertform select,#app input,#app select{border-radius:12px!important}
+#app .sortchips button{border-radius:10px!important;font-weight:600}
+#app .lang{border-radius:12px!important}
+#app .lang button{border-radius:9px!important;min-height:34px}
+#app .menurows button,#app .menurows a{border-radius:14px!important}
+#app .dock{border-radius:18px!important}
+#app .dock button{border-radius:12px!important}
+#app .sec button{border-radius:10px!important}
+@media(prefers-reduced-motion:reduce){#app button,#app a{transition:none}}
+#app #connectBtn,#app #pasteBtn{min-height:52px!important;border-radius:12px!important;font-weight:600!important;box-shadow:none!important}
+#app .balrefresh{border-radius:10px!important;font-weight:600}
