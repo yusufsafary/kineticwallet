@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="kinetic-build" content="46-20261229-0748">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Kinetic Wallet Mini App</title>
+<meta name="description" content="Kinetic Wallet Telegram Mini App for Ink. Wallet, Auto Bounce, Discover, Agent Verdict, alerts, profile.">
+<meta property="og:title" content="Kinetic Wallet Mini App · Ink money, in motion"><meta property="og:description" content="Ink wallet inside Telegram. Verdict before you swap, Clone Shield, real exit depth, Auto Bounce points. English and Mandarin."><meta property="og:image" content="https://kineticwallet.fun/img/logo-v36.png"><meta name="twitter:card" content="summary"><meta name="twitter:site" content="@kineticwalletHQ"><meta name="theme-color" content="#14101f">
+<link rel="icon" href="/img/logo-v36.png">
+<link rel="manifest" href="/manifest-v36.webmanifest?v=36-20261227-2235">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+@font-face{font-family:Archivo;src:url(/fonts/archivo-var.woff2?v=23-20261227-1030) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Archivo;src:url(/fonts/archivo-italic-var.woff2?v=23-20261227-1030) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-style:italic;font-display:swap}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{--bg:#14101f;--panel:rgba(255,255,255,.055);--line:rgba(255,255,255,.1);--txt:#f5f3ff;--mut:#a49ec0;--pur:#6a2df5;--pur2:#8b5cf6;--lime:#c6f24e;--grn:#2ee6a8;--amb:#ffb84d;--red:#ff8296}
+html,body{height:100%}
+body{background:radial-gradient(120% 55% at 88% -5%,rgba(139,92,246,.42),transparent 55%),radial-gradient(90% 40% at -12% 34%,rgba(198,242,78,.1),transparent 55%),linear-gradient(180deg,#1d1633,#14101f 42%,#0f0b19);color:var(--txt);font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid rgba(198,242,78,.65);outline-offset:2px}
+#app{height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;position:relative}
+@media(min-width:700px){#app{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+.topbar{flex:none;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(20,16,31,.72);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07);z-index:10}
+.topbar img.logo{border-radius:12px;box-shadow:0 8px 20px rgba(106,45,245,.55)}
+.wm{display:grid;line-height:1;min-width:0}
+.wm b{font-style:italic;font-weight:850;font-stretch:122%;font-size:23px;letter-spacing:-.035em}
+.wm b em{font-style:normal;color:var(--lime)}
+.wm small{margin-top:4px;font-family:ui-monospace,monospace;font-size:8.5px;font-weight:700;letter-spacing:.3em;color:var(--mut);text-transform:uppercase;white-space:nowrap}
+.netpill{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:rgba(198,242,78,.12);border:1px solid rgba(198,242,78,.4);color:var(--lime);font-size:11.5px;font-weight:850;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.netpill i{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(198,242,78,.2)}}
+.lang{display:flex;border:1px solid rgba(255,255,255,.2);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.05);flex:none}
+.lang button{border:0;background:transparent;padding:7px 11px;font-weight:850;cursor:pointer;font-size:12.5px;color:var(--mut)}
+.lang button.on{background:#fff;color:#241741}
+main{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 16px 118px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.view{animation:paneIn .34s cubic-bezier(.2,.9,.25,1) both}
+@keyframes paneIn{from{opacity:0;transform:translateY(10px)}}
+.greet{display:flex;align-items:center;gap:12px;margin:2px 0 16px}
+.avatar{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;font-size:19px;color:#241741;background:linear-gradient(150deg,#dcff7a,var(--lime));overflow:hidden;border:2px solid rgba(255,255,255,.25)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.greet .who{min-width:0;flex:1}
+.greet b{display:block;font-size:18px;font-weight:850;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.greet .who span{color:var(--mut);font-size:12.5px;font-family:ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;margin-top:2px}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:#fff;position:relative;display:grid;place-items:center;flex:none}
+.iconbtn i{position:absolute;top:-4px;right:-4px;background:var(--lime);color:#171321;font-style:normal;font-size:11px;font-weight:900;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;border:2px solid #17132a}
+.balcard{border-radius:30px;padding:22px 20px 20px;position:relative;overflow:hidden;border:1px solid rgba(178,148,255,.5);background:radial-gradient(130% 150% at 110% -20%,rgba(198,242,78,.32),transparent 46%),radial-gradient(120% 160% at -20% 0%,rgba(139,92,246,.75),transparent 58%),linear-gradient(150deg,#4c1d95,#6a2df5 52%,#3b1478);box-shadow:0 26px 54px rgba(76,29,149,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+.balcard::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.15) 48%,transparent 62%);transform:translateX(-120%);animation:shine 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.baltop{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
+.baltop small{color:#e2d6ff;font-weight:780;letter-spacing:.1em;font-size:11px;text-transform:uppercase}
+.lockchip{display:inline-flex;gap:6px;align-items:center;background:rgba(10,6,24,.42);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:10.5px;font-weight:850;padding:6px 10px;border-radius:999px}
+.balcard h2{font-size:44px;letter-spacing:-.035em;margin:12px 0 2px;font-weight:880;font-stretch:112%;font-variant-numeric:tabular-nums;position:relative;z-index:1;line-height:1.04;word-break:break-all}
+.balmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.balmeta p{color:#d9ceff;font-size:14.5px;font-weight:620}
+.ethchip{background:rgba(198,242,78,.18);border:1px solid rgba(198,242,78,.45);color:var(--lime);font-size:12px;font-weight:850;padding:5px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+.spark{position:relative;z-index:1;margin-top:12px;display:block;width:100%;height:40px}
+.spark path.line{fill:none;stroke:var(--lime);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2s ease forwards .3s}
+.spark path.area{fill:rgba(198,242,78,.16)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px;position:relative;z-index:1}
+.actions button{background:none;border:0;color:#fff;display:grid;gap:7px;place-items:center;font-weight:800;font-size:13px;padding:2px 0}
+.actions .ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);transition:transform .16s,background .16s}
+.actions button:active .ic{transform:scale(.9);background:rgba(198,242,78,.3)}
+.actions svg{width:23px;height:23px;fill:none;stroke:var(--lime);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.btn{background:linear-gradient(135deg,#7c3aed,var(--pur) 55%,#5b21d6);color:#fff;border:0;border-radius:15px;padding:14px 18px;font-weight:850;cursor:pointer;font-size:15px;box-shadow:0 14px 30px rgba(106,45,245,.38),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.small{padding:10px 15px;border-radius:12px;font-size:14px}
+.btn.ghost{background:rgba(255,255,255,.07);box-shadow:none;border:1px solid rgba(255,255,255,.18);color:#fff}
+.rowbtns{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;margin-top:16px;position:relative;z-index:1}
+.rowbtns .btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:15px 8px;font-size:14.5px}
+#connectBtn{background:#fff;color:#3b1478;box-shadow:0 16px 34px rgba(10,4,32,.4)}
+form.inline{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1}
+input,select{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;color:#fff;padding:13px 15px;font-size:15px;min-width:0;width:100%;outline:none}
+input:focus,select:focus{border-color:var(--lime);background:rgba(255,255,255,.12)}
+input::placeholder{color:#8d86b3}
+select option{color:#171321}
+.micro{color:#9790ba;font-size:12.5px;line-height:1.58;margin-top:14px}
+.balcard .micro{color:#cfc4f5;display:flex;gap:8px;align-items:flex-start;position:relative;z-index:1}
+.balcard .micro svg{flex:none;margin-top:1px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}
+.qcard{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:14px 12px;text-align:left;color:var(--txt)}
+.qcard small{display:block;color:var(--mut);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qcard b{display:block;font-size:21px;font-weight:900;margin-top:5px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qcard span{color:var(--lime);font-size:12px;font-weight:800}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 2px 10px}
+.sec b{font-size:17px;font-weight:850;letter-spacing:-.01em}
+.sec span,.sec button{color:var(--mut);font-size:12.5px}
+.sec button{background:none;border:0;font-weight:850;color:#b79aff;cursor:pointer}
+.rows{display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid rgba(255,255,255,.07);border-radius:19px;background:rgba(255,255,255,.04);color:var(--txt);text-align:left;width:100%;font:inherit;animation:rise .45s both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.row:active{transform:scale(.985)}
+.tok{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;color:#fff;overflow:hidden;background:linear-gradient(150deg,var(--pur2),var(--pur));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}
+.tok img{width:100%;height:100%;object-fit:cover}
+.row .mid{min-width:0;flex:1}
+.row b{display:block;font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .mid span{color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;margin-top:2px}
+.row .amt{margin-left:auto;text-align:right;display:grid;gap:4px;justify-items:end;flex:none}
+.up{color:var(--grn);font-weight:780;font-size:13px}.dn{color:var(--red);font-weight:780;font-size:13px}
+.chip{font-size:11.5px;font-weight:880;padding:5px 10px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip.g{background:rgba(46,230,168,.16);color:var(--grn)}.chip.a{background:rgba(255,184,77,.16);color:var(--amb)}.chip.r{background:rgba(255,107,129,.16);color:var(--red)}
+.viewhead{margin:4px 0 6px}
+.viewhead h2{font-size:30px;font-weight:900;font-stretch:114%;letter-spacing:-.03em}
+.viewhead p{color:var(--mut);line-height:1.55;margin-top:6px;font-size:14.5px}
+.bouncecard{margin-top:14px;border-radius:28px;padding:20px 18px 18px;text-align:center;position:relative;overflow:hidden;border:1px solid rgba(198,242,78,.42);background:radial-gradient(110% 90% at 50% -10%,rgba(198,242,78,.28),transparent 55%),radial-gradient(100% 100% at 100% 110%,rgba(106,45,245,.65),transparent 60%),linear-gradient(165deg,#241741,#140f24 68%);box-shadow:0 24px 48px rgba(10,6,24,.45)}
+.bouncestage{position:relative;height:132px;display:grid;place-items:center}
+.bouncestage .ring{position:absolute;border:1.5px dashed rgba(198,242,78,.4);border-radius:50%;animation:spin 22s linear infinite}
+.bouncestage .r1{width:128px;height:128px}.bouncestage .r2{width:96px;height:96px;animation-direction:reverse;border-color:rgba(178,148,255,.45)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#bounceCoin{border:0;background:transparent;position:relative;z-index:1;padding:0;border-radius:50%;animation:bounceCoin 2.4s cubic-bezier(.3,1.4,.4,1) infinite}
+#bounceCoin img{border-radius:50%;box-shadow:0 20px 38px rgba(106,45,245,.65),0 0 0 3px rgba(255,255,255,.16);display:block}
+#bounceCoin:active{transform:scale(.92)}
+@keyframes bounceCoin{0%,100%{transform:translateY(4px) scale(1.015,.97)}38%{transform:translateY(-10px) scale(.99,1.02)}62%{transform:translateY(3px) scale(1.02,.96)}}
+#bounceCoin:hover,#bounceCoin:focus-visible,#bounceCoin:active{animation-play-state:paused}
+.bouncefloor{position:absolute;bottom:8px;width:96px;height:14px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(198,242,78,.5),transparent 70%);animation:floorPulse 2.4s ease-in-out infinite}
+@keyframes floorPulse{0%,100%{transform:scaleX(1.12);opacity:.95}38%{transform:scaleX(.72);opacity:.45}}
+.bounceeyebrow{font-family:ui-monospace,monospace;font-size:10.5px;font-weight:850;letter-spacing:.24em;color:var(--lime)}
+.bouncecard h3{font-size:52px;line-height:1;letter-spacing:-.04em;font-weight:900;font-stretch:114%;margin-top:8px;font-variant-numeric:tabular-nums}
+.bouncecard h3 small{font-size:15px;color:#b9b2d4;margin-left:8px;font-weight:750}
+.bouncechips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:14px}
+.bouncechips span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:780;color:#e9e4fb}
+.bouncebar{height:9px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:16px}
+.bouncebar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pur2),var(--lime));transition:width .8s cubic-bezier(.2,.9,.25,1)}
+.bouncenext{color:var(--mut);font-size:12.5px;margin-top:8px;font-variant-numeric:tabular-nums}
+.claimbtn{margin-top:16px;width:100%;border:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 8px 8px 22px;border-radius:999px;background:#fff;color:#241741;font-size:16px;font-weight:900;box-shadow:0 18px 36px rgba(0,0,0,.35);transition:transform .2s,opacity .2s}
+.claimbtn i{font-style:normal;width:42px;height:42px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-size:17px}
+.claimbtn:active:not(:disabled){transform:scale(.98)}
+.claimbtn:disabled{opacity:.55;cursor:default}
+.bouncecard .micro{text-align:center}
+.earnrows{display:grid;gap:8px;margin-top:14px}
+.earnrows div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 15px;border:1px solid rgba(255,255,255,.08);border-radius:17px;background:rgba(255,255,255,.04)}
+.earnrows b{font-size:14.5px;font-weight:800}
+.earnrows span{color:var(--lime);font-size:12.5px;font-weight:850;white-space:nowrap;font-variant-numeric:tabular-nums}
+.shieldnote{display:flex;gap:8px;align-items:flex-start}
+.shieldnote svg{flex:none;margin-top:1px}
+.verdict{margin-top:16px;border-radius:26px;padding:21px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1)}
+.verdict p{color:var(--mut);line-height:1.58;margin-top:8px}
+.vtop{display:flex;gap:16px;align-items:center}
+.score{width:80px;height:80px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative}
+.score i{position:absolute;inset:7px;border-radius:50%;background:#17132a}
+.score b{position:relative;font-size:25px;font-variant-numeric:tabular-nums}
+.checks{display:grid;gap:11px;margin-top:18px;font-size:14.5px}
+.checks div{display:flex;justify-content:space-between;gap:14px}
+.checks span{color:var(--mut);text-align:right}
+.alertform{display:grid;gap:9px;margin-top:14px}
+.del{background:rgba(255,107,129,.14);color:var(--red);border:0;border-radius:10px;padding:8px 11px;font-weight:800}
+.profilecard{border:1px solid var(--line);background:var(--panel);border-radius:26px;padding:20px;text-align:center;margin-top:14px}
+.profilecard .avatar{width:84px;height:84px;font-size:34px;margin:0 auto}
+.profilecard h3{font-size:22px;font-weight:900;margin-top:14px}
+.profilecard p{color:var(--mut);font-size:13.5px;margin-top:5px;word-break:break-all;line-height:1.55}
+.menurows{display:grid;gap:8px;margin-top:14px}
+.menurows button,.menurows a{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(255,255,255,.04);color:var(--txt);text-decoration:none;font-size:15px;font-weight:780;text-align:left;width:100%}
+.menurows .mi{width:40px;height:40px;border-radius:13px;flex:none;display:grid;place-items:center;background:rgba(139,92,246,.2);color:var(--lime)}
+.menurows .mi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.menurows span{margin-left:auto;color:var(--mut);font-size:13px;font-weight:700}
+.dock{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(24,18,42,.94);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.14);border-radius:27px;display:flex;align-items:stretch;padding:8px 6px;z-index:20;box-shadow:0 24px 48px rgba(0,0,0,.5)}
+.dock button{flex:1;min-width:0;background:none;border:0;color:#8b85ab;font-weight:780;display:grid;gap:3px;place-items:center;font-size:10.5px;padding:6px 2px;border-radius:17px;transition:color .15s,background .15s}
+.dock svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dock button.on{color:#171321;background:var(--lime)}
+.dock button:active{transform:scale(.94)}
+.sheetwrap{position:absolute;inset:0;background:rgba(8,6,16,.68);backdrop-filter:blur(6px);z-index:30;display:flex;align-items:flex-end}
+.sheet{background:#1e1830;border-radius:30px 30px 0 0;padding:28px 22px calc(28px + env(safe-area-inset-bottom));width:100%;position:relative;animation:up .34s cubic-bezier(.2,1.15,.3,1);border-top:1px solid rgba(255,255,255,.14)}
+@keyframes up{from{transform:translateY(70px);opacity:0}}
+.sheet h3{font-size:21px;margin-bottom:8px;font-weight:850}
+.sheet p{color:var(--mut);line-height:1.58}
+.sheet .addrbox{background:rgba(255,255,255,.06);border:1px dashed rgba(198,242,78,.55);border-radius:14px;padding:14px;font-family:ui-monospace,monospace;font-size:13.5px;word-break:break-all;margin:14px 0}
+.sheet form{display:grid;gap:10px;margin-top:14px}
+.sheetx{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:20px}
+#toast{position:absolute;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translate(-50%,90px);background:#fff;color:#241741;padding:13px 20px;border-radius:14px;font-weight:850;z-index:60;transition:transform .3s;max-width:92%;text-align:center;box-shadow:0 20px 44px rgba(0,0,0,.4);opacity:0;pointer-events:none}
+#toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:380px){.balcard h2{font-size:37px}.actions .ic{width:50px;height:50px}.netpill{display:none}.dock button{font-size:9.5px}.bouncecard h3{font-size:46px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* v8 mini studio layer */
+.topbar{position:sticky;top:8px;z-index:40;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(20,16,31,.78);backdrop-filter:blur(16px);padding:9px 12px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.balcard{position:relative;overflow:hidden;box-shadow:0 26px 60px rgba(106,45,245,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.balcard::before{content:"";position:absolute;inset:-60% -30%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.2) 50%,transparent 58%);animation:mshine 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes mshine{0%,55%{transform:translateX(-55%)}85%,100%{transform:translateX(55%)}}
+.actions .ic{backdrop-filter:blur(8px);transition:transform .15s,background .2s}
+.actions button:active .ic{transform:scale(.9)}
+.qcard{border:1px solid rgba(255,255,255,.13);background:linear-gradient(160deg,rgba(139,92,246,.22),rgba(255,255,255,.04));transition:transform .15s}
+.qcard:active{transform:scale(.96)}
+.row{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);transition:background .2s,transform .15s}
+.row:active{transform:scale(.985)}
+.dock{backdrop-filter:blur(18px);background:rgba(16,12,26,.86);border:1px solid rgba(255,255,255,.14);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.dock button{transition:color .2s,background .25s;border-radius:16px}
+.dock button.on{background:var(--lime);color:#171321}
+.bouncecard{box-shadow:0 26px 60px rgba(106,45,245,.35),inset 0 1px 0 rgba(255,255,255,.14)}
+.claimbtn{transition:transform .15s}.claimbtn:active{transform:scale(.97)}
+.view{animation:vin .28s ease both}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.balcard::before,.view{animation:none}}
+
+/* v12 polish */
+.topbar{margin:8px 10px 0}
+main{padding-top:14px}
+.searchbox{margin-top:12px;position:relative}
+.searchbox input{padding-left:42px;border-radius:16px;background:rgba(255,255,255,.07)}
+.searchbox svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.65}
+.row.skel{opacity:.65;pointer-events:none}
+.row.skel .tok{background:linear-gradient(100deg,rgba(255,255,255,.08),rgba(255,255,255,.2),rgba(255,255,255,.08));background-size:200% 100%;animation:skel 1.4s infinite}
+@keyframes skel{to{background-position:-200% 0}}
+.balrefresh{margin-left:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:850;position:relative;z-index:1}
+.dock button{position:relative}
+.alertgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+@media(max-width:520px){.netpill{display:none}.wm b{font-size:21px}}
+.baltop small{white-space:nowrap}.balrefresh,.lockchip{white-space:nowrap}
+@media(max-width:430px){.balrefresh{font-size:10.5px;padding:5px 8px}.lockchip{font-size:9.5px;padding:5px 8px}.baltop{gap:6px}}
+.tok{position:relative}.tok img{position:absolute;inset:0}
+.bouncechips>span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:780;color:#e9e4fb}
+.bouncechips span span{background:none;border:0;padding:0}
+/* v17 audit fixes */
+.baltop{flex-wrap:wrap;gap:6px}
+.baltop .lockchip,.baltop button{max-width:100%;white-space:nowrap}
+@media(max-width:430px){.baltop small{flex:1 1 100%}.baltop .lockchip{margin-left:auto}}
+.qcard b{overflow-wrap:anywhere}
+.dock button{min-width:0}.dock span{white-space:nowrap}
+.row .mid{min-width:0}.row .amt{flex:0 0 auto}
+
+/* ===== v18 motion system (Mini App) ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.45,.64,1)}
+main{scroll-behavior:auto;overscroll-behavior:contain}
+.view{animation:viewIn .3s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.netpill i{position:relative;animation:none}
+.netpill i::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid rgba(198,242,78,.55);animation:ringPulse 1.9s var(--ease) infinite}
+@keyframes ringPulse{0%{transform:scale(.55);opacity:.9}70%,100%{transform:scale(1.9);opacity:0}}
+.lang button,.menurows button,.menurows a,.balrefresh,.iconbtn,.sheetx,.del,.linkbtn{
+ transition:transform .16s var(--ease),background-color .16s ease,color .16s ease,border-color .16s ease,opacity .16s ease}
+.lang button:active,.balrefresh:active{transform:scale(.94)}
+.menurows button:active,.menurows a:active{transform:scale(.985)}
+.iconbtn:active{transform:scale(.92)}
+.sheetx:active{transform:scale(.9) rotate(90deg)}
+.btn{transition:transform .16s var(--ease),box-shadow .16s ease,opacity .16s ease}
+.btn:active{transform:scale(.975)}
+/* one shine only (kill duplicate ::after), slower and softer */
+.balcard::after{display:none}
+.balcard::before{animation:mshine 6.5s ease-in-out infinite}
+@keyframes mshine{0%,62%{transform:translateX(-55%)}92%,100%{transform:translateX(55%)}}
+.spark path.line{stroke-dasharray:1;stroke-dashoffset:1;animation:sparkDraw 1.6s var(--ease) .25s forwards}
+@keyframes sparkDraw{to{stroke-dashoffset:0}}
+.actions .ic{transition:transform .16s var(--ease-spring),background-color .16s ease}
+.qcard{transition:transform .16s var(--ease),border-color .16s ease}
+.qcard:active{transform:scale(.965)}
+/* rows: stagger via --i, no replay flicker on re-render handled in JS */
+.row{transition:background-color .16s ease,transform .16s var(--ease);animation:rowIn .42s var(--ease) both;animation-delay:calc(var(--i,0)*40ms)}
+@keyframes rowIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.row:active{transform:scale(.99)}
+.row.skel{animation:none}
+.tok img{transition:opacity .25s ease}
+/* verdict ring + checks stagger */
+@property --score{syntax:"<number>";inherits:false;initial-value:0}
+.score{--score:0;background:conic-gradient(var(--scoreColor,#c6f24e) calc(var(--score)*1%),rgba(255,255,255,.12) 0)!important;transition:--score .75s var(--ease)}
+.verdict{animation:viewIn .3s var(--ease) both}
+.checks>div{animation:rowIn .4s var(--ease) both}
+.checks>div:nth-child(2){animation-delay:50ms}.checks>div:nth-child(3){animation-delay:100ms}
+.checks>div:nth-child(4){animation-delay:150ms}.checks>div:nth-child(5){animation-delay:200ms}.checks>div:nth-child(6){animation-delay:250ms}
+/* bounce: tap pulse on img so it never fights coin keyframes */
+#bounceCoin:active{transform:none}
+#bounceCoin img{transition:transform .16s var(--ease-spring)}
+#bounceCoin:active img{transform:scale(.9)}
+.bouncestage .ring{will-change:transform}
+.bouncestage .r2{animation-direction:reverse;animation-duration:36s}
+.bouncebar i{transition:width .7s var(--ease)}
+.claimbtn{transition:transform .16s var(--ease),opacity .16s ease}
+.claimbtn:disabled{opacity:.6;transform:none}
+/* dock: transform included, icon pops on active */
+.dock button{transition:color .18s ease,background-color .22s ease,transform .16s var(--ease)}
+.dock button:active{transform:scale(.93)}
+.dock svg{transition:transform .22s var(--ease-spring)}
+.dock button.on svg{transform:translateY(-1px) scale(1.1)}
+/* sheet in AND out, backdrop fade */
+.sheetwrap{opacity:0;transition:opacity .28s ease}
+.sheetwrap.open{opacity:1}
+.sheet{animation:none;transform:translateY(64px);opacity:.4;transition:transform .3s var(--ease),opacity .3s ease}
+.sheetwrap.open .sheet{transform:none;opacity:1}
+/* toast fade + rise together */
+#toast{transition:transform .3s var(--ease-spring),opacity .18s ease}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .view,.row,.verdict,.checks>div{opacity:1!important;transform:none!important}
+ .sheet{transform:none;opacity:1}
+ .spark path.line{stroke-dashoffset:0}
+}
+
+/* v19 mobile-first audit + useful functions */
+input,select{font-size:16px!important}
+main{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important;scroll-padding-bottom:120px}
+.dock{bottom:calc(10px + env(safe-area-inset-bottom))!important}
+.dock button{min-height:56px}
+.balcard{padding:18px 18px 16px!important}
+.balcard h2{font-size:clamp(34px,10vw,44px)!important;line-height:1.05}
+.spark{height:30px!important}
+.actions button{min-height:62px}
+.rowbtns .btn{min-height:52px}
+.qcard{min-height:78px}
+.searchbox{position:sticky;top:0;z-index:5;background:rgba(20,16,31,.92);backdrop-filter:blur(14px)}
+.sortchips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:2px 0 12px;padding-bottom:2px}
+.sortchips::-webkit-scrollbar{display:none}
+.sortchips button{flex:none;min-height:40px;padding:9px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);color:#fff;font-weight:750;font-size:13px;cursor:pointer}
+.sortchips button.on{background:var(--lime);border-color:var(--lime);color:#171321}
+.row{position:relative;min-height:68px}
+.row .star{position:absolute;top:4px;right:6px;width:38px;height:38px;border:0;background:transparent;color:rgba(255,255,255,.36);font-size:20px;line-height:1;cursor:pointer;z-index:2}
+.row .star.on{color:var(--lime)}
+.row .amt{padding-right:28px}
+.recent{margin:12px 0}
+.recent small{display:block;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+#recentItems{display:flex;gap:7px;flex-wrap:wrap}
+#recentItems button{min-height:40px;padding:8px 13px;border-radius:999px;border:1.5px solid rgba(255,255,255,.26);background:rgba(255,255,255,.07);color:#fff;font-weight:750;font-size:13px;cursor:pointer}
+.copysum{margin-top:12px;width:100%;min-height:48px;border-radius:14px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:800;cursor:pointer}
+.alertform{display:grid;grid-template-columns:1fr;gap:9px}
+.alertform input,.alertform select,.alertform button{min-height:50px;width:100%}
+.menurows button,.menurows a{min-height:54px}
+#bounceHint{line-height:1.5}
+@media(max-width:380px){
+ .topbar{padding-left:12px;padding-right:12px;gap:8px}
+ .wm b{font-size:20px}.wm small{letter-spacing:.2em}
+ .dock{left:8px!important;right:8px!important}
+ .dock button span{font-size:10px}
+ .balcard{padding:16px 14px 14px!important}
+ .rowbtns{grid-template-columns:1fr 1fr}
+}
+
+/* v20 Note widths 412/430: aligned topbar, balance, rows, dock */
+@media(max-width:560px){
+ .topbar{margin:8px 12px 0;padding:9px 12px}
+ .lang{margin-left:auto}
+ main{padding:16px 16px calc(118px + env(safe-area-inset-bottom))}
+ .greet{margin:2px 0 16px}
+ .baltop{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:7px;align-items:center}
+ .baltop small{grid-column:1;grid-row:1}
+ .balrefresh{grid-column:1;grid-row:2;justify-self:start;margin-left:0}
+ .lockchip{grid-column:2;grid-row:1/span 2;align-self:center}
+ .rowbtns{grid-template-columns:1fr 1fr;gap:10px}
+ .rowbtns .btn{font-size:14.5px;padding:15px 6px}
+ .actions .ic{width:56px;height:56px}
+ .quick{gap:8px}
+ .qcard{min-height:94px;padding:14px 12px;display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+ .qcard span{margin-top:auto;padding-top:4px}
+ .sec{margin-left:0;margin-right:0}
+ .sortchips{gap:6px;overflow:visible}
+ .sortchips button{flex:1 1 0;min-width:0;padding:9px 4px;font-size:12.5px;text-align:center;white-space:nowrap}
+ .searchbox{top:84px;border-radius:16px;background:transparent;backdrop-filter:none}
+ .searchbox input{background:#241d3d}
+ .menurows button,.menurows a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:13px;padding:12px 14px;align-items:center}
+ .menurows span{margin-left:0}
+ .profilecard p{word-break:normal;overflow-wrap:normal;text-wrap:balance}
+ #profileWallet{word-break:break-all}
+ #bounceHint{text-align:center;text-wrap:balance}
+ .dock{left:12px;right:12px;padding:8px 6px}
+ .dock button{padding:6px 1px}
+ .dock button span{font-size:10.5px}
+ .viewhead h2{letter-spacing:-.02em}
+ .viewhead p{text-wrap:pretty}
+}
+@media(min-width:400px) and (max-width:480px){
+ .balcard{padding:20px 18px 18px!important}
+ .balcard h2{font-size:44px!important}
+ .qcard b{font-size:22px}
+ .sec b{font-size:17.5px}
+}
+
+@media(max-width:560px){
+ .rows{grid-template-columns:minmax(0,1fr)}
+ .row{min-width:0;max-width:100%;width:100%}
+ .row .mid{min-width:0}
+ .row .amt{padding-right:30px}
+}
+
+/* v20 row fix: long names truncate, logo covers fallback, star in flow */
+@media(max-width:560px){
+ .row{display:grid;grid-template-columns:46px minmax(0,1fr) auto 32px;align-items:center;gap:10px;padding:12px}
+ .row:not(:has(.star)){grid-template-columns:46px minmax(0,1fr) auto}
+ .tok{position:relative;overflow:hidden}
+ .tok img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+ .row .mid{min-width:0;overflow:hidden}
+ .row b,.row .mid span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .row .amt{padding-right:0;min-width:0}
+ .row .star{position:static;width:32px;height:38px;justify-self:end}
+}
+
+/* v21 Note screenshot fix: sort chips 2x2, no ellipsis */
+@media(max-width:560px){
+ .sortchips{display:grid;grid-template-columns:1fr 1fr;gap:7px;overflow:visible}
+ .sortchips button{width:100%;min-width:0;min-height:42px;padding:10px 6px;font-size:13px;line-height:1.15;text-align:center;white-space:normal;overflow:visible;text-overflow:clip}
+}
+
+/* v23 user polish */
+button:disabled{opacity:.55;cursor:wait}
+#sheetBody{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.dock button{font-size:10.5px}
+select#alertDir{min-height:48px}
+.row .del{min-height:36px;padding:6px 10px}
+
+/* v23 user polish */
+button:disabled{opacity:.55;cursor:wait}
+#sheetBody{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.dock button{font-size:10.5px}
+select#alertDir{min-height:48px}
+.row .del{min-height:36px;padding:6px 10px}
+
+/* v25 type: editorial serif display + neutral sans UI, WalletConnect feel */
+@font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif.woff2?v=25-20261227-1100) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif-italic.woff2?v=25-20261227-1100) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-var.woff2?v=25-20261227-1100) format("woff2");font-weight:100 900;font-display:swap}
+:root{--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+ --serif:"Instrument Serif","Songti SC","STSong",Georgia,serif}
+
+body{font-family:var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wm b{font-family:Archivo,var(--sans)}
+.viewhead h2{font-family:var(--serif);font-weight:400;font-stretch:normal;font-size:38px;line-height:1.08;letter-spacing:-.01em}
+.greet b{font-weight:700}
+.balcard h2{font-weight:750;font-stretch:normal;letter-spacing:-.03em}
+.bouncecard h3{font-weight:750;font-stretch:normal;letter-spacing:-.03em}
+.btn{font-weight:700}
+.claimbtn{font-weight:750}
+.row b{font-weight:650}
+.qcard b{font-weight:750}
+.sec b{font-weight:700}
+.actions button{font-weight:650}
+.dock button{font-weight:650}
+.menurows button,.menurows a{font-weight:650}
+.profilecard h3{font-weight:750}
+.sheet h3{font-family:var(--serif);font-weight:400;font-size:27px;letter-spacing:-.01em}
+.netpill,.lang button,.chip,.lockchip,.ethchip{font-weight:700}
+
+
+/* v26 Kinetic Alerts */
+.karow{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:12px 14px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(255,255,255,.045);color:var(--txt);font:inherit;text-align:left;cursor:pointer;transition:border-color .16s,background .16s}
+.karow.on{border-color:rgba(198,242,78,.45);background:rgba(198,242,78,.06)}
+.kamid{flex:1;min-width:0;display:grid;gap:2px}
+.kamid b{font-size:15px;letter-spacing:.02em}
+.kamid span{font-size:12.5px;opacity:.68;line-height:1.35}
+.kaswitch{flex:none;width:50px;height:30px;border-radius:999px;background:rgba(255,255,255,.14);position:relative;transition:background .18s}
+.kaswitch i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .18s var(--ease,ease)}
+.karow.on .kaswitch{background:#a8d92e}
+.karow.on .kaswitch i{transform:translateX(20px)}
+#kaToggles{display:grid;gap:9px}
+.kagrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.kagrid label{display:grid;gap:6px;font-size:12px;opacity:.85}
+.kagrid input{min-height:48px;font-size:16px}
+@media(max-width:360px){.kagrid{grid-template-columns:1fr}}
+
+/* v27 paste result */
+form.inline input{flex:1 1 auto;font-family:var(--mono,monospace);font-size:14px!important}
+form.inline .btn{flex:none}
+.addrresult{margin-top:14px;border-radius:20px;padding:18px;background:rgba(10,6,24,.34);border:1px solid rgba(255,255,255,.18);position:relative;z-index:1}
+.addrresult p{color:var(--mut);line-height:1.55;margin-top:8px}
+.vmain{min-width:0;flex:1}
+.vtitle{font-size:19px}
+.vaddr{font-family:var(--mono,monospace);font-size:12px;word-break:break-all;line-height:1.5;color:#cfc9e6}
+.vscore{width:80px;height:80px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative}
+.vscore i{position:absolute;inset:7px;border-radius:50%;background:#17132a}
+.vscore b{position:relative;font-size:25px}
+.addrscore{background:rgba(198,242,78,.16);border:1px solid rgba(198,242,78,.5)}
+.addrscore b{color:var(--lime)}
+.addrbtns{grid-template-columns:1fr 1fr 1fr!important}
+.addrbtn{text-decoration:none;text-align:center}
+.verdict .checks div,.addrresult .checks div{min-width:0}
+.verdict .checks span,.addrresult .checks span{overflow-wrap:anywhere}
+@media(max-width:380px){.addrbtns{grid-template-columns:1fr 1fr!important}.vtop{gap:12px}.score{width:68px;height:68px}}
+
+
+/* v28 verdict card neat + Share to X */
+.verdict{padding:18px;border-radius:24px;background:linear-gradient(165deg,rgba(139,92,246,.16),rgba(255,255,255,.035) 55%);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 44px rgba(0,0,0,.32)}
+.vhead{display:flex;gap:14px;align-items:center}
+.vhead .score{width:72px;height:72px}
+.vhead .score b{font-size:23px}
+.vtitle-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.vtitle{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.vpill{font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:4px 10px;border:1px solid;border-radius:999px;line-height:1}
+.vtoken{margin-top:5px!important;font-size:14.5px;color:#e9e4fb!important;font-weight:650;overflow-wrap:anywhere}
+.vtoken span{color:var(--mut);font-weight:600}
+.vprice{margin-top:2px!important;font-size:13.5px;font-variant-numeric:tabular-nums}
+.vchecks{gap:0;margin-top:16px;border-top:1px solid rgba(255,255,255,.09)}
+.vchecks .vrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 2px;border-bottom:1px solid rgba(255,255,255,.07)}
+.vlabel{color:var(--mut);font-size:13.5px;min-width:0}
+.vvalue{color:#fff;font-weight:700;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.vreasons{margin-top:14px;display:grid;gap:5px;font-size:13.5px;line-height:1.5;color:var(--mut)}
+.vreasons b{color:#fff;font-size:13.5px}
+.vrisk{margin-top:14px!important;padding:11px 13px;border-radius:14px;background:rgba(10,6,24,.34);border:1px solid rgba(255,255,255,.08);font-size:12.5px;line-height:1.55}
+.vactions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.vactions .btn{min-height:50px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:13px 8px;font-size:14px;border-radius:15px}
+.vactions .vlink{text-decoration:none;text-align:center}
+.vactions .copysum{grid-column:1/-1;margin-top:0;min-height:46px;border:1.5px solid rgba(255,255,255,.22)}
+.sharex{background:#fff!important;color:#0b0b0f!important;box-shadow:none}
+@media(max-width:380px){
+ .verdict{padding:15px}
+ .vhead{gap:11px}.vhead .score{width:62px;height:62px}.vhead .score b{font-size:20px}
+ .vtitle{font-size:16.5px}
+ .vactions .btn{font-size:13px;padding:12px 5px}
+}
+
+.row .mid span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4;font-size:12.5px}
+.row .amt{display:grid;justify-items:end;gap:5px}
+
+/* ===== v31 mini signature + audit ===== */
+main{padding-bottom:calc(132px + env(safe-area-inset-bottom))!important}
+.balcard{position:relative;overflow:hidden}
+.balcard>*{position:relative;z-index:1}
+.balcard::before{content:"BOUNCE";position:absolute;right:-8px;top:34px;font-family:Archivo,sans-serif;
+  font-style:italic;font-weight:900;font-size:54px;letter-spacing:-.03em;color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,.34);z-index:0;pointer-events:none}
+.balcard::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:3px;border-radius:99px;
+  background:linear-gradient(90deg,var(--lime),transparent 72%)}
+.qcard{border-top:3px solid rgba(198,242,78,.75)}
+.qcard:nth-child(2){border-top-color:#a78bfa}
+.qcard:nth-child(3){border-top-color:#229ed9}
+.avatar{overflow:hidden;padding:0;background:#5b21b6}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.kagrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;
+  border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:14px;background:rgba(255,255,255,.035)}
+.kagrid label{display:grid;gap:7px;min-width:0}
+.kagrid label span{font-size:12px;line-height:1.35;color:#b8b1d6;font-weight:700;white-space:normal}
+.kagrid input{width:100%;min-width:0;min-height:46px}
+@media(max-width:380px){.kagrid{grid-template-columns:1fr}.balcard::before{font-size:42px}}
+.viewhead h2{letter-spacing:-.01em}
+.menurows a,.menurows button{min-height:56px}
+
+/* ===== v33 super smooth Mini App ===== */
+:root{--spring:cubic-bezier(.32,1.25,.36,1);--easeout:cubic-bezier(.22,1,.36,1)}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+button,a,input,select,[role="button"]{touch-action:manipulation}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.55}
+#main{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#main::-webkit-scrollbar{display:none}
+@keyframes viewR{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes viewL{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.view.in-r{animation:viewR .34s var(--easeout) both}
+.view.in-l{animation:viewL .34s var(--easeout) both}
+.dock button{transition:color .18s ease,background-color .24s ease,transform .18s var(--spring)}
+.dock button:active{transform:scale(.9)}
+.dock button.on svg{transform:translateY(-1px) scale(1.14)}
+.actions .ic{transition:background-color .18s ease,color .18s ease,transform .2s var(--spring)}
+.actions button:active .ic{transform:scale(.88)}
+.btn,.qcard,.row,.menurows a,.menurows button,.sortchips button,.claimbtn,.iconbtn,.lang button{
+  transition:transform .18s var(--spring),background-color .18s ease,color .18s ease,border-color .18s ease,opacity .18s ease}
+.btn:active,.claimbtn:active,.lang button:active,.sortchips button:active{transform:scale(.965)}
+.qcard:active,.row:active,.menurows a:active,.menurows button:active{transform:scale(.985)}
+input,select{caret-color:var(--lime);transition:border-color .18s ease,box-shadow .22s ease}
+input:focus,select:focus{outline:none;border-color:var(--lime)!important;box-shadow:0 0 0 3px rgba(198,242,78,.28)}
+.sortchips{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+  mask-image:linear-gradient(90deg,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.sortchips button{scroll-snap-align:start}
+.sheetwrap{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sheet{transition:transform .38s var(--spring)}
+.sheet::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);
+  width:44px;height:5px;border-radius:99px;background:rgba(255,255,255,.35);z-index:2}
+#toast{transition:transform .42s var(--spring),opacity .22s ease}
+.balcard h2,#bouncePoints,.qcard b{font-variant-numeric:tabular-nums}
+.skel{pointer-events:none}
+.skel .tok,.skel .mid b,.skel .mid span{background:linear-gradient(100deg,rgba(255,255,255,.08) 40%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.08) 60%);
+  background-size:200% 100%;animation:skelshine 1.2s linear infinite;color:transparent!important;border-radius:6px}
+@keyframes skelshine{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){
+  .view.in-r,.view.in-l{animation:none}
+  .skel .tok,.skel .mid b,.skel .mid span{animation:none}
+  .btn,.qcard,.row,.sheet,#toast,.dock button{transition:none}
+  .btn:active,.qcard:active,.row:active,.dock button:active{transform:none}
+}
+
+
+/* v36 official $KIN */
+.kincard{margin-top:14px;border:1px solid rgba(198,242,78,.45);border-radius:22px;padding:16px;
+ background:linear-gradient(160deg,rgba(198,242,78,.14),rgba(139,92,246,.16) 60%,rgba(255,255,255,.04));
+ box-shadow:0 18px 38px rgba(10,6,24,.4)}
+.kincard .kintop{display:flex;align-items:center;gap:12px}
+.kincard .kintop img{border-radius:12px;display:block}
+.kincard .kintop b{font-size:18px;font-weight:880;letter-spacing:-.01em;display:block}
+.kincard .kintop span{color:var(--mut);font-size:12.5px}
+.kincard .kinlive{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-family:ui-monospace,monospace;
+ font-size:10.5px;font-weight:850;letter-spacing:.16em;color:var(--lime)}
+.kincard .kinlive i{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 1.8s infinite}
+.kincard code{display:block;margin-top:13px;padding:12px 13px;border:1px dashed rgba(198,242,78,.55);
+ border-radius:13px;background:rgba(10,6,24,.4);font-family:ui-monospace,monospace;font-size:12.5px;
+ line-height:1.55;overflow-wrap:anywhere;color:#fff}
+.kincard .kinactions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.kincard .kinactions button,.kincard .kinactions a{min-height:48px;border-radius:13px;font-weight:850;
+ font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.kincard .kinactions button{background:var(--lime);border:1px solid var(--lime);color:#171321}
+.kincard .kinactions button:active{transform:scale(.97)}
+.kincard .kinactions a{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);color:#fff}
+</style>
+<link rel="stylesheet" href="/css/upgrade-v39.css?v=39-20261228-2045">
+<link rel="stylesheet" href="/css/miniapp-v46.css?v=46-20261229-0748">
+</head>
+<body>
+<div id="app">
+<header class="topbar">
+  <img class="logo" src="/img/logo-v36.png" width="42" height="42" alt="Kinetic Wallet">
+  <span class="wm"><b>kinetic<em>.</em></b><small data-i18n="brandSub">wallet for Ink</small></span>
+  <span class="netpill"><i></i>Ink · 57073</span>
+  <div class="lang" role="group" aria-label="Language"><button id="langEn" class="on">EN</button><button id="langZh">中文</button></div>
+</header>
+
+<style id="kinetic-v46-inline">/* inline overlap fix, cache-proof */
+#app .balcard::before,#app .balcard::after{content:none!important;display:none!important;animation:none!important}
+#app .baltop{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;row-gap:8px!important;align-items:center!important}
+#app .baltop small{grid-column:1!important;grid-row:1!important}
+#app .balrefresh{grid-column:1!important;grid-row:2!important;justify-self:start!important;position:static!important;margin:0!important}
+#app .lockchip{grid-column:2!important;grid-row:1!important;position:static!important}
+#app .rowbtns{display:grid!important;grid-template-columns:1.25fr 1fr!important;gap:10px!important}
+#app .kincard{display:block!important}
+#app .kincard .kintop{display:flex!important;align-items:center!important;gap:12px!important;position:static!important}
+#app .kincard .kintop>div{min-width:0!important;flex:1 1 auto!important;position:static!important}
+#app .kincard .kintop b,#app .kincard .kintop span{position:static!important;display:block!important}
+#app .kincard code{display:block!important;position:static!important;clear:both!important;margin-top:13px!important;overflow-wrap:anywhere!important;word-break:break-all!important}
+#app .kincard .kinactions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important;position:static!important}
+</style>
+<script>/* self cache-bust: Telegram webview caches /app hard; move once to versioned URL, keep tg hash */
+(function(){try{var q=new URLSearchParams(location.search);if(q.get('v')!=='46-20261229-0748'&&!sessionStorage.getItem('kv46')){sessionStorage.setItem('kv46','1');q.set('v','46-20261229-0748');location.replace(location.pathname+'?'+q.toString()+location.hash);}}catch(e){}})();
+</script>
+<main id="main">
+<!-- WALLET -->
+<section class="view" id="view-wallet">
+  <div class="greet">
+    <span class="avatar" id="avatarTop"><img src="/img/logo-v36.png" width="48" height="48" alt=""></span>
+    <div class="who"><b id="hello">Kinetic Wallet</b><span id="addrLabel" data-i18n="noWallet">No wallet · Ink</span></div>
+    <button class="iconbtn" id="alertBell" aria-label="Alerts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><i id="bellCount" hidden>0</i></button>
+  </div>
+  <div class="balcard">
+    <div class="baltop"><small data-i18n="balLabel">Wallet balance</small><button class="balrefresh" id="refreshBal" data-i18n="refreshBal">Refresh balance</button><span class="lockchip"><svg width="11" height="12" viewBox="0 0 12 14" fill="none" stroke="#c6f24e" stroke-width="1.8"><rect x="1" y="6" width="10" height="7" rx="2"/><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6"/></svg><span data-i18n="readOnlyChip">READ-ONLY</span></span></div>
+    <h2 id="balance">0.0000 ETH</h2>
+    <div class="balmeta"><p id="balanceUsd" data-i18n="balHint">Connect or paste an Ink address</p><span class="ethchip" id="ethPrice" hidden></span></div>
+    <svg class="spark" viewBox="0 0 360 44" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M0 36 C40 34 58 22 92 26 S150 38 186 24 S262 6 300 14 S344 20 360 8 L360 44 L0 44 Z"/><path class="line" d="M0 36 C40 34 58 22 92 26 S150 38 186 24 S262 6 300 14 S344 20 360 8"/></svg>
+    <div class="actions">
+      <button data-act="send"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><span data-i18n="send">Send</span></button>
+      <button data-act="receive"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></span><span data-i18n="receive">Receive</span></button>
+      <button data-act="swap"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg></span><span data-i18n="swap">Swap</span></button>
+      <button data-act="check"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span data-i18n="check">Check</span></button>
+    </div>
+    <div class="rowbtns">
+      <button class="btn" id="connectBtn"><span data-i18n="connect">Connect wallet</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="btn ghost" id="pasteBtn" data-i18n="paste">Paste address</button>
+    </div>
+    <form id="addrForm" class="inline" hidden>
+      <input id="addrInput" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="go" placeholder="0x… Ink address" aria-label="Ink address">
+      <button class="btn small" type="submit" data-i18n="view">View</button>
+    </form>
+    <div id="addrResult" class="addrresult" hidden></div>
+    <p class="micro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c6f24e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span data-i18n="readOnly">Read-only. Kinetic never asks for a seed phrase and never signs for you.</span></p>
+  </div>
+  <div class="quick">
+    <button class="qcard" data-go="bounce"><small data-i18n="qPoints">Points</small><b id="qPoints">0</b><span id="qStreak">🔥 0</span></button>
+    <button class="qcard" data-go="alerts"><small data-i18n="tabAlerts">Alerts</small><b id="qAlerts">0</b><span data-i18n="qWatching">watching</span></button>
+    <button class="qcard" data-go="verdict"><small data-i18n="tabVerdict">Verdict</small><b>0–99</b><span data-i18n="qScore">risk score</span></button>
+  </div>
+
+  <div class="kincard" aria-label="Official $KIN contract">
+    <div class="kintop"><img src="/img/logo-v36.png" width="46" height="46" alt="">
+      <div><b>$KIN</b><span data-i18n="kinSubMini">Official Kinetic contract on Ink</span></div>
+      <span class="kinlive"><i></i><span data-i18n="kinLiveMini">LIVE</span></span></div>
+    <code>0x92844dc569a7d26832c8882cf704E83Ef6C8B968</code>
+    <div class="kinactions">
+      <button type="button" id="copyKin" data-i18n="kinCopy">Copy CA</button>
+      <a href="https://www.hookit.fun/token/0x92844dc569a7d26832c8882cf704E83Ef6C8B968" target="_blank" rel="noopener" data-i18n="kinHookit">Open Hookit ↗</a>
+    </div>
+  </div>
+  <div class="upmini" aria-label="Kinetic upgrade and holder lane">
+    <h3>UPGRADE · PASS SOLD OUT</h3>
+    <div class="upbig">2,222 / 2,222</div>
+    <p class="upnote">Buyback total 0.043864 ETH across six stages. Creator holds <b id="upCreatorKin">11,623,640 $KIN</b>. Reveal 29 Dec · 13:00 UTC, in <b><span id="upCdD">00</span>d <span id="upCdH">00</span>h <span id="upCdM">00</span>m <span id="upCdS">00</span>s</b>.</p>
+    <div class="upstats">
+      <div><small>Holders</small><b id="upHolders">—</b></div>
+      <div><small>Floor</small><b id="upFloor">0.0002 ETH</b></div>
+      <div><small>Volume</small><b id="upVolume">0.01226 ETH</b></div>
+      <div><small>Sales</small><b id="upSales">2,311</b></div>
+    </div>
+    <form class="upform" id="upHolderForm">
+      <input id="upHolderInput" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="0x… Ink wallet" aria-label="Ink wallet address">
+      <button type="submit">Check Pass</button>
+    </form>
+    <div class="upresult">
+      <img src="/img/logo-v36.png" width="46" height="46" alt="">
+      <div style="min-width:0"><b id="upHolderTitle">Holder badge</b><p id="upHolderNote">Auto Bounce priority · Verdict quota · Alerts premium.</p></div>
+      <span class="upbadge off" id="upHolderBadge">PASS?</span>
+    </div>
+    <div class="upperks">
+      <div class="upperk"><i>01</i><b>Auto Bounce priority</b><p>Holder lane first.</p></div>
+      <div class="upperk"><i>02</i><b>Verdict quota</b><p>Wider daily checks.</p></div>
+      <div class="upperk"><i>03</i><b>Alerts premium</b><p>Priority alert lane.</p></div>
+      <div class="upperk"><i>04</i><b>Holder badge</b><p>Pass identity visible.</p></div>
+    </div>
+    <div class="upcta"><a class="main" href="https://opensea.io/collection/kinetic-bounce-utility-pass" target="_blank" rel="noopener">OpenSea ↗</a><a class="ghost" href="/holder">Holder page</a></div>
+  </div>
+  <div class="sec" id="holdSec" hidden><b data-i18n="yourTokens">Your Ink tokens</b><span id="holdState"></span></div><div id="holdings" class="rows"></div>
+  <div class="sec"><b data-i18n="trending">Trending on Ink</b><button data-go="discover" data-i18n="seeAll">See all</button></div>
+  <div id="tokenPreview" class="rows"></div>
+</section>
+
+<!-- BOUNCE -->
+<section class="view" id="view-bounce" hidden>
+  <div class="viewhead"><h2>Auto Bounce</h2><p data-i18n="bounceSub">Farm points automatically from Ink wallet activity, balance, verdicts, and alerts.</p></div>
+  <div class="bouncecard">
+    <div class="bouncestage"><span class="ring r1"></span><span class="ring r2"></span>
+      <button id="bounceCoin" type="button" aria-label="Auto Bounce"><img src="/img/logo-v36.png" width="92" height="92" alt=""></button>
+      <span class="bouncefloor"></span></div>
+    <p class="bounceeyebrow" data-i18n="bounceEyebrow">AUTO BOUNCE · POINTS FARMING</p>
+    <h3><span id="bouncePoints">0</span><small data-i18n="pointsUnit">points</small></h3>
+    <div class="bouncechips">
+      <span>🔥 <b id="bounceStreak">0</b> <span data-i18n="streakUnit">day streak</span></span>
+      <span id="bounceLevel">Level 1</span>
+      <span id="bounceState" data-i18n="bounceReady">Ready today</span>
+    </div>
+    <div class="bouncebar" aria-hidden="true"><i id="bounceBarFill"></i></div>
+    <p class="bouncenext" id="bounceNext"></p>
+    <button class="claimbtn" id="bounceClaim" type="button"><span data-i18n="claimToday">Claim today</span><i aria-hidden="true">●</i></button>
+    <p class="micro" id="bounceHint" data-i18n="bounceHint">Connect or paste an Ink wallet first.</p>
+  </div>
+  <div class="earnrows">
+    <div><b data-i18n="earnDaily">Daily Auto Bounce</b><span data-i18n="earnDailyPts">100+ pts</span></div>
+    <div><b data-i18n="earnActivity">Ink activity + balance</b><span data-i18n="earnActivityPts">up to 100 pts</span></div>
+    <div><b data-i18n="earnVerdict">Verdict checks</b><span data-i18n="earnVerdictPts">10 pts · max 3/day</span></div>
+    <div><b data-i18n="earnAlert">Price alerts</b><span data-i18n="earnAlertPts">15 pts · max 3/day</span></div>
+  </div>
+  <p class="micro shieldnote"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c6f24e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span data-i18n="antiBot">Anti-bot backend: IP, device, wallet, and Telegram rate limits. One claim per wallet, device, and Telegram account each day.</span></p>
+  <p class="micro" data-i18n="allocationNote">Allocation rule: your points share of a published points pool at snapshot. Pool size stays unpublished, so no allocation amount is promised here.</p>
+</section>
+
+<!-- DISCOVER -->
+<section class="view" id="view-discover" hidden>
+  <div class="viewhead"><h2 data-i18n="tabDiscover">Discover</h2><p data-i18n="discoverSub">Live Ink launches with instant risk scores. Tap any token for a full verdict.</p></div>
+  <div class="searchbox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="searchInput" autocomplete="off" placeholder="Search name, ticker, contract" aria-label="Search tokens"></div>
+  <div class="sec"><b data-i18n="trending">Trending on Ink</b><span id="feedState">…</span></div>
+  <div class="sortchips" role="group" aria-label="Sort tokens"><button type="button" data-sort="volume" class="on" data-i18n="sortVolume">Volume</button><button type="button" data-sort="score" data-i18n="sortScore">Safest score</button><button type="button" data-sort="gainers" data-i18n="sortGainers">Gainers</button><button type="button" data-sort="watch" data-i18n="sortWatch">★ Watchlist</button></div>
+  <div id="tokenList" class="rows"></div>
+  <button class="btn ghost" id="refreshFeed" style="width:100%;margin-top:14px" data-i18n="refresh">Refresh feed</button>
+  <p class="micro" data-i18n="feedNote">Live Ink market snapshot from Kinetic feed, cached on device for 15 minutes. Example tokens are public Ink market tokens.</p>
+</section>
+
+<!-- VERDICT -->
+<section class="view" id="view-verdict" hidden>
+  <div class="viewhead"><h2 data-i18n="f1t">Agent Verdict</h2><p data-i18n="verdictSub">Paste any Ink contract. Kinetic reads pool depth, volume, traders, buy pressure, clone risk, and exit reality. Limit 3 verdicts per day per IP.</p></div>
+  <form id="verdictForm" class="inline" style="margin-top:14px">
+    <input id="caInput" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="search" placeholder="Paste Ink contract 0x…" aria-label="Ink contract address">
+    <button class="btn small" type="submit" data-i18n="check">Check</button>
+  </form>
+  <div class="recent" id="recentBox" hidden><small data-i18n="recentChecks">Recent checks</small><div id="recentItems"></div></div>
+  <div id="verdictBox" class="verdict">
+    <b data-i18n="f1t">Agent Verdict</b>
+    <p data-i18n="verdictEmpty">Paste a contract, or tap a trending token. Score uses pool depth, 24h volume, unique traders, buy pressure, and pool age.</p>
+  </div>
+</section>
+
+<!-- ALERTS -->
+<section class="view" id="view-alerts" hidden>
+  <div class="viewhead"><h2 data-i18n="kaTitle">Kinetic Alerts</h2><p data-i18n="alertsSub">Watch Ink tokens and get pinged inside this app when price crosses your target.</p></div>
+  <div class="sec"><b data-i18n="kaTitle">Kinetic Alerts</b><button id="kaBotBtn" data-i18n="kaBotBtn">Open bot alerts</button></div>
+  <p class="micro" data-i18n="kaSub">Real-time Ink alerts in Telegram chat and here. Toggle in bot with /alerts, fine-tune thresholds here.</p>
+  <div id="kaToggles" style="margin-top:12px"></div>
+  <div class="kagrid">
+    <label><span data-i18n="kaDepth">Graduation depth target $</span><input id="kaDepth" inputmode="numeric" value="25000"></label>
+    <label><span data-i18n="kaPump">Pumping threshold %</span><input id="kaPump" inputmode="numeric" value="20"></label>
+    <label><span data-i18n="kaBigPct">Big flow threshold % of depth</span><input id="kaBigPct" inputmode="numeric" value="5"></label>
+    <label><span data-i18n="kaMinNew">New token min depth $</span><input id="kaMinNew" inputmode="numeric" value="1000"></label>
+  </div>
+  <button class="btn" id="kaSave" style="width:100%;margin-top:10px" data-i18n="kaSave">Save thresholds</button>
+  <div class="sec"><b data-i18n="kaWatchT">Watch NFT before launch</b></div>
+  <form id="kaWatchForm" class="alertform">
+    <input id="kaWatchName" autocomplete="off" placeholder="Collection name or contract 0x…" aria-label="Watch NFT name or contract">
+    <button class="btn" type="submit" data-i18n="kaWatchBtn">Watch</button>
+  </form>
+  <div id="kaWatchList" class="rows" style="margin-top:10px"></div>
+  <div class="sec"><b data-i18n="kaInbox">Recent alerts</b></div>
+  <div id="kaInbox" class="rows"></div>
+  <p class="micro" id="kaPushNote"></p>
+  <div class="sec"><b data-i18n="yourAlerts">Your alerts</b><button id="notifyBtn" data-i18n="enableNotif">Enable notifications</button></div>
+  <form id="alertForm" class="alertform">
+    <input id="alertCa" autocomplete="off" placeholder="Contract 0x…" aria-label="Alert contract">
+    <select id="alertDir" aria-label="Direction"><option value="above" data-i18n="risesAbove">rises above $</option><option value="below" data-i18n="fallsBelow">falls below $</option></select>
+    <input id="alertPrice" inputmode="decimal" placeholder="0.001" aria-label="Target price in dollars">
+    <button class="btn" type="submit" data-i18n="addAlert">Add alert</button>
+  </form>
+  <button class="btn ghost" id="checkAlertsBtn" style="width:100%;margin-top:10px" data-i18n="checkNow">Check now</button>
+  <div id="alertList" class="rows" style="margin-top:14px"></div>
+  <p class="micro" data-i18n="alertNote">Alerts live on this device and check on open and refresh.</p>
+</section>
+
+<!-- PROFILE -->
+<section class="view" id="view-profile" hidden>
+  <div class="viewhead"><h2 data-i18n="tabProfile">Profile</h2><p data-i18n="profileSub">Telegram identity, wallet, points, language, and links in one place.</p></div>
+  <div class="profilecard">
+    <span class="avatar" id="avatarProfile"><img src="/img/logo-v36.png" width="84" height="84" alt=""></span>
+    <h3 id="profileName">Kinetic Wallet</h3>
+    <p id="profileMeta" data-i18n="profileWeb">Web session · open inside Telegram for full Mini App identity</p>
+    <p id="profileWallet" data-i18n="noWallet">No wallet · Ink</p>
+  </div>
+  <div class="quick">
+    <button class="qcard" data-go="bounce"><small data-i18n="qPoints">Points</small><b id="pPoints">0</b><span id="pLevel">Level 1</span></button>
+    <button class="qcard" data-go="bounce"><small data-i18n="streakUnit">day streak</small><b id="pStreak">0</b><span>🔥</span></button>
+    <button class="qcard" data-go="alerts"><small data-i18n="tabAlerts">Alerts</small><b id="pAlerts">0</b><span data-i18n="qWatching">watching</span></button>
+  </div>
+  <div class="menurows">
+    <button id="profileConnect"><span class="mi"><svg viewBox="0 0 24 24"><path d="M21 7H5a2 2 0 0 1-2-2v0a2 2 0 0 1 2-2h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-9a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2"/></svg></span><span data-i18n="connect" style="margin:0;color:inherit;font-size:inherit">Connect wallet</span><span>Ink</span></button>
+    <button id="copyWallet"><span class="mi"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span><span data-i18n="copy" style="margin:0;color:inherit;font-size:inherit">Copy address</span><span>0x…</span></button>
+    <button id="clearWallet"><span class="mi"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></span><span data-i18n="disconnect" style="margin:0;color:inherit;font-size:inherit">Disconnect view</span><span data-i18n="readOnlyChip">READ-ONLY</span></button>
+    <button id="shareApp"><span class="mi"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span><span data-i18n="shareApp" style="margin:0;color:inherit;font-size:inherit">Share Mini App</span><span>Telegram</span></button>
+    <button id="copyLink"><span class="mi"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span data-i18n="copyLink" style="margin:0;color:inherit;font-size:inherit">Copy Mini App link</span><span>/app</span></button>
+    <button id="copyKinProfile"><span class="mi"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span><span data-i18n="kinCopyProfile" style="margin:0;color:inherit;font-size:inherit">Copy $KIN contract</span><span>$KIN</span></button>
+    <a href="https://www.hookit.fun/token/0x92844dc569a7d26832c8882cf704E83Ef6C8B968" target="_blank" rel="noopener"><span class="mi"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span data-i18n="kinHookit" style="margin:0;color:inherit;font-size:inherit">Open Hookit ↗</span><span>$KIN</span></a>
+    <a href="https://x.com/kineticwalletHQ" target="_blank" rel="noopener"><span class="mi"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></span>X · @kineticwalletHQ<span>↗</span></a>
+    <a href="https://t.me/kineticwalletink" target="_blank" rel="noopener"><span class="mi"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span><span data-i18n="tgChannel" style="margin:0;color:inherit;font-size:inherit">Telegram channel</span><span>↗</span></a>
+    <a href="/docs"><span class="mi"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/></svg></span><span data-i18n="navDocs" style="margin:0;color:inherit;font-size:inherit">Docs</span><span>↗</span></a>
+    <a href="/terms"><span class="mi"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/></svg></span>Terms of Use<span>↗</span></a>
+    <a href="/privacy"><span class="mi"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Privacy Policy<span>↗</span></a>
+    <a href="/"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18"/></svg></span><span data-i18n="openWeb" style="margin:0;color:inherit;font-size:inherit">Open web version</span><span>↗</span></a>
+  </div>
+  <p class="micro" data-i18n="profileNote">Kinetic is read-only and non-custodial. No seed phrase, no custody, keys stay yours. Official $KIN contract: 0x92844dc569a7d26832c8882cf704E83Ef6C8B968</p>
+</section>
+</main>
+
+<nav class="dock" aria-label="Kinetic menu">
+  <button class="on" data-view="wallet"><svg viewBox="0 0 24 24"><path d="M21 7H5a2 2 0 0 1-2-2v0a2 2 0 0 1 2-2h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-9a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2"/></svg><span data-i18n="tabWallet">Wallet</span></button>
+  <button data-view="bounce"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M5 21h14M8 17.5h8"/></svg><span data-i18n="tabBounce">Bounce</span></button>
+  <button data-view="discover"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span data-i18n="tabDiscover">Discover</span></button>
+  <button data-view="verdict"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span data-i18n="tabVerdict">Verdict</span></button>
+  <button data-view="alerts"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span data-i18n="tabAlerts">Alerts</span></button>
+  <button data-view="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="tabProfile">Profile</span></button>
+</nav>
+
+<div class="sheetwrap" id="sheetWrap" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <button class="sheetx" id="sheetX" aria-label="Close">×</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="/js/miniapp-v30.js?v=36-20261227-2235"></script>
+<script src="/js/upgrade-v43.js?v=43-20261229-0720" defer></script>
+</body>
+</html>
