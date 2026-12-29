@@ -1,0 +1,143 @@
+/* Kinetic v47 — slim front page. Less noise, one calm rhythm, professional.
+   Layered last over polish-v43. Front page first, all web pages aligned. */
+
+/* ---------- global calm ---------- */
+body{background:#f6f3ec}
+main.layout{max-width:1180px;margin-inline:auto;padding-inline:20px}
+section{scroll-margin-top:84px}
+
+/* ---------- header slimmer ---------- */
+.top{padding-block:10px}
+.brand img{width:38px;height:38px;border-radius:11px}
+.topnav{gap:18px}
+.topnav .btn{min-height:42px;padding-inline:18px}
+
+/* ---------- hero: clean, short ---------- */
+.hero{padding-top:34px;padding-bottom:8px}
+.eyebrow{font-size:11px;letter-spacing:.16em;margin-bottom:16px}
+.hero h1{font-size:clamp(44px,7.2vw,84px);line-height:.98;letter-spacing:-.04em;margin:0 0 16px}
+.hero .sub{font-size:17px;line-height:1.6;max-width:52ch;margin:0 0 24px;color:#4c4464}
+.herocta{gap:10px;margin-bottom:22px}
+.herocta .btn{min-height:52px;padding-inline:22px;border-radius:14px;font-size:15px}
+
+/* $KIN strip: one quiet line */
+.kincard{padding:14px 16px;gap:14px;border-radius:16px;box-shadow:none;background:#fffdf8}
+.kincard>img{width:34px;height:34px}
+.kinsub{display:none}
+.kinca{font-size:12.5px;white-space:nowrap;word-break:normal;overflow-wrap:normal}
+.kinmid{min-width:0}
+.kinactions button,.kinactions a{min-height:42px;padding-inline:16px;font-size:13.5px;border-radius:11px}
+
+/* features: three quiet rows, no cards shouting */
+.feats{display:grid;gap:0;margin-top:8px;border-top:1px solid #e6e0f2}
+.feat{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #e6e0f2;padding:16px 4px;cursor:pointer}
+.feat i{font-style:normal;font-size:12px;font-weight:700;color:#8b5cf6;letter-spacing:.08em}
+.feat span{flex:1;min-width:0}
+.feat b{display:block;font-size:16px;letter-spacing:-.01em;color:#171321}
+.feat p{margin:2px 0 0;font-size:13.5px;line-height:1.5;color:#655d7d}
+.feat em{font-style:normal;color:#8b5cf6;font-size:16px}
+.feat:hover b{color:#6d28d9}
+
+/* ---------- phone: present, not dominating ---------- */
+.phone{max-width:430px;margin-inline:auto;width:100%}
+.scr{border-radius:34px}
+
+/* ---------- upgrade tracker compact ---------- */
+.upband{padding:56px 20px}
+.upin{max-width:1180px;margin-inline:auto}
+.uptitle{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.03em;margin:10px 0 8px}
+.upsub{max-width:56ch;line-height:1.6;color:#4c4464}
+.upstats4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.upstats4>div{background:#fffdf8;border:1px solid #e6e0f2;border-radius:16px;padding:18px}
+.upstats4 small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#655d7d;margin-bottom:8px}
+.upstats4 b{font-size:21px;letter-spacing:-.02em;color:#171321}
+.upstats4 b i{font-style:normal}
+.upstats4 span{display:block;margin-top:6px;font-size:12.5px;line-height:1.5;color:#655d7d}
+.upstats4 span i{font-style:normal;font-weight:600;color:#171321}
+.upbar{height:6px;border-radius:99px;background:#e6e0f2;margin-top:18px;overflow:hidden}
+.upbar i{display:block;height:100%;background:#6d28d9;border-radius:99px}
+.upmeta{font-size:13px;color:#655d7d;margin-top:12px}
+.updetails{margin-top:14px;border:1px solid #e6e0f2;border-radius:16px;background:#fffdf8;padding:4px 18px}
+.updetails summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:14.5px}
+.uprows a{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid #efeaf8;font-size:13.5px;color:#171321;text-decoration:none}
+.uprows a span{color:#655d7d}
+.upnote{font-size:12.5px;color:#655d7d;padding-bottom:12px}
+.upholder{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;align-items:start}
+.upholder h3{font-size:24px;letter-spacing:-.02em;margin:0 0 8px}
+.upholder p{line-height:1.6;color:#4c4464;margin:0}
+.upform{display:flex;gap:10px}
+.upform input{flex:1;min-width:0;min-height:52px;border:1px solid #ddd4ef;border-radius:14px;padding-inline:16px;font-size:16px;background:#fff}
+.upform button{min-height:52px;padding-inline:20px;border:0;border-radius:14px;background:#171321;color:#fff;font-weight:600;cursor:pointer;white-space:nowrap}
+.upresult{display:flex;align-items:center;gap:14px;margin-top:14px;background:#fffdf8;border:1px solid #e6e0f2;border-radius:16px;padding:14px 16px}
+.upresult img{border-radius:11px}
+.upresult b{display:block;font-size:15px}
+.upresult p{font-size:13px;color:#655d7d}
+.upbadge{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.1em;padding:7px 11px;border-radius:99px;background:#efeaf8;color:#6d28d9;white-space:nowrap}
+.upbadge.on{background:#c8f542;color:#171321}
+
+/* ---------- quiet band: three calm columns ---------- */
+.quietband{padding:56px 20px;background:#100d1a;color:#f4f1ea}
+.quietin{max-width:1180px;margin-inline:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.bandeye{font-size:11px;letter-spacing:.16em;color:#c8f542;margin:0 0 14px}
+.quietcol h2{font-size:25px;line-height:1.18;letter-spacing:-.02em;margin:0 0 12px}
+.quietcol p{line-height:1.65;color:#c9c2dd;font-size:14.5px;margin:0}
+.bandcta{margin-top:18px;min-height:46px;padding-inline:18px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.bandcta em{font-style:normal;color:#c8f542;margin-left:8px}
+.agentbtns{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bandlink{color:#c8f542;font-size:14px;margin-top:18px}
+
+/* ---------- get panel compact ---------- */
+.getwrap{padding:56px 20px}
+.getpanel{max-width:1180px;margin-inline:auto;display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:center;background:#fffdf8;border:1px solid #e6e0f2;border-radius:24px;padding:36px}
+.geteye{font-size:11px;letter-spacing:.16em;color:#6d28d9;font-weight:700}
+.gettitle{display:block;font-size:32px;letter-spacing:-.03em;margin:10px 0 8px;color:#171321}
+.getsub{line-height:1.6;color:#4c4464}
+.tgbtns{display:flex;gap:10px;flex-wrap:wrap}
+.tgbtns .btn{min-height:50px;border-radius:13px;padding-inline:20px}
+.store{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.store .badge{display:flex;align-items:center;gap:10px;background:#171321;color:#fff;border-radius:12px;padding:9px 16px 9px 12px}
+.store .badge small{display:block;font-size:9px;letter-spacing:.12em;opacity:.75}
+.store .badge b{font-size:15px}
+.soon{font-size:11px;font-weight:800;letter-spacing:.12em;color:#6d28d9;margin:0}
+.soon span{display:block;font-weight:500;letter-spacing:0;color:#655d7d;margin-top:2px}
+.getcode{display:none}
+.getpanel .note{display:none}
+
+/* ---------- footer calmer ---------- */
+.footgiant{font-size:clamp(64px,13vw,170px);line-height:.9;opacity:.08;letter-spacing:-.05em}
+
+/* ---------- inner pages aligned ---------- */
+.page,.docwrap,.legalwrap,.wlwrap,.holderwrap{max-width:860px;margin-inline:auto;padding-inline:20px}
+.page h1,.docwrap h1,.legalwrap h1{letter-spacing:-.03em;line-height:1.05}
+
+/* ---------- mobile ---------- */
+@media (max-width:900px){
+  .upstats4{grid-template-columns:1fr 1fr}
+  .quietin{grid-template-columns:1fr;gap:32px}
+  .getpanel{grid-template-columns:1fr;padding:28px 22px;gap:24px}
+  .upholder{grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:560px){
+  main.layout{padding-inline:16px}
+  .hero{padding-top:22px}
+  .hero h1{font-size:46px}
+  .hero .sub{font-size:15.5px}
+  .herocta{flex-direction:column;align-items:stretch}
+  .herocta .btn{justify-content:center;width:100%}
+  .kincard{flex-wrap:wrap}
+  .kinca{white-space:normal;word-break:break-all;font-size:12px}
+  .kinactions{display:flex;gap:8px;width:100%}
+  .kinactions button,.kinactions a{flex:1;text-align:center}
+  .upband,.quietband,.getwrap{padding:44px 16px}
+  .upstats4{gap:10px}
+  .upstats4>div{padding:15px}
+  .upstats4 b{font-size:18px}
+  .upform{flex-direction:column}
+  .upform button{width:100%}
+  .tgbtns .btn{flex:1;justify-content:center}
+  .feat p{display:none}
+  .feat{padding:15px 2px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
