@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="kinetic-build" content="54-20261229-0910">
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="kinetic-build" content="55-20261229-0925">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Products · Kinetic Wallet</title>
 <meta name="description" content="Kinetic Wallet is a bilingual Ink wallet for web and Telegram, with a native mobile app soon. Living portfolio view, Agent Verdict before any swap, Clone Shield, real exit depth, Auto Bounce points farming. Keys stay yours.">
@@ -21,8 +21,8 @@
 <link rel="stylesheet" href="/css/upgrade-v39.css?v=39-20261228-2045">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="/css/studio-v49.css?v=49-20261229-0830"><link rel="stylesheet" href="/css/buttons-v52.css?v=52-20261229-0845"><link rel="stylesheet" href="/css/kinetic-v51.css?v=51-20261229-0840"><link rel="stylesheet" href="/css/kinetic-v53.css?v=53-20261229-0852">
-<link rel="stylesheet" href="/css/kinetic-v54.css?v=54-20261229-0910"></head>
-<body>
+<link rel="stylesheet" href="/css/kinetic-v54.css?v=55-20261229-0925"><link rel="stylesheet" href="/css/kinetic-v55.css?v=55-20261229-0925"></head>
+<body class="products-page">
 <header class="top">
   <a class="brand" href="/"><img src="/img/logo-v36.png" width="44" height="44" alt="Kinetic Wallet BOUNCE logo"><span class="wm"><b>kinetic<em>.</em></b><small data-i18n="brandSub">wallet for Ink</small></span></a>
   <nav class="topnav">
@@ -41,7 +41,7 @@
 <section class="hero products-hero">
   <p class="eyebrow"><span class="dot"></span><span>PRODUCTS · LIVE ON INK</span></p>
   <h1>Products,<br><em>in motion.</em></h1>
-  <p class="sub">Agent Verdict, Clone Shield, Exit Reality, Auto Bounce, Alerts, holder lane, and Agent Bounce API. Every product, one page.</p>
+  <p class="sub">Judgment before signatures. Every Kinetic product, one page.</p>
   <div class="herocta single"><a class="btn heromain" href="https://t.me/KineticWalletHQ_bot" target="_blank" rel="noopener"><svg class="tgplane" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7L18.4 7c.4-.3-.1-.5-.6-.2L7.3 13.4 2.8 12c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.3.8Z"/></svg><span data-i18n="tgOpen">Open Telegram Mini App</span><i aria-hidden="true">↗</i></a></div>
 
   <div class="kincard" aria-label="Official $KIN contract">
@@ -90,7 +90,6 @@
         <input id="addrInput" autocomplete="off" placeholder="0x… Ink address" aria-label="Ink address">
         <button class="btn small" type="submit" data-i18n="view">View</button>
       </form>
-      <p class="micro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c6f24e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span data-i18n="readOnly">Read-only. Kinetic never asks for a seed phrase and never signs for you.</span></p>
     </div>
 
     <div class="tabs" role="tablist" data-active="discover">
@@ -161,13 +160,6 @@
       <p class="micro" data-i18n="alertNote">Alerts live on this device and check on open and refresh. Open Kinetic bot in Telegram for Mini App access; alert push is not promised here.</p>
     </section>
 
-    <nav class="dock">
-      <button class="on" data-tab="discover"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="home">Home</span></button>
-      <button data-tab="bounce"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M5 21h14M8 17.5h8"/></svg><span data-i18n="tabBounce">Bounce</span></button>
-      <button class="fab" data-tab="verdict" aria-label="Verdict"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
-      <button data-tab="alerts"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span data-i18n="tabAlerts">Alerts</span></button>
-    </nav>
-
     <div class="sheetwrap" id="sheetWrap" hidden>
       <div class="sheet" role="dialog" aria-modal="true">
         <button class="sheetx" id="sheetX" aria-label="Close">×</button>
@@ -182,8 +174,8 @@
   <div class="upin">
     <div class="uphead">
       <div>
-        <span class="upeye"><i></i>UPGRADE · LIVE ON INK</span>
-        <h2 class="uptitle">Upgrade, in stages.</h2>
+        <span class="upeye"><i></i>UPGRADE · $KIN + PASS</span>
+        <h2 class="uptitle">Upgrade, <em>in stages.</em></h2>
         <p class="upsub">Creator fees return to $KIN in stages. Holder utility grows with every release, measured onchain.</p>
       </div>
     </div>
@@ -218,7 +210,6 @@
           <button type="submit">Check holder</button>
         </form>
         <div class="upresult">
-          <img src="/img/logo-v36.png" width="44" height="44" alt="Kinetic Wallet BOUNCE logo">
           <div style="min-width:0"><b id="upHolderTitle">Holder badge waits here</b><p id="upHolderNote">Pass holders unlock priority lane across Kinetic product.</p></div>
           <span class="upbadge off" id="upHolderBadge">PASS?</span>
         </div>
@@ -250,9 +241,9 @@
 </section>
 <section class="getwrap" aria-label="Get Kinetic Wallet">
   <div class="getpanel" aria-label="Get Kinetic Wallet">
-    <div><small class="geteye" data-i18n="getEye">GET KINETIC</small><b class="gettitle" data-i18n="tgTitle">One wallet, every screen.</b><span class="getsub" data-i18n="tgSub">Use Kinetic on web and Telegram today. Native iOS and Android apps are in preparation.</span></div>
+    <div><small class="geteye" data-i18n="getEye">GET KINETIC</small><b class="gettitle" data-i18n="tgTitle">One wallet, every screen.</b></div>
     <div class="getactions">
-      <div class="store"><div class="badge" aria-label="Google Play soon"><svg width="26" height="30" viewBox="0 0 36 40" aria-hidden="true"><path d="M4 2l18 18L4 38z" fill="#00d2ff"/><path d="M4 2l24 13-6 5z" fill="#00f076"/><path d="M28 15l5 3.2c1.4.9 1.4 2.7 0 3.6L28 25l-6-5z" fill="#ffce00"/><path d="M4 38l18-18 6 5z" fill="#ff3a44"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></div><div class="badge" aria-label="App Store soon"><svg width="24" height="30" viewBox="0 0 384 512" fill="#fff" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on</small><b>App Store</b></span></div><p class="soon">APP SOON<span data-i18n="soonSub">iOS + Android in preparation</span></p></div>
+      <div class="store"><div class="badge" aria-label="Google Play soon"><svg width="26" height="30" viewBox="0 0 36 40" aria-hidden="true"><path d="M4 2l18 18L4 38z" fill="#00d2ff"/><path d="M4 2l24 13-6 5z" fill="#00f076"/><path d="M28 15l5 3.2c1.4.9 1.4 2.7 0 3.6L28 25l-6-5z" fill="#ffce00"/><path d="M4 38l18-18 6 5z" fill="#ff3a44"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></div><div class="badge" aria-label="App Store soon"><svg width="24" height="30" viewBox="0 0 384 512" fill="#fff" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on</small><b>App Store</b></span></div><p class="soon">APP SOON</p></div>
     </div>
   </div>
 
@@ -269,13 +260,13 @@
     <a href="/holder">Holder</a>
     <a href="/wl">Airdrop WL</a><a href="/docs" data-i18n="navDocs">Docs</a><a href="/about" data-i18n="navAbout">About</a><a href="/skill.md">Agent skill</a><a href="/llms.txt">llms.txt</a></div>
       <div class="fcol"><b>Legal</b><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
-      <div class="fcol"><b>Contracts</b><span class="kinfoot"><b>$KIN</b> official contract<br>0x92844dc569a7d26832c8882cf704E83Ef6C8B968</span><span class="kinfoot"><b>Pass</b> NFT contract<br>0x41B345FE51462cC44CbcE4e43761bd3F8bB81AA1</span><a class="kinlink" href="https://www.hookit.fun/token/0x92844dc569a7d26832c8882cf704E83Ef6C8B968" target="_blank" rel="noopener">$KIN on Hookit ↗</a><span data-i18n="footKeys">Keys stay yours. No custody, no seed phrase.</span></div>
+      <div class="fcol"><b>Contracts</b><span class="kinfoot"><b>Pass</b> NFT contract<br>0x41B345FE51462cC44CbcE4e43761bd3F8bB81AA1</span></div>
     </div>
-    <div class="footgiant" aria-hidden="true">kinetic.</div><div class="footbar"><span>© 2026 <b>Kinetic Wallet</b></span><span>Ink mainnet · 57073</span></div>
+    <div class="footbar"><span>© 2026 <b>Kinetic Wallet</b></span><span>Ink mainnet · 57073</span></div>
   </div>
 </footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="/js/app-v34.js?v=40-20261228-2050"></script>
+<script src="/js/app-v55.js?v=55-20261229-0925"></script>
 <script src="/js/cookie-v31.js?v=36-20261227-2235" defer></script>
 <script src="/js/upgrade-v43.js?v=43-20261229-0720" defer></script>
 <script src="/js/buttons-v50.js?v=52-20261229-0845" defer></script></body>
