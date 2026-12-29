@@ -1,0 +1,47 @@
+/* Kinetic v48 — clean front door, products inside. Layered last. */
+body{background:#f6f3ec}
+.topnav a[aria-current="page"]{color:#6d28d9;font-weight:700}
+
+/* front door */
+.front{max-width:860px;margin-inline:auto;padding:56px 20px 64px;text-align:center}
+.frontlogo{width:104px;height:104px;border-radius:28px;box-shadow:0 24px 48px -18px rgba(109,40,217,.45);animation:frontbounce 3.2s ease-in-out infinite}
+@keyframes frontbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.front .eyebrow{justify-content:center;margin:26px 0 14px}
+.front h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-.045em;margin:0 0 16px;color:#171321}
+.front h1 em{font-style:italic;color:#6d28d9}
+.frontsub{font-size:17.5px;line-height:1.65;color:#4c4464;max-width:46ch;margin:0 auto 28px}
+.frontcta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
+.frontcta .btn{min-height:56px;padding-inline:28px;border-radius:15px;font-size:16px;display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+.frontcta .btn i{font-style:normal}
+.front .kincard{text-align:left;max-width:720px;margin-inline:auto}
+.fronttracker{max-width:720px;margin:18px auto 0;text-align:left}
+.fronttracker .upstats4{margin-top:0}
+.frontlinks{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:22px;font-size:14.5px}
+.frontlinks a{color:#6d28d9;font-weight:600;text-decoration:none}
+.frontlinks a:hover{text-decoration:underline}
+
+/* products page head */
+.products-hero .sub{max-width:52ch}
+
+@media (max-width:560px){
+  .front{padding:36px 16px 48px}
+  .frontlogo{width:88px;height:88px;border-radius:24px}
+  .front h1{font-size:50px}
+  .frontsub{font-size:16px}
+  .frontcta{flex-direction:column;align-items:stretch}
+  .frontcta .btn{justify-content:center;width:100%}
+}
+@media (prefers-reduced-motion:reduce){.frontlogo{animation:none}}
+.frontlogo{display:block;margin-inline:auto}
+.front .eyebrow{display:flex;align-items:center;gap:10px}
+.front .eyebrow::after{display:none}
+.front .kincard{color:#171321}
+.front .kinlive{color:#6d28d9}
+.front .kinca{color:#171321}
+.front .kinactions a{color:#171321;border:1px solid #ddd4ef;background:#fff}
+.fronttracker .upstats4>div{box-shadow:none;min-width:0}
+.fronttracker .upstats4 b{font-size:19px;overflow-wrap:anywhere}
+.fronttracker .upcd{font-size:17px;white-space:nowrap}
+@media (max-width:560px){.fronttracker .upcd{font-size:16px}}
+.fronttracker .upstats4>div{padding:16px 14px}
+.fronttracker .upcd{font-size:15px;letter-spacing:-.02em}
