@@ -1,0 +1,48 @@
+/* Kinetic v53: home CA section removed (footer Contracts remains), calm interactive
+   video backdrop on front door, Products aligned to front-door rhythm. */
+.front{position:relative;isolation:isolate;min-height:calc(100svh - 73px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding-top:clamp(48px,8vh,88px);padding-bottom:clamp(64px,10vh,104px)}
+.frontbg{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);
+  z-index:-1;overflow:hidden;pointer-events:none;background:#0c0916}
+.frontbg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.58;
+  transform:scale(1.06) translate(var(--vx,0px),var(--vy,0px));will-change:transform}
+.frontbg .veil{position:absolute;inset:0;
+  background:radial-gradient(560px 380px at var(--mx,50%) var(--my,42%),rgba(198,242,78,.07),transparent 65%),
+  linear-gradient(180deg,rgba(12,9,22,.55),rgba(12,9,22,.18) 38%,rgba(12,9,22,.42) 72%,#0c0916)}
+.front .frontcta{width:min(460px,100%)}
+/* Products: same calm centered rhythm as front door */
+.products-hero{max-width:880px;margin:0 auto;text-align:center;
+  padding-top:clamp(52px,8vh,88px)}
+.products-hero .eyebrow{display:flex;justify-content:center;align-items:center;gap:10px}
+.products-hero .sub{margin-left:auto;margin-right:auto}
+.products-hero .herocta{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;
+  width:min(540px,100%);margin:34px auto 0}
+.products-hero .herocta .btn{width:100%;min-width:0;min-height:48px}
+.products-hero .kincard{margin:44px auto 0}
+.products-hero .feats{max-width:760px;margin:48px auto 8px;text-align:left}
+.layout .phone{margin-top:64px;margin-bottom:64px}
+/* phone action icons: true circles, label under icon */
+.phone .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.phone .actions button{display:flex;flex-direction:column;align-items:center;gap:7px}
+.phone .actions .ic{width:52px;height:52px;aspect-ratio:1;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.phone .actions .ic svg{width:21px;height:21px}
+/* lower bands share front gutter + measure */
+.upin,.quietin,.getpanel{max-width:1120px;margin-left:auto;margin-right:auto}
+.upband,.quietband,.getwrap{padding-left:clamp(18px,4vw,48px);padding-right:clamp(18px,4vw,48px)}
+@media(max-width:560px){
+  .front{min-height:calc(100svh - 65px);padding-top:44px;padding-bottom:64px}
+  .products-hero{padding-top:44px}
+  .products-hero .herocta{grid-template-columns:1fr 1fr}
+  .products-hero .herocta .btn{font-size:14px;padding-left:8px;padding-right:8px}
+  .layout .phone{margin-top:48px;margin-bottom:48px}
+}
+@media(prefers-reduced-motion:reduce){.frontbg video{transform:none}}
+.front .eyebrow{order:1}.front h1{order:2}.front .frontsub{order:3}.front .frontcta{order:4}
+.products-hero .eyebrow{width:fit-content;margin-left:auto;margin-right:auto}
+@media(max-width:560px){.products-hero .herocta{grid-template-columns:1.35fr 1fr}
+ .products-hero .herocta .btn{font-size:13.5px;white-space:nowrap}}
+@media(min-width:900px){.frontbg video{opacity:.42}}
+.front .eyebrow::after,.products-hero .eyebrow::after{display:none}
+@media(max-width:560px){.products-hero .herocta .tgplane,.products-hero .herocta i{display:none}}
