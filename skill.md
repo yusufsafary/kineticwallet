@@ -3,6 +3,7 @@
 Use Kinetic Wallet data surfaces for Ink contract checks.
 
 - Site: https://kineticwallet.fun
+- Products: https://kineticwallet.fun/products
 - Chain: Ink, chain id 57073, RPC https://rpc-gel.inkonchain.com
 - Market data: Kinetic feed primary (Hookit discover snapshot), GeckoTerminal fallback.
 - Verdict inputs: pool depth USD, 24h volume, unique traders, buy/sell counts, pool age.
@@ -51,4 +52,4 @@ Telegram channel: https://t.me/kineticwalletink
 Human entry page: https://kineticwallet.fun/wl (EVM wallet + X account + comment link, manual comment verification, anti-bot caps). Agents must not submit WL entries on behalf of users.
 
 ## Upgrade and holder lane
-Buyback tracker, Pass market, reveal countdown, and holder Pass checker live at https://kineticwallet.fun/#upgrade and https://kineticwallet.fun/holder. Pass contract 0x41B345FE51462cC44CbcE4e43761bd3F8bB81AA1, sold out 2,222, reveal 2026-12-29 13:00 UTC.
+Buyback tracker, Pass market, reveal countdown, and holder Pass checker live at https://kineticwallet.fun/products#upgrade and https://kineticwallet.fun/holder. Pass contract 0x41B345FE51462cC44CbcE4e43761bd3F8bB81AA1, sold out 2,222, reveal 2026-12-29 13:00 UTC.
