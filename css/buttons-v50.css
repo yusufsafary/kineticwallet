@@ -1,0 +1,150 @@
+/* Kinetic v50 — ONE BUTTON SYSTEM.
+   Every action on web: same radius, same heights, same motion.
+   Primary = lime signal. Ghost = glass hairline. White = neutral.
+   Sheen follows pointer, arrow nudges, press compresses. */
+:root{
+ --btn-r:999px; --btn-h:54px; --btn-h-sm:48px;
+ --btn-ease:cubic-bezier(.22,1,.36,1);
+ --btn-shadow:0 10px 28px rgba(200,245,66,.16),0 2px 8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.55);
+ --btn-shadow-hi:0 16px 40px rgba(200,245,66,.26),0 4px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.65);
+}
+/* ---- shared base: every clickable action ---- */
+.btn,.heromain,.ghostdark,.kinactions button,.kinactions a,
+.chanpill,.xpill,.upcta a,.wlsubmit,.claimbtn,.bandcta,.bandlink,
+.getactions .btn,.tgopen,.docnav a,#connectTop,.upform button,
+.actions button,.rowbtns button,.sortchips button,.tabs button{
+ position:relative;overflow:hidden;isolation:isolate;
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ border-radius:var(--btn-r)!important;text-decoration:none;cursor:pointer;
+ font-family:Archivo,Inter,sans-serif;font-weight:750;letter-spacing:-.01em;
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+ transition:transform .28s var(--btn-ease),box-shadow .28s var(--btn-ease),
+  background-color .22s ease,border-color .22s ease,color .22s ease,filter .22s ease!important;
+ will-change:transform;
+}
+/* pointer sheen layer */
+.btn::after,.heromain::after,.ghostdark::after,.kinactions button::after,.kinactions a::after,
+.chanpill::after,.xpill::after,.upcta a::after,.wlsubmit::after,.claimbtn::after,
+.bandcta::after,.bandlink::after,.tgopen::after,.docnav a::after,#connectTop::after,
+.upform button::after{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;
+ background:radial-gradient(120px 60px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.38),transparent 70%);
+ opacity:0;transition:opacity .3s ease;
+}
+.btn:hover::after,.heromain:hover::after,.ghostdark:hover::after,.kinactions button:hover::after,
+.kinactions a:hover::after,.chanpill:hover::after,.xpill:hover::after,.upcta a:hover::after,
+.wlsubmit:hover::after,.claimbtn:hover::after,.bandcta:hover::after,.bandlink:hover::after,
+.tgopen:hover::after,.docnav a:hover::after,#connectTop:hover::after,.upform button:hover::after{opacity:1}
+.btn>*,.heromain>*,.kinactions>*>*,.chanpill>*,.xpill>*,.upcta a>*,.bandcta>*{position:relative;z-index:2}
+/* arrow / glyph nudge */
+.btn i,.heromain i,.tgopen i,.bandcta em,.claimbtn i,.feat em{
+ font-style:normal;display:inline-block;transition:transform .3s var(--btn-ease)}
+.btn:hover i,.heromain:hover i,.tgopen:hover i{transform:translate(3px,-3px)}
+.bandcta:hover em{transform:translate(3px,-3px)}
+/* press + focus, identical everywhere */
+.btn:active,.heromain:active,.ghostdark:active,.kinactions button:active,.kinactions a:active,
+.chanpill:active,.xpill:active,.upcta a:active,.wlsubmit:active,.claimbtn:active,
+.bandcta:active,.bandlink:active,.tgopen:active,.docnav a:active,#connectTop:active,
+.upform button:active,.feat:active,.lang button:active,.tabs button:active,.sortchips button:active{
+ transform:translateY(0) scale(.965)!important;transition-duration:.09s}
+.btn:focus-visible,.kinactions button:focus-visible,.kinactions a:focus-visible,.chanpill:focus-visible,
+.xpill:focus-visible,.upcta a:focus-visible,.docnav a:focus-visible,.feat:focus-visible,
+.lang button:focus-visible,.tabs button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+
+/* ---- PRIMARY (lime) ---- */
+.heromain,.kinactions button,.wlsubmit,.claimbtn,.bandcta,.tgopen,
+.upcta a.main,.upform button{
+ background:linear-gradient(180deg,#d9ff70,var(--lime) 55%,#b8e83a)!important;
+ color:var(--ink)!important;border:1px solid rgba(200,245,66,.9)!important;
+ box-shadow:var(--btn-shadow)!important}
+.heromain:hover,.kinactions button:hover,.wlsubmit:hover,.claimbtn:hover,.bandcta:hover,
+.tgopen:hover,.upcta a.main:hover,.upform button:hover{
+ transform:translateY(-2px);box-shadow:var(--btn-shadow-hi)!important;filter:brightness(1.03)}
+/* ---- GHOST (glass hairline) ---- */
+.ghostdark,.kinactions a,.xpill,.upcta a.ghost,.bandlink,.docnav a,.btn.ghost,.btn.small.ghostdark{
+ background:rgba(243,240,250,.045)!important;color:var(--tx)!important;
+ border:1px solid var(--line2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important;
+ backdrop-filter:blur(8px)}
+.ghostdark:hover,.kinactions a:hover,.xpill:hover,.upcta a.ghost:hover,.bandlink:hover,
+.docnav a:hover,.btn.ghost:hover{
+ transform:translateY(-2px);border-color:rgba(243,240,250,.55)!important;
+ background:rgba(243,240,250,.09)!important;box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1)!important}
+/* ---- NEUTRAL WHITE ---- */
+.btn.dark,.chanpill,#connectTop,.store .badge{
+ background:linear-gradient(180deg,#fff,#e9e4f6)!important;color:var(--ink)!important;
+ border:1px solid rgba(255,255,255,.85)!important;
+ box-shadow:0 10px 26px rgba(0,0,0,.32),inset 0 1px 0 #fff!important}
+.btn.dark:hover,.chanpill:hover,#connectTop:hover{
+ transform:translateY(-2px);background:linear-gradient(180deg,#eaffb0,var(--lime))!important;
+ border-color:var(--lime)!important;box-shadow:var(--btn-shadow-hi)!important}
+/* ---- unified heights ---- */
+.btn,.heromain,.ghostdark,.wlsubmit,.tgopen,.herocta .btn,.frontcta .btn{min-height:var(--btn-h)!important;padding:0 30px!important;font-size:15.5px!important}
+.btn.small{min-height:var(--btn-h-sm)!important;padding:0 22px!important;font-size:14px!important}
+.kinactions button,.kinactions a,.chanpill,.xpill,.upcta a,.bandcta,.bandlink,.claimbtn{
+ min-height:var(--btn-h-sm)!important;padding:0 24px!important;font-size:14.5px!important}
+.docnav a{min-height:44px!important;padding:0 18px!important;font-size:14px!important}
+#connectTop{min-height:44px;padding:0 20px;font-size:14px}
+.frontcta{gap:14px}
+.frontcta .btn{min-width:186px}
+.kinactions{gap:10px}
+.footpills{gap:12px}
+.upcta{gap:12px}
+
+/* ---- segmented language: one sliding-feel pill ---- */
+.lang{padding:4px!important;gap:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.lang button{min-height:34px;padding:0 15px!important;border-radius:999px!important;
+ transition:background-color .25s ease,color .25s ease,transform .2s var(--btn-ease)}
+.lang button:not(.on):hover{color:var(--tx)!important}
+.lang button.on{box-shadow:0 4px 14px rgba(0,0,0,.35)}
+/* ---- nav links: underline grows from centre ---- */
+.topnav>a,.holdertopbar a:not(.brand){position:relative;padding:6px 0}
+.topnav>a::after,.holdertopbar a:not(.brand)::after{
+ content:"";position:absolute;left:50%;bottom:0;height:2px;width:0;border-radius:2px;
+ background:var(--lime);transform:translateX(-50%);transition:width .3s var(--btn-ease)}
+.topnav>a:hover::after,.topnav>a[aria-current]::after,.holdertopbar a:not(.brand):hover::after{width:100%}
+.xlink{transition:transform .3s var(--btn-ease),color .2s}
+.xlink:hover{transform:translateY(-2px) rotate(-6deg)}
+/* ---- footer links: lime underline sweep ---- */
+.fcol a{position:relative;transition:color .2s ease,transform .25s var(--btn-ease)}
+.fcol a::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:100%;
+ background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .32s var(--btn-ease)}
+.fcol a:hover{transform:translateX(3px)}
+.fcol a:hover::after{transform:scaleX(1)}
+/* ---- feature rows: wash sweeps in ---- */
+.feat{position:relative;isolation:isolate;transition:padding-left .3s var(--btn-ease)}
+.feat::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:14px;
+ background:linear-gradient(90deg,rgba(139,92,246,.14),rgba(200,245,66,.05) 70%,transparent);
+ opacity:0;transform:translateX(-14px);transition:opacity .3s ease,transform .35s var(--btn-ease)}
+.feat:hover::before{opacity:1;transform:none}
+.feat:hover{padding-left:14px!important}
+.feat b{transition:color .2s ease}
+/* ---- tabs / chips inside phone plate ---- */
+.tabs button,.sortchips button{transition:background-color .25s ease,color .25s ease,transform .2s var(--btn-ease),border-color .2s}
+.sortchips button:hover{border-color:rgba(243,240,250,.55)!important;color:var(--tx)}
+/* ---- copy success morph ---- */
+#copyKin.copied,#copyMcp.copied,#copyMiniApp.copied{
+ background:linear-gradient(180deg,#fff,#e9e4f6)!important;border-color:#fff!important}
+/* ---- entrance + ambient motion (front door) ---- */
+@keyframes kRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes kFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes kPulse{0%{box-shadow:0 0 0 0 rgba(200,245,66,.45)}70%{box-shadow:0 0 0 9px rgba(200,245,66,0)}100%{box-shadow:0 0 0 0 rgba(200,245,66,0)}}
+.frontlogo{animation:kRise .8s var(--btn-ease) both,kFloat 5.5s ease-in-out 1s infinite}
+.front .eyebrow{animation:kRise .8s var(--btn-ease) .08s both}
+.front h1{animation:kRise .85s var(--btn-ease) .16s both}
+.frontsub{animation:kRise .85s var(--btn-ease) .26s both}
+.frontcta{animation:kRise .85s var(--btn-ease) .36s both}
+.kincard{animation:kRise .85s var(--btn-ease) .48s both}
+.fronttracker{animation:kRise .85s var(--btn-ease) .58s both}
+.eyebrow .dot,.kinlive i,.upeye i{animation:kPulse 2.2s ease-out infinite}
+/* scroll reveal (JS adds .rv, observer adds .in) */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s var(--btn-ease)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:760px){
+ .frontcta .btn{min-width:0;padding:0 16px!important}
+ .kinactions button,.kinactions a{padding:0 14px!important}
+ .chanpill,.xpill{padding:0 12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .rv{opacity:1;transform:none}
+}
