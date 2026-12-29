@@ -1,0 +1,27 @@
+/* Kinetic Mini App v54: one main action per section.
+   Copy CA only on $KIN card, Connect only in wallet card,
+   OpenSea only in upgrade card; rest small text links. */
+#app .rowbtns.single{display:block!important}
+#app .rowbtns.single #connectBtn{width:100%}
+#app .textbtn{display:block;margin:10px auto 2px;background:none;border:0;
+  cursor:pointer;color:var(--mut,#b9b2d4);font:inherit;font-size:13.5px;
+  font-weight:600;padding:8px 12px;text-decoration:underline;
+  text-underline-offset:4px;text-decoration-color:rgba(243,240,250,.3)}
+#app .textbtn:active{color:var(--lime)}
+#app .kincard .kinactions.single{display:block!important}
+#app .kincard .kinactions.single button{width:100%}
+#app .kintextlink{display:block;text-align:center;margin-top:10px;
+  color:var(--mut,#b9b2d4);font-size:12.5px;font-weight:600;
+  text-decoration:underline;text-underline-offset:4px;
+  text-decoration-color:rgba(243,240,250,.3)}
+#app .upcta.single{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#app .upcta .textlink{color:var(--mut,#b9b2d4);font-size:13.5px;font-weight:600;
+  text-decoration:underline;text-underline-offset:4px;
+  text-decoration-color:rgba(243,240,250,.3)}
+#app #refreshFeed.textbtn,#app #checkAlertsBtn.textbtn{width:auto!important;
+  min-height:0!important;background:none!important;border:0!important;
+  box-shadow:none!important}
+#app .kincard .kinactions.single .kintextlink{background:none!important;
+  border:0!important;min-height:0!important;padding:4px 8px!important}
+#app .textbtn{width:fit-content;text-align:center}
+#app .rowbtns.single .textbtn{display:flex!important;justify-content:center}
